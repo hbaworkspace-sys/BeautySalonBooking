@@ -1,10 +1,19 @@
-﻿using BeautySalonBooking.Domain.GeographyAggregate.Entities;
+﻿using BeautySalonBooking.Domain.Base.Repositories;
+using BeautySalonBooking.Domain.GeographyAggregate.Entities;
 
 namespace BeautySalonBooking.Domain.GeographyAggregate.Repositories;
 
-public interface IRegionRepository
+public interface IRegionRepository : IRepository<Region, int>
 {
-    Task<List<Region>> GetRootRegionsAsync();
+    // 👇 دریافت فرزندان بر اساس ParentId
+    Task<List<Region>> GetChildrenAsync(int? parentId, CancellationToken ct = default);
 
-    Task<List<Region>> GetChildRegionsAsync(int parentId);
+    // 👇 بررسی تکراری نبودن کد
+    Task<bool> CodeExistsAsync(string code, int? excludeId = null, CancellationToken ct = default);
 }
+//public interface IRegionRepository
+//{
+//    Task<List<Region>> GetRootRegionsAsync();
+
+//    Task<List<Region>> GetChildRegionsAsync(int parentId);
+//}

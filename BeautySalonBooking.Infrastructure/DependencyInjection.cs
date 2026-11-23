@@ -4,6 +4,7 @@ using BeautySalonBooking.Domain.Base.Repositories;
 using BeautySalonBooking.Domain.Base.UnitOfWork;
 using BeautySalonBooking.Domain.BranchAggregate.Repositories;
 using BeautySalonBooking.Domain.CategoryAggregate.Repositories;
+using BeautySalonBooking.Domain.GeographyAggregate.Repositories;
 using BeautySalonBooking.Domain.Identity.AuthenticationAggregate.Repositories;
 using BeautySalonBooking.Domain.OrganizationAggregate.Repositories;
 using BeautySalonBooking.Domain.PersonAggregate.Repositories;
@@ -49,6 +50,7 @@ public static class DependencyInjection
         services.AddScoped<IWorkingShiftRepository, WorkingShiftRepository>();
         services.AddScoped<IScheduleExceptionRepository, ScheduleExceptionRepository>();
         services.AddScoped<ITimeOffRepository, TimeOffRepository>();
+        services.AddScoped<IRegionRepository, RegionRepository>();
 
 
 

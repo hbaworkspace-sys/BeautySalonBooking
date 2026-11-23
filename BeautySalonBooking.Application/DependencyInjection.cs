@@ -15,6 +15,8 @@ using BeautySalonBooking.Application.Category.Interfaces;
 using BeautySalonBooking.Application.Category.Services;
 using BeautySalonBooking.Application.Common.Interfaces;
 using BeautySalonBooking.Application.Common.Services;
+using BeautySalonBooking.Application.Geography.Interfaces;
+using BeautySalonBooking.Application.Geography.Services;
 using BeautySalonBooking.Application.Organization.Interfaces;
 using BeautySalonBooking.Application.Organization.Services;
 using BeautySalonBooking.Application.Request.Interfaces;
@@ -25,11 +27,13 @@ using BeautySalonBooking.Application.Scheduling.Services;
 using BeautySalonBooking.Application.Service.Interfaces;
 using BeautySalonBooking.Application.Service.Services;
 using BeautySalonBooking.Domain.BranchAggregate.Repositories;
+using BeautySalonBooking.Domain.GeographyAggregate.Repositories;
 using BeautySalonBooking.Domain.OrganizationAggregate.Repositories;
 using BeautySalonBooking.Domain.RequestAggregate.Repositories;
 using BeautySalonBooking.Domain.SchedulingAggregate.Services;
 using BeautySalonBooking.Infrastructure.Persistence.Repositories;
 using FluentValidation;
+using Microsoft.EntityFrameworkCore.Internal;
 using Microsoft.Extensions.DependencyInjection;
 
 namespace BeautySalonBooking.Application;
@@ -45,6 +49,7 @@ public static class DependencyInjection
         services.AddScoped<IBranchRepository, BranchRepository>();
         services.AddScoped<IOrganizationRepository, OrganizationRepository>();
         services.AddScoped<IOrganizationDetailRepository, OrganizationDetailRepository>();
+        services.AddScoped<IRegionRepository, RegionRepository>();
 
         // Authentication
         services.AddScoped<IAuthenticationService, AuthenticationService>();
@@ -63,6 +68,7 @@ public static class DependencyInjection
         // Other Services
         services.AddScoped<IEmailService, EmailService>();
         services.AddScoped<ISmsService, SmsService>();
+        services.AddScoped<IRegionService, RegionService>();
 
         //Category
         services.AddScoped<ICategoryService, CategoryService>();

@@ -15,4 +15,33 @@ public class Region : AuditableSoftDeleteEntity<int>
 
     private readonly List<Region> _children = new();
     public IReadOnlyCollection<Region> Children => _children;
+
+    // 👇 سازنده خالی برای EF Core
+    private Region() { }
+
+    // 👇 سازنده برای استفاده در کد (ریشه)
+    public Region(string name, string code, RegionType type)
+    {
+        Name = name;
+        Code = code;
+        Type = type;
+    }
+
+    // 👇 سازنده برای استفاده در کد (فرزند)
+    public Region(string name, string code, RegionType type, int parentId)
+    {
+        Name = name;
+        Code = code;
+        Type = type;
+        ParentId = parentId;
+    }
+
+    // 👇 متد برای به‌روزرسانی
+    public void Update(string name, string code, RegionType type)
+    {
+        Name = name;
+        Code = code;
+        Type = type;
+    }
+
 }
