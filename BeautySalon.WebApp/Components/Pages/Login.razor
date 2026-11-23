@@ -93,18 +93,16 @@
 
         try
         {
-            // صبر کوتاه برای اطمینان از آماده بودن JS
             await Task.Delay(100);
 
             var valid = await TokenService.IsSessionValidAsync();
             if (valid)
             {
-                Navigation.NavigateTo("/dashboard");
+                Navigation.NavigateTo("/dashboard", forceLoad: true);
             }
         }
         catch (Exception ex)
         {
-            // لاگ کردن خطا برای دیباگ
             Console.WriteLine($"Error in OnAfterRenderAsync: {ex.Message}");
         }
     }

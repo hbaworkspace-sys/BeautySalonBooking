@@ -13,8 +13,8 @@
 
 <body>
 
-    <Routes @rendermode="InteractiveServer" />
-
+    @* <Routes @rendermode="InteractiveServer" /> *@
+    <Routes @rendermode="new InteractiveServerRenderMode(prerender: false)" />
     <script src="_framework/blazor.web.js"></script>
     <script src="/js/otp.js"></script>
     <script src="/js/sidebar.js"></script>

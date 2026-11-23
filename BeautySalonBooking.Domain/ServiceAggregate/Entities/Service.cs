@@ -19,6 +19,46 @@ public class Service : AuditableSoftDeleteEntity<long>
     private readonly List<BranchService> _branchServices = new();
     public IReadOnlyCollection<BranchService> BranchServices => _branchServices;
 
-    public ICollection<ServiceMedia> Media { get; private set; }
-    = new List<ServiceMedia>();
+    public ICollection<ServiceMedia> Media { get; private set; } = new List<ServiceMedia>();
+
+    private Service() { }
+
+    public Service(
+        int categoryId,
+        string title,
+        string code,
+        decimal basePrice,
+        TimeSpan baseDuration,
+        string? description = null,
+        string? glyph = null)
+    {
+        CategoryId = categoryId;
+        Title = title;
+        Code = code;
+        BasePrice = basePrice;
+        BaseDuration = baseDuration;
+        Description = description;
+        Glyph = glyph;
+    }
+
+    public void Update(
+        int categoryId,
+        string title,
+        string code,
+        decimal basePrice,
+        TimeSpan baseDuration,
+        string? description,
+        string? glyph)
+    {
+        CategoryId = categoryId;
+        Title = title;
+        Code = code;
+        BasePrice = basePrice;
+        BaseDuration = baseDuration;
+        Description = description;
+        Glyph = glyph;
+    }
+
+    public void AddMedia(ServiceMedia media) => Media.Add(media);
+    public void RemoveMedia(ServiceMedia media) => Media.Remove(media);
 }

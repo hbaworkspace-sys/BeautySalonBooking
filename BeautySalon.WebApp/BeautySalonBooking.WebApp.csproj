@@ -15,4 +15,8 @@
     <ProjectReference Include="..\BeautySalonBooking.Contracts\BeautySalonBooking.Contracts.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <Folder Include="Components\NewFolder\" />
+  </ItemGroup>
+
 </Project>

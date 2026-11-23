@@ -1,0 +1,538 @@
+﻿@page "/services"
+@rendermode InteractiveServer
+@using BeautySalonBooking.WebApp.Interfaces.Service
+@using BeautySalonBooking.WebApp.Interfaces.Categories
+@using BeautySalonBooking.WebApp.Models.Service
+@using BeautySalonBooking.WebApp.Models.Category
+@using BeautySalonBooking.WebApp.Components.Common
+@using MudBlazor
+@layout Layout.SalonLayout
+@inject IServiceAppService ServiceAppService
+@inject ICategoryService CategoryService
+@inject ISnackbar Snackbar
+@inject ILogger<Services> Logger
+@inherits AuthGuard
+
+<PageTitle>مدیریت سرویس‌ها | بیوتی سالن</PageTitle>
+
+<style>
+    .page-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 24px;
+        padding-bottom: 16px;
+        border-bottom: 1px solid #e0e0e0;
+    }
+
+    .page-title h1 {
+        margin: 0 0 4px 0;
+        font-size: 1.5rem;
+        color: #333;
+    }
+
+    .page-title p {
+        margin: 0;
+        color: #777;
+        font-size: 0.9rem;
+    }
+
+    .btn-add {
+        background: #f48fb1;
+        color: white;
+        border: none;
+        padding: 10px 20px;
+        border-radius: 8px;
+        cursor: pointer;
+        font-weight: bold;
+        transition: background 0.3s;
+    }
+
+        .btn-add:hover {
+            background: #ec407a;
+        }
+
+    .data-table {
+        width: 100%;
+        border-collapse: collapse;
+        background: #fff;
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    }
+
+        .data-table th, .data-table td {
+            padding: 12px 16px;
+            text-align: right;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .data-table th {
+            background: #f8f9fa;
+            color: #555;
+            font-weight: 600;
+        }
+
+        .data-table tr:hover {
+            background: #fafafa;
+        }
+
+        .data-table tr:last-child td {
+            border-bottom: none;
+        }
+
+    .btn-icon {
+        background: none;
+        border: none;
+        cursor: pointer;
+        padding: 4px;
+        border-radius: 4px;
+        transition: background 0.2s;
+        font-size: 1.1rem;
+    }
+
+        .btn-icon:hover {
+            background: #f0f0f0;
+        }
+
+        .btn-icon.edit {
+            color: #1976d2;
+        }
+
+        .btn-icon.delete {
+            color: #d32f2f;
+        }
+
+    .modal-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: rgba(0,0,0,0.5);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 1000;
+        backdrop-filter: blur(3px);
+    }
+
+    .modal-box {
+        background: #fff;
+        width: 100%;
+        max-width: 600px;
+        border-radius: 16px;
+        box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+        overflow: hidden;
+        animation: fadeIn 0.3s ease-out;
+        max-height: 90vh;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .modal-header {
+        background: #f8f9fa;
+        padding: 16px 20px;
+        border-bottom: 1px solid #e0e0e0;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+        .modal-header h2 {
+            margin: 0;
+            font-size: 1.2rem;
+            color: #333;
+        }
+
+    .btn-close {
+        background: none;
+        border: none;
+        font-size: 1.5rem;
+        cursor: pointer;
+        color: #777;
+    }
+
+    .modal-body {
+        padding: 20px;
+        overflow-y: auto;
+        flex-grow: 1;
+    }
+
+    .form-group {
+        margin-bottom: 16px;
+    }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: 500;
+            color: #555;
+        }
+
+    .form-control {
+        width: 100%;
+        padding: 10px 12px;
+        border: 1px solid #ccc;
+        border-radius: 8px;
+        font-family: inherit;
+        transition: border-color 0.2s;
+    }
+
+        .form-control:focus {
+            border-color: #f48fb1;
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(244, 143, 177, 0.2);
+        }
+
+    .modal-footer {
+        padding: 16px 20px;
+        border-top: 1px solid #e0e0e0;
+        display: flex;
+        justify-content: flex-end;
+        gap: 12px;
+        background: #f8f9fa;
+    }
+
+    .btn-secondary {
+        background: #e0e0e0;
+        color: #333;
+        border: none;
+        padding: 10px 20px;
+        border-radius: 8px;
+        cursor: pointer;
+    }
+
+    .btn-primary {
+        background: #f48fb1;
+        color: white;
+        border: none;
+        padding: 10px 20px;
+        border-radius: 8px;
+        cursor: pointer;
+        font-weight: bold;
+    }
+
+    .pagination {
+        display: flex;
+        justify-content: center;
+        gap: 8px;
+        margin-top: 20px;
+    }
+
+    .page-btn {
+        background: #fff;
+        border: 1px solid #ddd;
+        padding: 6px 12px;
+        border-radius: 6px;
+        cursor: pointer;
+    }
+
+        .page-btn.active {
+            background: #f48fb1;
+            color: white;
+            border-color: #f48fb1;
+        }
+
+        .page-btn:hover:not(.active) {
+            background: #f5f5f5;
+        }
+
+    @@keyframes fadeIn {
+        from {
+            opacity: 0;
+            transform: translateY(-20px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+</style>
+
+<div class="page-header">
+    <div class="page-title">
+        <h1>مدیریت سرویس‌ها</h1>
+        <p>مدیریت سرویس‌های ارائه شده در سالن</p>
+    </div>
+    <button class="btn-add" @onclick="OpenCreateModal">
+        + افزودن سرویس
+    </button>
+</div>
+
+@if (IsLoading)
+{
+    <div style="text-align: center; padding: 40px; color: #777;">در حال بارگذاری...</div>
+}
+else
+{
+    <table class="data-table">
+        <thead>
+            <tr>
+                <th>عنوان</th>
+                <th>کد</th>
+                <th>دسته‌بندی</th>
+                <th>قیمت پایه</th>
+                <th>مدت زمان</th>
+                <th>عملیات</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var service in ServiceData.Skip((CurrentPage - 1) * PageSize).Take(PageSize))
+            {
+                <tr>
+                    <td>@service.Title</td>
+                    <td>@service.Code</td>
+                    <td>@service.CategoryTitle</td>
+                    <td>@service.BasePrice.ToString("N0")</td>
+                    <td>@service.BaseDuration</td>
+                    <td>
+                        <button class="btn-icon edit" @onclick="() => OpenEditModal(service)" title="ویرایش">✎</button>
+                        <button class="btn-icon delete" @onclick="() => OpenDeleteModal(service)" title="حذف">🗑</button>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+    @if (TotalPages > 1)
+    {
+        <div class="pagination">
+            @for (int i = 1; i <= TotalPages; i++)
+            {
+                var pageNumber = i;
+                <button class="page-btn @(CurrentPage == pageNumber ? "active" : "")" @onclick="() => ChangePage(pageNumber)">@pageNumber</button>
+            }
+        </div>
+    }
+}
+
+@if (ShowModal)
+{
+    <div class="modal-overlay" @onclick="CloseModal">
+        <div class="modal-box" @onclick:stopPropagation>
+            <div class="modal-header">
+                <h2>@(IsEditing ? "ویرایش سرویس" : "افزودن سرویس جدید")</h2>
+                <button class="btn-close" @onclick="CloseModal">×</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label>عنوان <span class="text-danger">*</span></label>
+                    <input class="form-control" @bind="CurrentService.Title" placeholder="عنوان سرویس" />
+                </div>
+
+                <div class="form-group">
+                    <label>کد <span class="text-danger">*</span></label>
+                    <input class="form-control" @bind="CurrentService.Code" placeholder="مثلاً HAIR_CUT" disabled="@IsEditing" />
+                </div>
+
+                <div class="form-group">
+                    <label>دسته‌بندی <span class="text-danger">*</span></label>
+                    <!-- 👇 استفاده از کامپوننت سفارشی -->
+                    <CategoryTreeSelect @bind-SelectedCategory="SelectedCategory" />
+                </div>
+
+                <div class="form-group">
+                    <label>قیمت پایه</label>
+                    <input type="number" class="form-control" @bind="CurrentService.BasePrice" />
+                </div>
+
+                <div class="form-group">
+                    <label>مدت زمان (مثلاً 01:30:00)</label>
+                    <input class="form-control" @bind="DurationString" />
+                </div>
+
+                <div class="form-group">
+                    <label>توضیحات</label>
+                    <textarea class="form-control" @bind="CurrentService.Description" rows="3"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label>آیکون</label>
+                    <input class="form-control" @bind="CurrentService.Glyph" placeholder="مثلاً fa-solid fa-scissors" />
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-secondary" @onclick="CloseModal">لغو</button>
+                <button class="btn-primary" @onclick="SaveService" disabled="@(!IsValid())">
+                    @(IsEditing ? "ذخیره تغییرات" : "افزودن")
+                </button>
+            </div>
+        </div>
+    </div>
+}
+
+@code {
+    private List<ServiceDto> ServiceData = new();
+    private bool IsLoading = false;
+
+    private int CurrentPage = 1;
+    private int PageSize = 10;
+    private int TotalPages => (int)Math.Ceiling((double)ServiceData.Count / PageSize);
+
+    private bool ShowModal = false;
+    private bool IsEditing = false;
+    private ServiceDto CurrentService = new();
+    private string DurationString = "00:30:00";
+
+    // 👇 استفاده از CategoryDto برای کامپوننت سفارشی
+    private CategoryDto? SelectedCategory;
+
+    protected override async Task OnInitializedAsync()
+    {
+        await LoadData();
+    }
+
+    private async Task LoadData()
+    {
+        try
+        {
+            IsLoading = true;
+            StateHasChanged();
+
+            ServiceData = await ServiceAppService.GetAllAsync();
+        }
+        catch (Exception ex)
+        {
+            Logger.LogError(ex, "Error loading data");
+            Snackbar.Add("خطا در بارگذاری داده‌ها", Severity.Error);
+        }
+        finally
+        {
+            IsLoading = false;
+            StateHasChanged();
+        }
+    }
+
+    private void ChangePage(int pageNumber)
+    {
+        CurrentPage = pageNumber;
+        StateHasChanged();
+    }
+
+    private void OpenCreateModal()
+    {
+        IsEditing = false;
+        CurrentService = new ServiceDto { BaseDuration = TimeSpan.FromMinutes(30) };
+        DurationString = "00:30:00";
+        SelectedCategory = null;
+        ShowModal = true;
+    }
+
+    private void OpenEditModal(ServiceDto service)
+    {
+        IsEditing = true;
+        CurrentService = service;
+        DurationString = service.BaseDuration.ToString(@"hh\:mm\:ss");
+
+        // برای پر کردن SelectedCategory در حالت ویرایش، باید یک CategoryDto با Id و Title بسازیم
+        SelectedCategory = new CategoryDto
+            {
+                Id = service.CategoryId,
+                Title = service.CategoryTitle
+            };
+
+        ShowModal = true;
+    }
+
+    private void CloseModal()
+    {
+        ShowModal = false;
+        CurrentService = new ServiceDto();
+        SelectedCategory = null;
+    }
+
+    private bool IsValid()
+    {
+        return !string.IsNullOrWhiteSpace(CurrentService.Title) &&
+               !string.IsNullOrWhiteSpace(CurrentService.Code) &&
+               SelectedCategory != null &&
+               TimeSpan.TryParse(DurationString, out _);
+    }
+
+    private async Task SaveService()
+    {
+        try
+        {
+            if (SelectedCategory == null)
+            {
+                Snackbar.Add("لطفاً دسته‌بندی را انتخاب کنید", Severity.Warning);
+                return;
+            }
+
+            if (!TimeSpan.TryParse(DurationString, out var duration))
+            {
+                Snackbar.Add("فرمت مدت زمان نامعتبر است", Severity.Error);
+                return;
+            }
+
+            if (IsEditing)
+            {
+                var updateReq = new UpdateServiceRequest
+                    {
+                        Id = CurrentService.Id,
+                        CategoryId = SelectedCategory.Id,
+                        Title = CurrentService.Title,
+                        Code = CurrentService.Code,
+                        BasePrice = CurrentService.BasePrice,
+                        BaseDuration = duration,
+                        Description = CurrentService.Description,
+                        Glyph = CurrentService.Glyph
+                    };
+
+                var success = await ServiceAppService.UpdateAsync(updateReq);
+                if (success)
+                {
+                    Snackbar.Add("سرویس با موفقیت ویرایش شد.", Severity.Success);
+                    CloseModal();
+                    await LoadData();
+                }
+                else Snackbar.Add("خطا در ویرایش سرویس.", Severity.Error);
+            }
+            else
+            {
+                var createReq = new CreateServiceRequest
+                    {
+                        CategoryId = SelectedCategory.Id,
+                        Title = CurrentService.Title,
+                        Code = CurrentService.Code,
+                        BasePrice = CurrentService.BasePrice,
+                        BaseDuration = duration,
+                        Description = CurrentService.Description,
+                        Glyph = CurrentService.Glyph
+                    };
+
+                var newId = await ServiceAppService.CreateAsync(createReq);
+                if (newId > 0)
+                {
+                    Snackbar.Add("سرویس با موفقیت ایجاد شد.", Severity.Success);
+                    CloseModal();
+                    await LoadData();
+                }
+                else Snackbar.Add("خطا در ایجاد سرویس.", Severity.Error);
+            }
+        }
+        catch (Exception ex)
+        {
+            Logger.LogError(ex, "Error saving service");
+            Snackbar.Add("خطا: " + ex.Message, Severity.Error);
+        }
+    }
+
+    private void OpenDeleteModal(ServiceDto service)
+    {
+        DeleteService(service);
+    }
+
+    private async Task DeleteService(ServiceDto service)
+    {
+        var success = await ServiceAppService.DeleteAsync(service.Id);
+        if (success)
+        {
+            Snackbar.Add("سرویس حذف شد.", Severity.Success);
+            await LoadData();
+        }
+        else Snackbar.Add("خطا در حذف سرویس.", Severity.Error);
+    }
+}

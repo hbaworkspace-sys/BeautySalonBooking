@@ -1,0 +1,123 @@
+﻿@using BeautySalonBooking.WebApp.Interfaces.Service
+@using MudBlazor
+@using BeautySalonBooking.WebApp.Models.Service
+@inject IServiceAppService ServiceAppService
+@inject ISnackbar Snackbar
+
+<MudDialog>
+    <TitleContent>
+        <MudText Typo="Typo.h6">@Title</MudText>
+    </TitleContent>
+    <DialogContent>
+        <MudTextField @bind-Value="CurrentService.Title" Label="عنوان" Required="true" />
+        <MudTextField @bind-Value="CurrentService.Code" Label="کد" Required="true" Disabled="@IsEditing" />
+
+        <MudSelect T="int" @bind-Value="SelectedCategoryId" Label="دسته‌بندی" Required="true">
+            @foreach (var cat in FlatCategories)
+            {
+                <MudSelectItem Value="@cat.Id">@cat.DisplayName</MudSelectItem>
+            }
+        </MudSelect>
+
+        <MudNumericField @bind-Value="CurrentService.BasePrice" Label="قیمت پایه" />
+        <MudTextField @bind-Value="DurationString" Label="مدت زمان (مثلاً 01:30:00)" />
+        <MudTextField @bind-Value="CurrentService.Description" Label="توضیحات" Lines="3" />
+        <MudTextField @bind-Value="CurrentService.Glyph" Label="آیکون" />
+    </DialogContent>
+    <DialogActions>
+        <MudButton OnClick="Cancel">لغو</MudButton>
+        <MudButton Color="Color.Primary" OnClick="Submit" Disabled="@(!IsValid())">ذخیره</MudButton>
+    </DialogActions>
+</MudDialog>
+
+@code {
+    [CascadingParameter] IMudDialogInstance MudDialog { get; set; } = null!;
+
+    [Parameter] public string Title { get; set; } = string.Empty;
+    [Parameter] public ServiceDto Service { get; set; } = new();
+    [Parameter] public bool IsEditing { get; set; }
+
+    // 👇 اینجا باید از FlatCategoryDto استفاده شود
+    [Parameter] public List<FlatCategoryDto> FlatCategories { get; set; } = new();
+
+    private ServiceDto CurrentService = new();
+    private int SelectedCategoryId = 0;
+    private string DurationString = "00:30:00";
+
+    protected override void OnInitialized()
+    {
+        CurrentService = Service;
+        SelectedCategoryId = Service.CategoryId;
+        DurationString = Service.BaseDuration.ToString(@"hh\:mm\:ss");
+    }
+
+    private bool IsValid()
+    {
+        return !string.IsNullOrWhiteSpace(CurrentService.Title) &&
+               !string.IsNullOrWhiteSpace(CurrentService.Code) &&
+               SelectedCategoryId > 0 &&
+               TimeSpan.TryParse(DurationString, out _);
+    }
+
+    private void Cancel() => MudDialog.Cancel();
+
+    private async Task Submit()
+    {
+        if (!TimeSpan.TryParse(DurationString, out var duration))
+        {
+            Snackbar.Add("فرمت مدت زمان نامعتبر است", Severity.Error);
+            return;
+        }
+
+        try
+        {
+            if (IsEditing)
+            {
+                var updateReq = new UpdateServiceRequest
+                    {
+                        Id = CurrentService.Id,
+                        CategoryId = SelectedCategoryId,
+                        Title = CurrentService.Title,
+                        Code = CurrentService.Code,
+                        BasePrice = CurrentService.BasePrice,
+                        BaseDuration = duration,
+                        Description = CurrentService.Description,
+                        Glyph = CurrentService.Glyph
+                    };
+
+                var success = await ServiceAppService.UpdateAsync(updateReq);
+                if (success)
+                {
+                    Snackbar.Add("سرویس با موفقیت ویرایش شد.", Severity.Success);
+                    MudDialog.Close(DialogResult.Ok(true));
+                }
+                else Snackbar.Add("خطا در ویرایش سرویس.", Severity.Error);
+            }
+            else
+            {
+                var createReq = new CreateServiceRequest
+                    {
+                        CategoryId = SelectedCategoryId,
+                        Title = CurrentService.Title,
+                        Code = CurrentService.Code,
+                        BasePrice = CurrentService.BasePrice,
+                        BaseDuration = duration,
+                        Description = CurrentService.Description,
+                        Glyph = CurrentService.Glyph
+                    };
+
+                var newId = await ServiceAppService.CreateAsync(createReq);
+                if (newId > 0)
+                {
+                    Snackbar.Add("سرویس با موفقیت ایجاد شد.", Severity.Success);
+                    MudDialog.Close(DialogResult.Ok(true));
+                }
+                else Snackbar.Add("خطا در ایجاد سرویس.", Severity.Error);
+            }
+        }
+        catch (Exception ex)
+        {
+            Snackbar.Add("خطا: " + ex.Message, Severity.Error);
+        }
+    }
+}

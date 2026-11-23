@@ -1,0 +1,234 @@
+﻿@using BeautySalonBooking.WebApp.Models.Category
+@using BeautySalonBooking.WebApp.Interfaces.Categories
+@inject ICategoryService CategoryService
+
+<div class="custom-select-wrapper">
+    <div class="custom-select-display" @onclick="ToggleDropdown">
+        <span class="@(SelectedCategory == null ? "placeholder" : "")">
+            @(SelectedCategory?.Title ?? "انتخاب دسته‌بندی...")
+        </span>
+        <span class="arrow">▼</span>
+    </div>
+
+    @if (IsOpen)
+    {
+        <div class="custom-select-dropdown">
+            <!-- بخش جستجو -->
+            <div class="search-box">
+                <input type="text" @bind="SearchTerm" @bind:event="oninput" placeholder="جستجو..." />
+            </div>
+
+            <!-- لیست درختی -->
+            <div class="tree-container">
+                @if (Roots == null || !Roots.Any())
+                {
+                    <div class="empty-state">دسته‌بندی‌ای یافت نشد.</div>
+                }
+                else
+                {
+                    <ul class="tree-root">
+                        @foreach (var root in Roots)
+                        {
+                            @RenderNode(root)
+                        }
+                    </ul>
+                }
+            </div>
+        </div>
+    }
+</div>
+
+<style>
+    .custom-select-wrapper {
+        position: relative;
+        width: 100%;
+        font-family: inherit;
+    }
+
+    .custom-select-display {
+        padding: 10px 12px;
+        border: 1px solid #ccc;
+        border-radius: 8px;
+        background: #fff;
+        cursor: pointer;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+        .custom-select-display .placeholder {
+            color: #999;
+        }
+
+        .custom-select-display .arrow {
+            font-size: 0.8rem;
+            color: #777;
+        }
+
+    .custom-select-dropdown {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: #fff;
+        border: 1px solid #ccc;
+        border-radius: 8px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        z-index: 1000;
+        margin-top: 4px;
+        max-height: 300px;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .search-box {
+        padding: 8px;
+        border-bottom: 1px solid #eee;
+    }
+
+        .search-box input {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            outline: none;
+        }
+
+    .tree-container {
+        overflow-y: auto;
+        padding: 8px;
+        flex-grow: 1;
+    }
+
+    .tree-root, .tree-children {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+    }
+
+    .tree-children {
+        padding-right: 20px;
+    }
+
+    .tree-node {
+        display: flex;
+        align-items: center;
+        padding: 6px 8px;
+        border-radius: 4px;
+        cursor: pointer;
+        transition: background 0.2s;
+    }
+
+        .tree-node:hover {
+            background: #f5f5f5;
+        }
+
+        .tree-node.selected {
+            background: #fce4ec;
+            color: #d81b60;
+            font-weight: bold;
+        }
+
+    .btn-toggle {
+        background: none;
+        border: none;
+        cursor: pointer;
+        width: 20px;
+        color: #777;
+        font-size: 0.7rem;
+        padding: 0;
+    }
+
+    .node-title {
+        flex-grow: 1;
+        margin-right: 6px;
+    }
+
+    .empty-state {
+        padding: 20px;
+        text-align: center;
+        color: #999;
+    }
+</style>
+
+@code {
+    [Parameter] public CategoryDto? SelectedCategory { get; set; }
+    [Parameter] public EventCallback<CategoryDto> SelectedCategoryChanged { get; set; }
+
+    private bool IsOpen = false;
+    private string SearchTerm = "";
+    private List<CategoryDto> Roots = new();
+    private Dictionary<int, List<CategoryDto>> ChildrenCache = new();
+    private HashSet<int> ExpandedNodes = new();
+
+    protected override async Task OnInitializedAsync()
+    {
+        // لود کردن فقط ریشه‌ها در ابتدا
+        Roots = (await CategoryService.GetRootsAsync()).ToList();
+    }
+
+    private void ToggleDropdown()
+    {
+        IsOpen = !IsOpen;
+    }
+
+    private bool IsExpanded(int id) => ExpandedNodes.Contains(id);
+
+    private async Task ToggleNode(CategoryDto node)
+    {
+        if (!node.HasChildren) return;
+
+        if (ExpandedNodes.Contains(node.Id))
+        {
+            ExpandedNodes.Remove(node.Id);
+        }
+        else
+        {
+            ExpandedNodes.Add(node.Id);
+            // لود کردن فرزندان فقط در صورت نیاز
+            if (!ChildrenCache.ContainsKey(node.Id))
+            {
+                var children = await CategoryService.GetChildrenAsync(node.Code);
+                ChildrenCache[node.Id] = children.ToList();
+            }
+        }
+    }
+
+    private async Task SelectNode(CategoryDto node)
+    {
+        SelectedCategory = node;
+        await SelectedCategoryChanged.InvokeAsync(node);
+        IsOpen = false; // بستن منو بعد از انتخاب
+    }
+
+    // فیلتر کردن نودها بر اساس جستجو
+    private bool MatchesSearch(CategoryDto node)
+    {
+        if (string.IsNullOrEmpty(SearchTerm)) return true;
+        return node.Title.Contains(SearchTerm, StringComparison.OrdinalIgnoreCase) ||
+       node.Code.Contains(SearchTerm, StringComparison.OrdinalIgnoreCase);
+    }
+
+    // رندر بازگشتی برای ساخت درخت
+    private RenderFragment RenderNode(CategoryDto node) => @<li>
+    @if (MatchesSearch(node) || (node.HasChildren && ChildrenCache.TryGetValue(node.Id, out var children) && children.Any(c => MatchesSearch(c))))
+    {
+        <div class="tree-node @(SelectedCategory?.Id == node.Id ? "selected" : "")" @onclick="() => SelectNode(node)">
+            <button class="btn-toggle" @onclick:stopPropagation @onclick="() => ToggleNode(node)">
+                @(node.HasChildren ? (IsExpanded(node.Id) ? "▼" : "▶") : "•")
+            </button>
+            <span class="node-title">@node.Title</span>
+        </div>
+
+    @if (IsExpanded(node.Id) && ChildrenCache.TryGetValue(node.Id, out var childs))
+    {
+        <ul class="tree-children">
+            @foreach (var child in childs)
+        {
+            @RenderNode(child)
+        }
+        </ul>
+    }
+    }
+    </li>;
+}

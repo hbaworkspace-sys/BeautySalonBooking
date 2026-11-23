@@ -171,7 +171,9 @@ builder.Services.AddCors(options =>
         policy
             .WithOrigins(
                 "https://localhost:7036",
-                "https://localhost:7210")
+                "https://localhost:7210",
+                "http://192.168.1.117:5050"
+                )
             .AllowAnyHeader()
             .AllowAnyMethod();
     });

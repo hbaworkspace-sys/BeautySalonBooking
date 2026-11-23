@@ -48,5 +48,35 @@ public sealed class ServiceRepository
                                 !shift.IsDeleted)))))
             .OrderBy(x => x.Title)
             .ToListAsync(cancellationToken);
+
+
+
+
     }
+
+
+
+    public async Task<Service?> GetWithMediaAsync(long id, CancellationToken ct = default)
+    {
+        return await _context.Services
+            .Include(x => x.Media)
+            .FirstOrDefaultAsync(x => x.Id == id && !x.IsDeleted, ct);
+    }
+
+    public async Task<Service?> GetByCodeAsync(string code, CancellationToken ct = default)
+    {
+        return await _context.Services
+            .Include(x => x.Media)
+            .FirstOrDefaultAsync(x => x.Code == code && !x.IsDeleted, ct);
+    }
+
+    public async Task<bool> CodeExistsAsync(string code, long? excludeId = null, CancellationToken ct = default)
+    {
+        var query = _context.Services.Where(x => x.Code == code && !x.IsDeleted);
+        if (excludeId.HasValue)
+            query = query.Where(x => x.Id != excludeId.Value);
+        return await query.AnyAsync(ct);
+    }
+
+
 }

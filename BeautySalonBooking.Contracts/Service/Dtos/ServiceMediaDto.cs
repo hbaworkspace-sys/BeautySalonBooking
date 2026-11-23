@@ -1,14 +1,11 @@
 ﻿namespace BeautySalonBooking.Contracts.Service.Dtos;
 
-public sealed class ServiceMediaDto
+public class ServiceMediaDto
 {
-    public string FileName { get; init; } = string.Empty;
-
-    public string ContentType { get; init; } = string.Empty;
-
-    public long FileSize { get; init; }
-
-    public byte[] Content { get; init; } = [];
-
-    public int DisplayOrder { get; init; }
+    public long Id { get; set; }
+    public string FileName { get; set; } = null!;
+    public string ContentType { get; set; } = null!;
+    public long FileSize { get; set; }
+    public byte[] Content { get; set; } = null!;
+    public int DisplayOrder { get; set; }
 }

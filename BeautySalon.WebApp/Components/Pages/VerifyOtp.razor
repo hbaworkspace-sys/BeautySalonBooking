@@ -427,7 +427,6 @@
         try
         {
             var enteredOtp = string.Join("", _otpDigits);
-            Console.WriteLine($"🔍 Verifying OTP: {enteredOtp} for mobile: {_mobileForApi}");
 
             var request = new VerifyOtpRequest
                 {
@@ -439,53 +438,41 @@
 
             if (response.IsSuccess)
             {
-                // ========== حالت 1: یک کاربر ==========
+                // حالت 1: یک کاربر
                 if (response.Payload?.Tokens != null)
                 {
                     _isOtpVerified = true;
-                    Console.WriteLine("✅ Single user login successful");
 
-                    // پاک کردن Session
+                    await TokenService.SetTokensAsync(response.Payload.Tokens, response.Payload.User);
+                    _authProvider.NotifyUserAuthentication(response.Payload.Tokens.AccessToken);
+
                     if (!string.IsNullOrEmpty(SessionId))
-                    {
                         MemoryCache.Remove(SessionId);
-                    }
 
-                    // رفتن به داشبورد
-                    Navigation.NavigateTo("/dashboard", true);
+                    Navigation.NavigateTo("/dashboard", forceLoad: true);
                 }
-                // ========== حالت 2: چند کاربر ==========
+                // حالت 2: چند کاربر
                 else if (response.ListPayload != null && response.ListPayload.Any())
                 {
                     _loginResponse = response;
                     _allUsers = response.ListPayload.Select(x => x.User).ToList();
 
-                    // اگر فقط یک کاربر در لیست هست
                     if (_allUsers.Count == 1)
                     {
                         var singleUser = response.ListPayload.First();
-                        await TokenService.SetTokensAsync(
-     singleUser.Tokens,
-     singleUser.User);
 
-
-                        _authProvider.NotifyUserAuthentication(
-                            singleUser.Tokens.AccessToken);
-
+                        await TokenService.SetTokensAsync(singleUser.Tokens, singleUser.User);
+                        _authProvider.NotifyUserAuthentication(singleUser.Tokens.AccessToken);
 
                         if (!string.IsNullOrEmpty(SessionId))
-                        {
                             MemoryCache.Remove(SessionId);
-                        }
 
-                        Navigation.NavigateTo("/dashboard", true);
+                        Navigation.NavigateTo("/dashboard", forceLoad: true);
                     }
                     else
                     {
-                        // نمایش مودال انتخاب کاربر
                         _showUserSelection = true;
                         _isOtpVerified = false;
-                        Console.WriteLine($"⚠️ Multiple users found: {_allUsers.Count}");
                         StateHasChanged();
                     }
                 }
@@ -511,6 +498,50 @@
         {
             _isVerifying = false;
             StateHasChanged();
+        }
+    }
+
+    private async Task SelectUser(UserDto selectedUser)
+    {
+        if (_isSelectingUser) return;
+
+        _isSelectingUser = true;
+        _otpError = null;
+        StateHasChanged();
+
+        try
+        {
+            var authResult = _loginResponse?.ListPayload?
+                .FirstOrDefault(x => x.User?.Id == selectedUser.Id);
+
+            if (authResult?.Tokens != null)
+            {
+                await TokenService.SetTokensAsync(authResult.Tokens, authResult.User);
+                _authProvider.NotifyUserAuthentication(authResult.Tokens.AccessToken);
+
+                _showUserSelection = false;
+                _isOtpVerified = true;
+
+                if (!string.IsNullOrEmpty(SessionId))
+                    MemoryCache.Remove(SessionId);
+
+                Navigation.NavigateTo("/dashboard", forceLoad: true);
+            }
+            else
+            {
+                _otpError = "خطا در دریافت توکن کاربر. مجدداً تلاش کنید.";
+                StateHasChanged();
+            }
+        }
+        catch (Exception ex)
+        {
+            _otpError = "خطا در انتخاب کاربر";
+            Console.WriteLine($"❌ Error selecting user: {ex.Message}");
+            StateHasChanged();
+        }
+        finally
+        {
+            _isSelectingUser = false;
         }
     }
     // private async Task HandleVerifyOtp()
@@ -579,57 +610,7 @@
     //         StateHasChanged();
     //     }
     // }
-    private async Task SelectUser(UserDto selectedUser)
-    {
-        if (_isSelectingUser) return;
 
-        _isSelectingUser = true;
-        _otpError = null;
-        StateHasChanged();
-
-        try
-        {
-            Console.WriteLine($"👤 Selecting user: {selectedUser.FirstName} (ID: {selectedUser.Id})");
-
-            // پیدا کردن توکن مربوط به کاربر انتخاب شده
-            var authResult = _loginResponse?.ListPayload?.FirstOrDefault(x => x.User?.Id == selectedUser.Id);
-
-            if (authResult?.Tokens != null)
-            {
-                // ذخیره توکن کاربر انتخاب شده
-                await TokenService.SetTokensAsync(authResult.Tokens, authResult.User);
-
-                _showUserSelection = false;
-                _isOtpVerified = true;
-
-                Console.WriteLine($"✅ User selected: {selectedUser.FirstName} (Role: {RoleHelper.GetRoleName(selectedUser.AuthenticationType)})");
-
-                // پاک کردن Session
-                if (!string.IsNullOrEmpty(SessionId))
-                {
-                    MemoryCache.Remove(SessionId);
-                }
-
-                // رفتن به داشبورد
-                Navigation.NavigateTo("/dashboard", true);
-            }
-            else
-            {
-                _otpError = "خطا در دریافت توکن کاربر. مجدداً تلاش کنید.";
-                StateHasChanged();
-            }
-        }
-        catch (Exception ex)
-        {
-            _otpError = "خطا در انتخاب کاربر";
-            Console.WriteLine($"❌ Error selecting user: {ex.Message}");
-            StateHasChanged();
-        }
-        finally
-        {
-            _isSelectingUser = false;
-        }
-    }
     private void CancelUserSelection()
     {
         _showUserSelection = false;

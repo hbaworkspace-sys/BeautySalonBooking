@@ -1,36 +1,15 @@
 ﻿namespace BeautySalonBooking.Contracts.Service.Dtos;
 
-public sealed class ServiceDto
+public class ServiceDto
 {
-    public long Id { get; init; }
-
-    public int CategoryId { get; init; }
-
-    public string Title { get; init; } = string.Empty;
-
-    public string Code { get; init; } = string.Empty;
-
-    public string? Description { get; init; }
-
-    public decimal BasePrice { get; init; }
-
-    public TimeSpan BaseDuration { get; init; }
-
-    public IReadOnlyList<ServiceMediaDto> Media { get; init; } = [];
-
-    //public Image? ImageSource
-    //{
-    //    get
-    //    {
-    //        var media = Media
-    //            .OrderBy(x => x.DisplayOrder)
-    //            .FirstOrDefault();
-
-    //        if (media?.Content is null || media.Content.Length == 0)
-    //            return null;
-
-    //        return ImageSource.FromStream(
-    //            () => new MemoryStream(media.Content));
-    //    }
-    //}
+    public long Id { get; set; }
+    public int CategoryId { get; set; }
+    public string CategoryTitle { get; set; } = null!;
+    public string Title { get; set; } = null!;
+    public string Code { get; set; } = null!;
+    public string? Description { get; set; }
+    public decimal BasePrice { get; set; }
+    public TimeSpan BaseDuration { get; set; }
+    public string? Glyph { get; set; }
+    public List<ServiceMediaDto> Media { get; set; } = new();
 }
