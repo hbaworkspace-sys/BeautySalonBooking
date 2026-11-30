@@ -2,6 +2,7 @@
 using BeautySalonBooking.Application.Request.Interfaces;
 using BeautySalonBooking.Domain.Base.UnitOfWork;
 using BeautySalonBooking.Domain.RequestAggregate.Entities;
+using BeautySalonBooking.Domain.RequestAggregate.Enums;
 using BeautySalonBooking.Domain.RequestAggregate.Repositories;
 using System;
 using System.Collections.Generic;
@@ -44,7 +45,7 @@ namespace BeautySalonBooking.Application.Request.Services
             var existing = await _repository.GetAsync(dto.RequestTypeId, dto.DocumentTypeId, ct);
             if (existing != null) throw new Exception("این مدرک قبلاً برای این نوع درخواست تعریف شده است.");
 
-            var entity = new RequestRequiredDocument(dto.RequestTypeId, dto.DocumentTypeId, dto.IsRequired, dto.DisplayOrder);
+            var entity = new RequestRequiredDocument(dto.RequestTypeId, dto.DocumentTypeId, dto.IsRequired, dto.DisplayOrder, (RequestDocumentSection)dto.Section);
             await _repository.AddAsync(entity, ct);
             await _unitOfWork.SaveChangesAsync(ct);
             return entity.Id;

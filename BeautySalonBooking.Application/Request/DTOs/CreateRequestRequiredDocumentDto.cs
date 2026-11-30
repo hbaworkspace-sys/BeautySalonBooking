@@ -13,6 +13,7 @@ namespace BeautySalonBooking.Application.Request.DTOs
         [Required] public int DocumentTypeId { get; set; }
         [Required] public bool IsRequired { get; set; }
         [Required] public int DisplayOrder { get; set; }
+        [Required] public int Section { get; set; }
     }
 
 }
