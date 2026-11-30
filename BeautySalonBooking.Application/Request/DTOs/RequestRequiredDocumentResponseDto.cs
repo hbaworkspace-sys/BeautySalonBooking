@@ -1,4 +1,5 @@
-﻿using System;
+﻿using BeautySalonBooking.Domain.RequestAggregate.Enums;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -15,5 +16,8 @@ namespace BeautySalonBooking.Application.Request.DTOs
         public string DocumentTypeTitle { get; set; } = null!;
         public bool IsRequired { get; set; }
         public int DisplayOrder { get; set; }
+        public RequestDocumentSection Section { get; set; }
+
+
     }
 }
