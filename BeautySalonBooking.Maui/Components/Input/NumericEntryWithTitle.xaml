@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView
+    x:Class="BeautySalonBooking.Maui.Components.Input.NumericEntryWithTitle"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml">
+
+    <VerticalStackLayout Spacing="2">
+
+        <Border
+            x:Name="EntryBorder"
+            BackgroundColor="White"
+            Stroke="#EEE8ED"
+            StrokeThickness="1">
+
+            <Border.GestureRecognizers>
+                <TapGestureRecognizer Tapped="TapGestureRecognizer_Tapped" />
+            </Border.GestureRecognizers>
+
+            <Border.StrokeShape>
+                <RoundRectangle CornerRadius="10" />
+            </Border.StrokeShape>
+
+            <Border.Shadow>
+                <Shadow Brush="{x:StaticResource ShadowColor}" Offset="0,0.5" />
+            </Border.Shadow>
+
+            <HorizontalStackLayout>
+
+                <Label
+                    x:Name="GlyphLabel"
+                    Margin="10,0,0,0"
+                    Background="White"
+                    IsVisible="Collapse"
+                    Style="{x:StaticResource GlyphLable}" />
+
+                <VerticalStackLayout Margin="6,3,0,0" Spacing="-10">
+
+                    <Label
+                        x:Name="TitleLabel"
+                        Margin="10,0"
+                        FontAttributes="Bold"
+                        FontSize="11"
+                        HeightRequest="28"
+                        TextColor="#76534B" />
+
+                    <Entry
+                        x:Name="MainEntry"
+                        Grid.Row="1"
+                        Grid.Column="1"
+                        Completed="MainEntry_Completed"
+                        FlowDirection="RightToLeft"
+                        Focused="MainEntry_Focused"
+                        FontSize="13"
+                        HeightRequest="38"
+                        HorizontalOptions="EndAndExpand"
+                        Keyboard="Numeric"
+                        PlaceholderColor="Gray"
+                        TextChanged="MainEntry_TextChanged"
+                        TextColor="Gray"
+                        Unfocused="MainEntry_Unfocused" />
+                </VerticalStackLayout>
+
+            </HorizontalStackLayout>
+
+        </Border>
+
+        <Label
+            x:Name="ErrorLabel"
+            Margin="15,0"
+            FontAttributes="None"
+            FontSize="11"
+            IsVisible="False"
+            TextColor="#EA6A96" />
+
+    </VerticalStackLayout>
+
+</ContentView>

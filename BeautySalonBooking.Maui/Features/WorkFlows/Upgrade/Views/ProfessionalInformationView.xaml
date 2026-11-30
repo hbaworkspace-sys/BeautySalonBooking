@@ -1,0 +1,188 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView
+    x:Class="BeautySalonBooking.Maui.Features.WorkFlows.Upgrade.Views.ProfessionalInformationView"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:combo="clr-namespace:BeautySalonBooking.Maui.Components.ComboBox"
+    xmlns:input="clr-namespace:BeautySalonBooking.Maui.Components.Input"
+    x:Name="Root">
+
+    <VerticalStackLayout Margin="5,0" Spacing="20">
+
+        <!--  Header  -->
+        <VerticalStackLayout Spacing="7">
+            <Label Style="{StaticResource PageTitle}" Text="پروفایل حرفه‌ای خود را بسازید" />
+
+            <Label Style="{StaticResource PageSubtitle}" Text="اطلاعات حرفه‌ای خود را وارد کنید تا مشتریان بهتر با شما آشنا شوند." />
+        </VerticalStackLayout>
+
+        <!--  Profile Photo  -->
+        <VerticalStackLayout Spacing="12">
+
+            <Label
+                FontAttributes="Bold"
+                FontSize="13"
+                Text="تصویر پروفایل حرفه‌ای" />
+
+            <VerticalStackLayout HorizontalOptions="Center" Spacing="10">
+
+                <Border
+                    BackgroundColor="{StaticResource SurfaceSoft}"
+                    HeightRequest="116"
+                    Stroke="{StaticResource Border}"
+                    StrokeShape="RoundRectangle 58"
+                    StrokeThickness="1"
+                    WidthRequest="116">
+
+                    <Grid>
+
+                        <Label
+                            FontFamily="MaterialIconsRnd"
+                            FontSize="42"
+                            HorizontalTextAlignment="Center"
+                            Text="person"
+                            TextColor="{StaticResource TextSecondary}"
+                            VerticalTextAlignment="Center">
+
+                            <Label.Triggers>
+                                <DataTrigger
+                                    Binding="{Binding ProfessionalInformation.HasProfilePhoto}"
+                                    TargetType="Label"
+                                    Value="True">
+                                    <Setter Property="IsVisible" Value="False" />
+                                </DataTrigger>
+                            </Label.Triggers>
+
+                        </Label>
+
+                        <Image
+                            Aspect="AspectFill"
+                            IsVisible="False"
+                            Source="{Binding ProfessionalInformation.ProfilePhotoPreview}">
+
+                            <Image.Triggers>
+                                <DataTrigger
+                                    Binding="{Binding ProfessionalInformation.HasProfilePhoto}"
+                                    TargetType="Image"
+                                    Value="True">
+                                    <Setter Property="IsVisible" Value="True" />
+                                </DataTrigger>
+                            </Image.Triggers>
+
+                        </Image>
+
+                    </Grid>
+
+                </Border>
+
+                <Button
+                    BackgroundColor="{StaticResource PrimarySoft}"
+                    Command="{Binding AddProfilePhotoCommand}"
+                    CornerRadius="12"
+                    FontSize="12"
+                    Text="انتخاب تصویر"
+                    TextColor="{StaticResource Primary}" />
+
+                <Button
+                    BackgroundColor="Transparent"
+                    Command="{Binding RemoveProfilePhotoCommand}"
+                    FontSize="11"
+                    IsVisible="{Binding ProfessionalInformation.HasProfilePhoto}"
+                    Text="حذف تصویر"
+                    TextColor="{StaticResource Danger}" />
+
+                <Label
+                    FontSize="10"
+                    HorizontalTextAlignment="Center"
+                    Text="تصویر واضح و مناسب برای معرفی حرفه‌ای خود انتخاب کنید."
+                    TextColor="{StaticResource TextSecondary}" />
+
+            </VerticalStackLayout>
+        </VerticalStackLayout>
+
+        <!--  Display Name  -->
+        <input:TextEntryWithTitle
+            Title="نام نمایشی"
+            Placeholder="نامی که مشتریان شما می‌بینند"
+            Text="{Binding ProfessionalInformation.DisplayName, Mode=TwoWay}" />
+
+        <combo:ComboBoxOverlayHost>
+            <combo:ComboBoxOverlayHost.MainContent>
+                <VerticalStackLayout Spacing="17">
+
+                    <combo:AppComboBox
+                        Title="میزان سابقه فعالیت خود را انتخاب کنید"
+                        IsSearchEnabled="True"
+                        ItemsSource="{Binding ExperienceOptions}"
+                        Placeholder="انتخاب سابقه فعالیت"
+                        SelectedItem="{Binding ProfessionalInformation.YearsOfExperience, Mode=TwoWay}" />
+
+                    <input:EditorWithTitle
+                        Title="معرفی حرفه‌ای"
+                        AutoSize="TextChanges"
+                        EditorHeight="105"
+                        Placeholder="درباره مهارت‌ها، سبک کاری و تجربه حرفه‌ای خود بنویسید..."
+                        Text="{Binding ProfessionalInformation.Biography, Mode=TwoWay}" />
+
+                    <!--  Certificates  -->
+                    <VerticalStackLayout Spacing="12">
+
+                        <VerticalStackLayout Spacing="5">
+
+                            <Label
+                                FontAttributes="Bold"
+                                FontSize="13"
+                                Text="مدارک و گواهینامه‌ها" />
+
+                            <Label
+                                FontSize="10"
+                                Text="در صورت داشتن مدارک حرفه‌ای، می‌توانید آن‌ها را اضافه کنید. (اختیاری)"
+                                TextColor="{StaticResource TextSecondary}" />
+
+                        </VerticalStackLayout>
+
+                        <VerticalStackLayout BindableLayout.ItemsSource="{Binding ProfessionalInformation.Certificates}" Spacing="12">
+
+                            <BindableLayout.ItemTemplate>
+                                <DataTemplate>
+
+                                    <input:FileUploadView
+                                        Title="گواهینامه حرفه‌ای"
+                                        Command="{Binding Source={x:Reference Root}, Path=BindingContext.UploadCertificateCommand}"
+                                        CommandParameter="{Binding .}"
+                                        ErrorMessage="{Binding ErrorMessage}"
+                                        File="{Binding File, Mode=TwoWay}"
+                                        FileName="{Binding FileName}"
+                                        FileSizeText="{Binding FileSizeText}"
+                                        FileTypeText="{Binding FileTypeText}"
+                                        HasFile="{Binding HasFile, Mode=TwoWay}"
+                                        IsUploaded="{Binding IsUploaded}"
+                                        PreviewCommand="{Binding Source={x:Reference Root}, Path=BindingContext.PreviewCertificateCommand}"
+                                        PreviewCommandParameter="{Binding .}"
+                                        PreviewSource="{Binding PreviewSource}"
+                                        RemoveCommand="{Binding Source={x:Reference Root}, Path=BindingContext.RemoveCertificateCommand}"
+                                        RemoveCommandParameter="{Binding .}"
+                                        Subtitle="تصویر یا فایل PDF مدرک را انتخاب کنید" />
+
+                                </DataTemplate>
+                            </BindableLayout.ItemTemplate>
+
+                        </VerticalStackLayout>
+
+                        <Button
+                            BackgroundColor="{StaticResource SurfaceSoft}"
+                            Command="{Binding AddCertificateCommand}"
+                            CornerRadius="12"
+                            FontSize="12"
+                            Text="+ افزودن گواهینامه"
+                            TextColor="{StaticResource Primary}" />
+
+                    </VerticalStackLayout>
+
+                </VerticalStackLayout>
+            </combo:ComboBoxOverlayHost.MainContent>
+        </combo:ComboBoxOverlayHost>
+
+
+    </VerticalStackLayout>
+</ContentView>

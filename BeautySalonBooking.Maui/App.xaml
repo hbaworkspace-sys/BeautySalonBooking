@@ -12,6 +12,116 @@
                 <ResourceDictionary Source="Resources/Styles/LightColors.xaml" />
                 <ResourceDictionary Source="Resources/Styles/Styles.xaml" />
             </ResourceDictionary.MergedDictionaries>
+
+            <!--<converters:StringNotNullConverter x:Key="StringNotNullConverter" />
+                <converters:InverseBooleanConverter x:Key="InverseBooleanConverter" />
+                <converters:EqualityConverter x:Key="EqualityConverter" />
+                <converters:StatusColorConverter x:Key="StatusColorConverter" />-->
+            <Color x:Key="PageBackground">#FAF9F7</Color>
+            <Color x:Key="Surface">#FFFFFF</Color>
+            <Color x:Key="SurfaceSoft">#F3F0ED</Color>
+            <Color x:Key="Primary">#704D40</Color>
+            <Color x:Key="PrimaryDark">#513F38</Color>
+            <Color x:Key="PrimarySoft">#F0E4DE</Color>
+            <Color x:Key="Plum">#704F67</Color>
+            <Color x:Key="PlumSoft">#EEE1E9</Color>
+            <Color x:Key="TextPrimary">#2D2926</Color>
+            <Color x:Key="TextSecondary">#827A74</Color>
+            <Color x:Key="TextMuted">#A49B95</Color>
+            <Color x:Key="Border">#E5E0DB</Color>
+            <Color x:Key="Success">#397353</Color>
+            <Color x:Key="SuccessSoft">#E4F1E9</Color>
+            <Color x:Key="Warning">#A16D31</Color>
+            <Color x:Key="WarningSoft">#F5EADB</Color>
+            <Color x:Key="Danger">#A75454</Color>
+            <Color x:Key="DangerSoft">#F5E5E3</Color>
+
+            <Style TargetType="ContentPage">
+                <Setter Property="BackgroundColor" Value="{StaticResource PageBackground}" />
+                <Setter Property="FlowDirection" Value="RightToLeft" />
+                <Setter Property="Shell.NavBarIsVisible" Value="False" />
+            </Style>
+            <Style TargetType="ContentView">
+                <Setter Property="FlowDirection" Value="RightToLeft" />
+            </Style>
+            <!--<Style TargetType="Label">
+                    <Setter Property="FontFamily" Value="Vazirmatn" />
+                    <Setter Property="TextColor" Value="{StaticResource TextPrimary}" />
+                    <Setter Property="HorizontalTextAlignment" Value="Start" />
+                </Style>-->
+            <!--<Style TargetType="Entry">
+                    <Setter Property="FontFamily" Value="Vazirmatn" />
+                    <Setter Property="FontSize" Value="13" />
+                    <Setter Property="TextColor" Value="{StaticResource TextPrimary}" />
+                    <Setter Property="PlaceholderColor" Value="{StaticResource TextMuted}" />
+                    <Setter Property="FlowDirection" Value="RightToLeft" />
+                    <Setter Property="HorizontalTextAlignment" Value="Start" />
+                    <Setter Property="BackgroundColor" Value="Transparent" />
+                </Style>
+                <Style TargetType="Editor">
+                    <Setter Property="FontFamily" Value="Vazirmatn" />
+                    <Setter Property="FontSize" Value="13" />
+                    <Setter Property="TextColor" Value="{StaticResource TextPrimary}" />
+                    <Setter Property="PlaceholderColor" Value="{StaticResource TextMuted}" />
+                    <Setter Property="FlowDirection" Value="RightToLeft" />
+                    <Setter Property="HorizontalTextAlignment" Value="Start" />
+                    <Setter Property="BackgroundColor" Value="Transparent" />
+                </Style>
+                <Style TargetType="Picker">
+                    <Setter Property="FontFamily" Value="Vazirmatn" />
+                    <Setter Property="FontSize" Value="13" />
+                    <Setter Property="TextColor" Value="{StaticResource TextPrimary}" />
+                    <Setter Property="TitleColor" Value="{StaticResource TextMuted}" />
+                    <Setter Property="FlowDirection" Value="RightToLeft" />
+                </Style>
+                <Style TargetType="Button">
+                    <Setter Property="FontFamily" Value="Vazirmatn" />
+                    <Setter Property="FontSize" Value="13" />
+                    <Setter Property="FontAttributes" Value="Bold" />
+                    <Setter Property="CornerRadius" Value="14" />
+                    <Setter Property="HeightRequest" Value="52" />
+                    <Setter Property="Padding" Value="18,0" />
+                </Style>-->
+            <Style x:Key="PageTitle" TargetType="Label">
+                <Setter Property="FontSize" Value="27" />
+                <Setter Property="FontAttributes" Value="Bold" />
+                <Setter Property="LineHeight" Value="1.18" />
+            </Style>
+            <Style x:Key="PageSubtitle" TargetType="Label">
+                <Setter Property="FontSize" Value="13" />
+                <Setter Property="TextColor" Value="{StaticResource TextSecondary}" />
+                <Setter Property="LineHeight" Value="1.55" />
+            </Style>
+            <Style x:Key="SectionTitle" TargetType="Label">
+                <Setter Property="FontSize" Value="17" />
+                <Setter Property="FontAttributes" Value="Bold" />
+            </Style>
+            <Style x:Key="Card" TargetType="Border">
+                <Setter Property="BackgroundColor" Value="{StaticResource Surface}" />
+                <Setter Property="Stroke" Value="{StaticResource Border}" />
+                <Setter Property="StrokeThickness" Value="1" />
+                <Setter Property="Padding" Value="16" />
+                <Setter Property="StrokeShape">
+                    <RoundRectangle CornerRadius="18" />
+                </Setter>
+                <Setter Property="Shadow">
+                    <Shadow
+                        Brush="#16000000"
+                        Radius="18"
+                        Offset="0,6" />
+                </Setter>
+            </Style>
+            <Style x:Key="PrimaryButton" TargetType="Button">
+                <Setter Property="BackgroundColor" Value="{StaticResource Primary}" />
+                <Setter Property="TextColor" Value="White" />
+            </Style>
+            <Style x:Key="SecondaryButton" TargetType="Button">
+                <Setter Property="BackgroundColor" Value="White" />
+                <Setter Property="TextColor" Value="{StaticResource TextPrimary}" />
+                <Setter Property="BorderColor" Value="{StaticResource Border}" />
+                <Setter Property="BorderWidth" Value="1" />
+            </Style>
+
         </ResourceDictionary>
     </Application.Resources>
 </Application>

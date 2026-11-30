@@ -8,7 +8,7 @@ namespace BeautySalonBooking.Maui.Features.Main.ViewModels;
 public partial class MainViewModel : ObservableObject
 {
     [ObservableProperty]
-    private MainTab selectedTab = MainTab.Dashboard;
+    private MainTab selectedTab = MainTab.Profile;
 
     public MainViewModel(IViewService viewService)
     {

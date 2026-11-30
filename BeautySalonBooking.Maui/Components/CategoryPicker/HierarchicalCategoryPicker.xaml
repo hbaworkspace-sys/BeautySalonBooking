@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="utf-8" ?>
+
+<ContentView
+    x:Class="BeautySalonBooking.Maui.Components.CategoryPicker.HierarchicalCategoryPicker"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:category="clr-namespace:BeautySalonBooking.Maui.Components.CategoryPicker"
+    x:Name="root">
+
+    <VerticalStackLayout Spacing="13">
+
+        <!--  Search  -->
+        <Border
+            Padding="12,0"
+            BackgroundColor="{StaticResource Surface}"
+            Stroke="{StaticResource Border}"
+            StrokeShape="RoundRectangle 12"
+            StrokeThickness="1">
+
+            <Grid ColumnDefinitions="Auto,*" ColumnSpacing="10">
+
+                <Label
+                    Grid.Column="0"
+                    FontSize="17"
+                    Text="⌕"
+                    TextColor="{StaticResource TextSecondary}"
+                    VerticalOptions="Center" />
+
+                <Entry
+                    x:Name="SearchEntry"
+                    Grid.Column="1"
+                    BackgroundColor="Transparent"
+                    ClearButtonVisibility="WhileEditing"
+                    FontSize="12"
+                    Placeholder="جست‌وجوی تخصص..."
+                    PlaceholderColor="{StaticResource TextSecondary}"
+                    TextChanged="OnSearchTextChanged" />
+
+            </Grid>
+
+        </Border>
+
+        <!--  Selected Categories Header  -->
+        <Grid ColumnDefinitions="*,Auto">
+
+            <Label
+                Grid.Column="0"
+                FontAttributes="Bold"
+                FontSize="12"
+                Text="تخصص‌های انتخاب‌شده"
+                TextColor="{StaticResource TextPrimary}"
+                VerticalOptions="Center" />
+
+            <Border
+                Grid.Column="1"
+                Padding="9,3"
+                BackgroundColor="{StaticResource PrimarySoft}"
+                StrokeShape="RoundRectangle 10"
+                StrokeThickness="0">
+
+                <Label
+                    x:Name="SelectedCountLabel"
+                    FontSize="10"
+                    Text="۰ تخصص"
+                    TextColor="{StaticResource Primary}"
+                    VerticalOptions="Center" />
+
+            </Border>
+
+        </Grid>
+
+        <!--  Selected Chips  -->
+        <category:SelectedCategoryChips SelectedCategories="{Binding Source={x:Reference root}, Path=SelectedCategories}" />
+
+        <BoxView BackgroundColor="{StaticResource Border}" HeightRequest="1" />
+
+        <!--  Categories Header  -->
+        <Label
+            FontAttributes="Bold"
+            FontSize="12"
+            Text="دسته‌بندی تخصص‌ها"
+            TextColor="{StaticResource TextPrimary}" />
+
+        <!--  Category Tree  -->
+        <VerticalStackLayout
+            x:Name="CategoryTreeLayout"
+            BindableLayout.ItemsSource="{Binding Source={x:Reference root}, Path=Categories}"
+            Spacing="3">
+
+            <BindableLayout.ItemTemplate>
+                <DataTemplate>
+
+                    <category:CategoryTreeItemView
+                        Category="{Binding .}"
+                        SelectionCommand="{Binding Source={x:Reference root}, Path=SelectCategoryCommand}"
+                        SelectionCommandParameter="{Binding .}" />
+
+                </DataTemplate>
+            </BindableLayout.ItemTemplate>
+
+        </VerticalStackLayout>
+
+        <!--  Search Results  -->
+        <FlexLayout
+            x:Name="SearchResultsLayout"
+            BindableLayout.ItemsSource="{Binding Source={x:Reference root}, Path=SearchResults}"
+            Direction="Column"
+            IsVisible="False"
+            Wrap="NoWrap">
+
+            <BindableLayout.ItemTemplate>
+                <DataTemplate>
+
+                    <Button
+                        Margin="0,3"
+                        Padding="12,8"
+                        BackgroundColor="{StaticResource Surface}"
+                        BorderColor="{StaticResource Border}"
+                        BorderWidth="1"
+                        Command="{Binding Source={x:Reference root}, Path=SelectCategoryCommand}"
+                        CommandParameter="{Binding .}"
+                        CornerRadius="10"
+                        FontSize="12"
+                        HorizontalOptions="Fill"
+                        Text="{Binding Title}"
+                        TextColor="{StaticResource TextPrimary}" />
+
+                </DataTemplate>
+            </BindableLayout.ItemTemplate>
+
+        </FlexLayout>
+
+        <!--  Empty Search Result  -->
+        <Label
+            x:Name="SearchEmptyLabel"
+            FontSize="11"
+            HorizontalTextAlignment="Center"
+            IsVisible="False"
+            Text="تخصصی با این عنوان پیدا نشد."
+            TextColor="{StaticResource TextSecondary}" />
+
+    </VerticalStackLayout>
+
+</ContentView>

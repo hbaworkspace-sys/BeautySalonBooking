@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="BeautySalonBooking.Maui.Features.WorkFlows.Upgrade.Views.RegistrationWizardPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:btn="clr-namespace:BeautySalonBooking.Maui.Components.Button"
+    xmlns:ind="clr-namespace:BeautySalonBooking.Maui.Components.Indicator"
+    xmlns:local="clr-namespace:BeautySalonBooking.Maui.Features.WorkFlows.Upgrade.Views"
+    xmlns:nav="clr-namespace:BeautySalonBooking.Maui.Components.Navigation"
+    xmlns:vm="clr-namespace:BeautySalonBooking.Maui.Features.WorkFlows.Upgrade.ViewModels"
+    x:DataType="vm:RegistrationWizardViewModel"
+    BackgroundColor="#FCFAF9"
+    FlowDirection="RightToLeft"
+    NavigationPage.HasNavigationBar="False"
+    Shell.NavBarIsVisible="False">
+
+    <Grid RowDefinitions="Auto,Auto,*,Auto" RowSpacing="0">
+
+        <!--  Navigation Header  -->
+        <nav:NavigationHeaderView
+            Title="{Binding PageTitle}"
+            Grid.Row="0"
+            BackCommand="{Binding GoBackCommand}"
+            IsBackEnabled="True"
+            IsBackVisible="True" />
+
+        <!--  Step Progress  -->
+        <ind:StepProgressView
+            Grid.Row="1"
+            Counter="{Binding StepCounter}"
+            Progress="{Binding Progress}"
+            StepTitle="{Binding CurrentStepTitle}" />
+
+        <!--  Step Content  -->
+        <ScrollView Grid.Row="2" VerticalScrollBarVisibility="Never">
+
+            <VerticalStackLayout Padding="10,25,10,0">
+
+                <!--  Shared Steps  -->
+
+                <local:PersonalInformationView IsVisible="{Binding IsPersonalStep}" />
+
+                <local:IdentityVerificationView IsVisible="{Binding IsIdentityStep}" />
+
+
+                <!--  Organization Owner Steps  -->
+
+                <local:OrganizationRegistrationView IsVisible="{Binding IsOrganizationRegistrationStep}" />
+
+                <local:OrganizationLocationView IsVisible="{Binding IsOrganizationLocationStep}" />
+
+                <local:MainBranchView IsVisible="{Binding IsMainBranchStep}" />
+
+
+                <!--  Beautician Steps  -->
+
+                <local:ProfessionalInformationView IsVisible="{Binding IsProfessionalStep}" />
+
+                <local:ServicesExpertiseView IsVisible="{Binding IsServicesStep}" />
+
+                <local:WorkLocationsView IsVisible="{Binding IsWorkLocations}" />
+
+
+                <!--  Shared Final Step  -->
+
+                <local:FinalReviewView IsVisible="{Binding IsReviewStep}" />
+
+
+                <!--  Validation Message  -->
+
+                <Label
+                    Margin="0,12,0,0"
+                    FontSize="10"
+                    HorizontalTextAlignment="Center"
+                    IsVisible="{Binding ValidationMessage, Converter={StaticResource StringNotNullConverter}}"
+                    Text="{Binding ValidationMessage}"
+                    TextColor="{StaticResource Danger}" />
+
+            </VerticalStackLayout>
+
+        </ScrollView>
+
+        <!--  Continue Button  -->
+        <btn:PrimaryButtonView
+            Title="{Binding ContinueText}"
+            Grid.Row="3"
+            Margin="15"
+            Command="{Binding ContinueCommand}"
+            FillBrush="#76534B"
+            IsEnabled="{Binding CanContinue}" />
+
+    </Grid>
+</ContentPage>

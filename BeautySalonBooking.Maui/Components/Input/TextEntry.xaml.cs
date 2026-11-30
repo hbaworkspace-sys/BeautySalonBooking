@@ -15,6 +15,7 @@ public partial class TextEntry : ContentView
         UpdateText();
         UpdatePlaceholder();
         UpdateReturnType();
+        UpdateMaxLength();
     }
 
     #region Glyph
@@ -46,8 +47,37 @@ public partial class TextEntry : ContentView
     {
         GlyphLabel.Text = Glyph;
     }
+    #endregion
+
+    #region MaxLength
+    public int MaxLength
+    {
+        get => (int)GetValue(MaxLengthProperty);
+        set => SetValue(MaxLengthProperty, value);
+    }
+    public static readonly BindableProperty MaxLengthProperty =
+            BindableProperty.Create(
+                nameof(MaxLength),
+                typeof(int),
+                typeof(TextEntry),
+                100,
+                propertyChanged: OnMaxLengthChanged);
+    private static void OnMaxLengthChanged(
+        BindableObject bindable,
+        object oldValue,
+        object newValue)
+    {
+        if (bindable is TextEntry control)
+            control.UpdateMaxLength();
+    }
+    private void UpdateMaxLength()
+    {
+        MainEntry.MaxLength = MaxLength;
+    }
 
     #endregion
+
+
 
     #region Text
 

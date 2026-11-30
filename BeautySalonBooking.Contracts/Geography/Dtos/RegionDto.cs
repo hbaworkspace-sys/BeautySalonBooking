@@ -1,17 +1,12 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using BeautySalonBooking.Contracts.Geography.Enums;
 
-namespace BeautySalonBooking.Contracts.Geography.Dtos
+namespace BeautySalonBooking.Contracts.Geography.Dtos;
+
+public class RegionDto
 {
-    public class RegionDto
-    {
-        public int Id { get; set; }
-        public int? ParentId { get; set; }
-        public string Name { get; set; } = null!;
-        public string Code { get; set; } = null!;
-        public int Type { get; set; }
-    }
+    public int Id { get; init; }
+    public int? ParentId { get; init; }
+    public string Name { get; init; } = null!;
+    public string Code { get; init; } = null!;
+    public RegionType Type { get; init; }
 }

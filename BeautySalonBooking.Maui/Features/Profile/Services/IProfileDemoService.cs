@@ -2,7 +2,6 @@ using BeautySalonBooking.Maui.Features.Profile.Models;
 
 namespace BeautySalonBooking.Maui.Features.Profile.Services;
 
-/// <summary>UI-only profile data source. Replace this registration with an API implementation later.</summary>
 public interface IProfileDemoService
 {
     Task<ProfileDto> GetProfileAsync(CancellationToken cancellationToken = default);

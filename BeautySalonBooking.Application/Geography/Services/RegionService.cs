@@ -109,7 +109,7 @@ public class RegionService : IRegionService
             ParentId = x.ParentId,
             Name = x.Name,
             Code = x.Code,
-            Type = (int)x.Type
+            Type = (Contracts.Geography.Enums.RegionType)(int) x.Type
         }).ToList();
 
         return new ApiResponse_New<List<RegionDto>> { IsSuccess = true, Code = 200, Payload = result };

@@ -29,7 +29,15 @@ public class UserDto
     public List<PermissionDto> Permissions { get; set; } = new();
 
     public List<PermissionDto> Menus { get; set; } = new();
+
     public List<RoleDto> ListRoles { get; set; } = new();
+    public string? FatherName { get; set; }
+
+    public DateOnly? BirthDate { get; set; }
+
+    public string? BirthCertificateNumber { get; set; }
+
+    public string? BirthCertificateSerial { get; set; }
 }
 
 public class CreateUserRequest

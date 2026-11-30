@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView
+    x:Class="BeautySalonBooking.Maui.Components.Input.EditorWithTitle"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml">
+
+    <VerticalStackLayout Spacing="2">
+
+        <Border
+            x:Name="EditorBorder"
+            BackgroundColor="White"
+            Stroke="#EEE8ED"
+            StrokeThickness="1">
+
+            <Border.StrokeShape>
+                <RoundRectangle CornerRadius="13" />
+            </Border.StrokeShape>
+
+            <Border.GestureRecognizers>
+                <TapGestureRecognizer Tapped="TapGestureRecognizer_Tapped" />
+            </Border.GestureRecognizers>
+
+            <VerticalStackLayout Padding="12,8" Spacing="0">
+
+                <Label
+                    x:Name="TitleLabel"
+                    FontAttributes="Bold"
+                    FontSize="11"
+                    TextColor="#76534B" />
+
+                <Editor
+                    x:Name="MainEditor"
+                    Margin="0,0,0,-17"
+                    AutoSize="TextChanges"
+                    BackgroundColor="Transparent"
+                    FlowDirection="RightToLeft"
+                    FontFamily="Sans"
+                    FontSize="13"
+                    PlaceholderColor="Gray"
+                    TextChanged="MainEditor_TextChanged"
+                    TextColor="Gray" />
+
+            </VerticalStackLayout>
+
+        </Border>
+
+        <Label
+            x:Name="ErrorLabel"
+            Margin="15,0"
+            FontSize="11"
+            IsVisible="False"
+            TextColor="#EA6A96" />
+
+    </VerticalStackLayout>
+
+</ContentView>

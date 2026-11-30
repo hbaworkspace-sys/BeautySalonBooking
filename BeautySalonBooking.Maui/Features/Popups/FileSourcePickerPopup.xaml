@@ -1,0 +1,281 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<toolkit:Popup
+    x:Class="BeautySalonBooking.Maui.Features.Popups.FileSourcePickerPopup"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+    x:Name="root"
+    HorizontalOptions="Fill"
+    VerticalOptions="End"
+    Color="Transparent">
+
+    <Border
+        Padding="22,12,22,25"
+        BackgroundColor="#FFFFFF"
+        StrokeThickness="0">
+
+        <Border.StrokeShape>
+            <RoundRectangle CornerRadius="28,28,0,0" />
+        </Border.StrokeShape>
+
+        <VerticalStackLayout Spacing="19">
+
+            <!--  Header  -->
+
+            <Grid ColumnDefinitions="*,Auto">
+
+                <VerticalStackLayout Spacing="5">
+
+                    <Label
+                        FontAttributes="Bold"
+                        FontSize="17"
+                        Text="انتخاب تصویر"
+                        TextColor="#302825" />
+
+                    <Label
+                        FontSize="11"
+                        Text="تصویر موردنظرتان را از یکی از روش‌های زیر انتخاب کنید."
+                        TextColor="#968983" />
+
+                </VerticalStackLayout>
+
+                <Border
+                    Grid.Column="1"
+                    BackgroundColor="#F7F3F1"
+                    HeightRequest="34"
+                    StrokeThickness="0"
+                    VerticalOptions="Start"
+                    WidthRequest="34">
+
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="12" />
+                    </Border.StrokeShape>
+
+                    <Label
+                        FontAttributes="Bold"
+                        FontSize="19"
+                        HorizontalTextAlignment="Center"
+                        Text="×"
+                        TextColor="#79665D"
+                        VerticalTextAlignment="Center">
+
+                        <Label.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnCloseTapped" />
+                        </Label.GestureRecognizers>
+
+                    </Label>
+
+                </Border>
+
+            </Grid>
+
+            <!--  Selection Options  -->
+
+            <Grid ColumnDefinitions="*,*,*" ColumnSpacing="10">
+
+                <!--  Camera  -->
+
+                <Border
+                    Grid.Column="0"
+                    Padding="8,14"
+                    BackgroundColor="#F9F3F0"
+                    Stroke="#EFE2DC"
+                    StrokeThickness="1">
+
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="18" />
+                    </Border.StrokeShape>
+
+                    <VerticalStackLayout HorizontalOptions="Center" Spacing="10">
+
+                        <Border
+                            BackgroundColor="#76534B"
+                            HeightRequest="52"
+                            StrokeThickness="0"
+                            WidthRequest="52">
+
+                            <Border.StrokeShape>
+                                <RoundRectangle CornerRadius="17" />
+                            </Border.StrokeShape>
+
+                            <Label
+                                FontFamily="MaterialIconsRnd"
+                                FontSize="27"
+                                HorizontalTextAlignment="Center"
+                                Text="photo_camera"
+                                TextColor="White"
+                                VerticalTextAlignment="Center" />
+
+                        </Border>
+
+                        <VerticalStackLayout Spacing="3">
+
+                            <Label
+                                FontAttributes="Bold"
+                                FontSize="11"
+                                HorizontalTextAlignment="Center"
+                                Text="دوربین"
+                                TextColor="#44352F" />
+
+                            <Label
+                                FontSize="9"
+                                HorizontalTextAlignment="Center"
+                                Text="ثبت عکس جدید"
+                                TextColor="#99877E" />
+
+                        </VerticalStackLayout>
+
+                    </VerticalStackLayout>
+
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnCameraTapped" />
+                    </Border.GestureRecognizers>
+
+                </Border>
+
+                <!--  Gallery  -->
+
+                <Border
+                    Grid.Column="1"
+                    Padding="8,14"
+                    BackgroundColor="#F5F4F9"
+                    Stroke="#E8E5F0"
+                    StrokeThickness="1">
+
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="18" />
+                    </Border.StrokeShape>
+
+                    <VerticalStackLayout HorizontalOptions="Center" Spacing="10">
+
+                        <Border
+                            BackgroundColor="#77709A"
+                            HeightRequest="52"
+                            StrokeThickness="0"
+                            WidthRequest="52">
+
+                            <Border.StrokeShape>
+                                <RoundRectangle CornerRadius="17" />
+                            </Border.StrokeShape>
+
+                            <Label
+                                FontFamily="MaterialIconsRnd"
+                                FontSize="27"
+                                HorizontalTextAlignment="Center"
+                                Text="photo_library"
+                                TextColor="White"
+                                VerticalTextAlignment="Center" />
+
+                        </Border>
+
+                        <VerticalStackLayout Spacing="3">
+
+                            <Label
+                                FontAttributes="Bold"
+                                FontSize="11"
+                                HorizontalTextAlignment="Center"
+                                Text="گالری"
+                                TextColor="#443C55" />
+
+                            <Label
+                                FontSize="9"
+                                HorizontalTextAlignment="Center"
+                                Text="تصاویر ذخیره‌شده"
+                                TextColor="#938CA4" />
+
+                        </VerticalStackLayout>
+
+                    </VerticalStackLayout>
+
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnGalleryTapped" />
+                    </Border.GestureRecognizers>
+
+                </Border>
+
+                <!--  Files  -->
+
+                <Border
+                    Grid.Column="2"
+                    Padding="8,14"
+                    BackgroundColor="#F1F6F3"
+                    Stroke="#DFEAE2"
+                    StrokeThickness="1">
+
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="18" />
+                    </Border.StrokeShape>
+
+                    <VerticalStackLayout HorizontalOptions="Center" Spacing="10">
+
+                        <Border
+                            BackgroundColor="#56836B"
+                            HeightRequest="52"
+                            StrokeThickness="0"
+                            WidthRequest="52">
+
+                            <Border.StrokeShape>
+                                <RoundRectangle CornerRadius="17" />
+                            </Border.StrokeShape>
+
+                            <Label
+                                FontFamily="MaterialIconsRnd"
+                                FontSize="27"
+                                HorizontalTextAlignment="Center"
+                                Text="folder_open"
+                                TextColor="White"
+                                VerticalTextAlignment="Center" />
+
+                        </Border>
+
+                        <VerticalStackLayout Spacing="3">
+
+                            <Label
+                                FontAttributes="Bold"
+                                FontSize="11"
+                                HorizontalTextAlignment="Center"
+                                Text="فایل‌ها"
+                                TextColor="#354A3C" />
+
+                            <Label
+                                FontSize="9"
+                                HorizontalTextAlignment="Center"
+                                Text="تصویر یا PDF"
+                                TextColor="#82958A" />
+
+                        </VerticalStackLayout>
+
+                    </VerticalStackLayout>
+
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnFileTapped" />
+                    </Border.GestureRecognizers>
+
+                </Border>
+
+            </Grid>
+
+            <!--  Footer  -->
+
+            <HorizontalStackLayout HorizontalOptions="Center" Spacing="6">
+
+                <Label
+                    FontFamily="MaterialIconsRnd"
+                    FontSize="14"
+                    Text="lock"
+                    TextColor="#A18E84"
+                    VerticalTextAlignment="Center" />
+
+                <Label
+                    FontSize="10"
+                    Text="اطلاعات و تصاویر شما به‌صورت امن نگهداری می‌شوند."
+                    TextColor="#A18E84"
+                    VerticalTextAlignment="Center" />
+
+            </HorizontalStackLayout>
+
+        </VerticalStackLayout>
+
+    </Border>
+
+</toolkit:Popup>

@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ContentView
+    x:Class="BeautySalonBooking.Maui.Components.Review.ReviewDocumentItemView"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Name="Root">
+
+    <Border
+        Padding="12"
+        BackgroundColor="{StaticResource SurfaceSoft}"
+        StrokeShape="RoundRectangle 12"
+        StrokeThickness="0">
+
+        <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="10">
+
+            <!--  Document Icon  -->
+            <Border
+                BackgroundColor="White"
+                HeightRequest="34"
+                StrokeShape="RoundRectangle 9"
+                StrokeThickness="0"
+                VerticalOptions="Center"
+                WidthRequest="34">
+
+                <Label
+                    FontSize="17"
+                    HorizontalTextAlignment="Center"
+                    Text="▤"
+                    TextColor="{StaticResource TextSecondary}"
+                    VerticalTextAlignment="Center" />
+
+            </Border>
+
+            <!--  Document Information  -->
+            <VerticalStackLayout
+                Grid.Column="1"
+                Spacing="3"
+                VerticalOptions="Center">
+
+                <Label
+                    FontAttributes="Bold"
+                    FontSize="10"
+                    Text="{Binding Source={x:Reference Root}, Path=Document.Title}" />
+
+                <Label
+                    FontSize="8"
+                    Text="{Binding Source={x:Reference Root}, Path=Document.Description}"
+                    TextColor="{StaticResource TextMuted}" />
+
+            </VerticalStackLayout>
+
+            <!--  Upload Status  -->
+            <Grid Grid.Column="2" VerticalOptions="Center">
+
+                <Button
+                    Padding="2,4"
+                    BackgroundColor="Transparent"
+                    Command="{Binding Source={x:Reference Root}, Path=UploadCommand}"
+                    CommandParameter="{Binding Source={x:Reference Root}, Path=Document.DocumentType}"
+                    FontSize="9"
+                    HeightRequest="30"
+                    Text="افزودن"
+                    TextColor="{StaticResource Primary}">
+
+                    <Button.Triggers>
+                        <DataTrigger
+                            Binding="{Binding Source={x:Reference Root}, Path=Document.IsUploaded}"
+                            TargetType="Button"
+                            Value="True">
+
+                            <Setter Property="IsVisible" Value="False" />
+
+                        </DataTrigger>
+                    </Button.Triggers>
+
+                </Button>
+
+                <Label
+                    FontAttributes="Bold"
+                    FontSize="9"
+                    IsVisible="{Binding Source={x:Reference Root}, Path=Document.IsUploaded}"
+                    Text="✓ افزوده شد"
+                    TextColor="{StaticResource Success}"
+                    VerticalTextAlignment="Center" />
+
+            </Grid>
+
+        </Grid>
+
+    </Border>
+
+</ContentView>

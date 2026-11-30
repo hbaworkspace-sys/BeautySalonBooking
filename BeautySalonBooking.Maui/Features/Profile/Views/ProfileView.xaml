@@ -158,8 +158,61 @@
                     </Grid>
                 </Border>
 
-                <Grid
+                <Border
                     Grid.Row="1"
+                    Margin="16,0"
+                    BackgroundColor="#704D40"
+                    StrokeShape="RoundRectangle 20"
+                    StrokeThickness="0">
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding GoToUpgradeAccountCommand}" />
+                    </Border.GestureRecognizers>
+                    <Grid
+                        Padding="16,18"
+                        ColumnDefinitions="48,*,auto"
+                        ColumnSpacing="13">
+                        <Border
+                            Grid.Column="0"
+                            BackgroundColor="#18FFFFFF"
+                            HeightRequest="46"
+                            StrokeShape="RoundRectangle 14"
+                            StrokeThickness="0"
+                            WidthRequest="46">
+                            <Label
+                                FontAttributes="Bold"
+                                FontSize="20"
+                                HorizontalTextAlignment="Center"
+                                Text="✦"
+                                TextColor="#EED7CE"
+                                VerticalTextAlignment="Center" />
+                        </Border>
+                        <VerticalStackLayout Grid.Column="1" Spacing="3">
+                            <Label
+                                FontAttributes="Bold"
+                                FontSize="9"
+                                Text="همراه ما رشد کنید"
+                                TextColor="#DAB9AD" />
+                            <Label
+                                FontAttributes="Bold"
+                                FontSize="18"
+                                Text="ارتقای حساب کاربری"
+                                TextColor="White" />
+                            <Label
+                                FontSize="10"
+                                Text="دسترسی به ابزارها و فرصت‌های حرفه‌ای"
+                                TextColor="#E6D9D4" />
+                        </VerticalStackLayout>
+                        <Label
+                            Grid.Column="2"
+                            FontSize="40"
+                            Text="›"
+                            TextColor="White"
+                            VerticalTextAlignment="Center" />
+                    </Grid>
+                </Border>
+
+                <Grid
+                    Grid.Row="2"
                     Padding="16,0"
                     ColumnDefinitions="*,*"
                     ColumnSpacing="10"
@@ -197,7 +250,7 @@
 
                 <card:SectionCardView
                     Title="حساب کاربری"
-                    Grid.Row="2"
+                    Grid.Row="3"
                     Margin="16,0">
 
                     <profile:SettingsRowView
@@ -222,7 +275,7 @@
 
                 <card:SectionCardView
                     Title="فعالیت های من"
-                    Grid.Row="3"
+                    Grid.Row="4"
                     Margin="16,0">
 
                     <profile:SettingsRowView Title="اخرین فعالیت ها" Icon="history" />
@@ -235,7 +288,7 @@
 
                 <card:SectionCardView
                     Title="تنظیمات برنامه"
-                    Grid.Row="4"
+                    Grid.Row="5"
                     Margin="16,0">
 
                     <profile:SettingsRowView
@@ -261,7 +314,7 @@
 
                 <card:SectionCardView
                     Title="پشتیبانی"
-                    Grid.Row="5"
+                    Grid.Row="6"
                     Margin="16,0">
 
                     <profile:SettingsRowView Title="راهنمای استفاده" Icon="Menu_book" />
@@ -276,7 +329,7 @@
 
                 <card:SectionCardView
                     Title="عملیات حساب"
-                    Grid.Row="6"
+                    Grid.Row="7"
                     Margin="16,0">
 
                     <profile:SettingsRowView Title="خروج از حساب" Icon="logout" />

@@ -1,0 +1,197 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ContentView
+    x:Class="BeautySalonBooking.Maui.Features.WorkFlows.Upgrade.Views.OrganizationLocationView"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:combo="clr-namespace:BeautySalonBooking.Maui.Components.ComboBox"
+    xmlns:input="clr-namespace:BeautySalonBooking.Maui.Components.Input"
+    xmlns:vm="clr-namespace:BeautySalonBooking.Maui.Features.WorkFlows.Upgrade.ViewModels"
+    x:DataType="vm:RegistrationWizardViewModel">
+
+    <VerticalStackLayout Margin="5,0" Spacing="17">
+
+        <Label Style="{StaticResource PageTitle}" Text="موقعیت مکانی را مشخص کنید" />
+
+        <Label Style="{StaticResource PageSubtitle}" Text="موقعیت سازمان خود را روی نقشه مشخص کنید تا مشتریان بتوانند به‌راحتی شما را پیدا کنند." />
+
+        <Border
+            BackgroundColor="{StaticResource SurfaceSoft}"
+            Stroke="{StaticResource Border}"
+            StrokeShape="RoundRectangle 19">
+
+            <Grid FlowDirection="LeftToRight" HeightRequest="250">
+
+                <Grid BackgroundColor="{StaticResource SurfaceSoft}" RowDefinitions="*,Auto">
+
+                    <VerticalStackLayout
+                        HorizontalOptions="Center"
+                        Spacing="8"
+                        VerticalOptions="Center">
+
+                        <Label
+                            FontSize="32"
+                            HorizontalTextAlignment="Center"
+                            Text="📍" />
+
+                        <Label
+                            FontAttributes="Bold"
+                            FontSize="12"
+                            HorizontalTextAlignment="Center"
+                            Text="انتخاب موقعیت روی نقشه"
+                            TextColor="{StaticResource TextPrimary}" />
+
+                        <Label
+                            FontSize="10"
+                            HorizontalTextAlignment="Center"
+                            Text="پس از راه‌اندازی نقشه، می‌توانید نشانگر را جابه‌جا کنید."
+                            TextColor="{StaticResource TextMuted}" />
+
+                    </VerticalStackLayout>
+
+                    <!--  Coordinates  -->
+                    <Border
+                        Grid.Row="1"
+                        Margin="10"
+                        Padding="10,7"
+                        BackgroundColor="White"
+                        HorizontalOptions="Center"
+                        StrokeShape="RoundRectangle 10"
+                        StrokeThickness="0">
+
+                        <Label
+                            FlowDirection="RightToLeft"
+                            FontAttributes="Bold"
+                            FontSize="10"
+                            Text="{Binding OrganizationLocation.CoordinateText}"
+                            TextColor="{StaticResource Success}" />
+
+                    </Border>
+                </Grid>
+
+                <!--  Address Search  -->
+                <Border
+                    Margin="12"
+                    Padding="12,0"
+                    BackgroundColor="White"
+                    HorizontalOptions="Fill"
+                    Stroke="{StaticResource Border}"
+                    StrokeShape="RoundRectangle 12"
+                    VerticalOptions="Start">
+
+                    <Entry
+                        FlowDirection="RightToLeft"
+                        HeightRequest="44"
+                        Placeholder="جست‌وجوی خیابان یا مکان شاخص"
+                        Text="{Binding OrganizationLocation.SearchAddress, Mode=TwoWay}" />
+
+                </Border>
+
+            </Grid>
+        </Border>
+
+        <combo:ComboBoxOverlayHost>
+            <combo:ComboBoxOverlayHost.MainContent>
+                <VerticalStackLayout Spacing="17">
+
+                    <Grid
+                        ColumnDefinitions="*,*"
+                        ColumnSpacing="11"
+                        RowDefinitions="Auto,Auto,Auto"
+                        RowSpacing="12">
+
+                        <combo:AppComboBox
+                            Title="کشور"
+                            Grid.Row="0"
+                            Grid.Column="0"
+                            DisplayMemberPath="Name"
+                            IsSearchEnabled="False"
+                            ItemsSource="{Binding Countries}"
+                            Placeholder="انتخاب کشور"
+                            SelectedItem="{Binding OrganizationLocation.Country, Mode=TwoWay}"
+                            ValueMemberPath="Id" />
+
+                        <combo:AppComboBox
+                            Title="استان"
+                            Grid.Row="0"
+                            Grid.Column="1"
+                            DisplayMemberPath="Name"
+                            IsSearchEnabled="True"
+                            ItemsSource="{Binding Provinces}"
+                            Placeholder="انتخاب استان"
+                            SelectedItem="{Binding OrganizationLocation.Province, Mode=TwoWay}"
+                            ValueMemberPath="Id" />
+
+                        <combo:AppComboBox
+                            Title="شهرستان"
+                            Grid.Row="1"
+                            Grid.Column="0"
+                            DisplayMemberPath="Name"
+                            IsSearchEnabled="True"
+                            ItemsSource="{Binding Counties}"
+                            Placeholder="انتخاب شهرستان"
+                            SelectedItem="{Binding OrganizationLocation.County, Mode=TwoWay}"
+                            ValueMemberPath="Id" />
+
+
+                        <combo:AppComboBox
+                            Title="بخش"
+                            Grid.Row="1"
+                            Grid.Column="1"
+                            DisplayMemberPath="Name"
+                            IsSearchEnabled="True"
+                            ItemsSource="{Binding Districts}"
+                            Placeholder="انتخاب بخش"
+                            SelectedItem="{Binding OrganizationLocation.District, Mode=TwoWay}"
+                            ValueMemberPath="Id" />
+
+                        <combo:AppComboBox
+                            Title="دهستان"
+                            Grid.Row="2"
+                            Grid.Column="0"
+                            DisplayMemberPath="Name"
+                            IsSearchEnabled="True"
+                            ItemsSource="{Binding RuralDistricts}"
+                            Placeholder="انتخاب دهستان"
+                            SelectedItem="{Binding OrganizationLocation.RuralDistrict, Mode=TwoWay}"
+                            ValueMemberPath="Id" />
+
+                        <combo:AppComboBox
+                            Title="روستا"
+                            Grid.Row="2"
+                            Grid.Column="1"
+                            DisplayMemberPath="Name"
+                            IsSearchEnabled="True"
+                            ItemsSource="{Binding Villages}"
+                            Placeholder="انتخاب روستا"
+                            SelectedItem="{Binding OrganizationLocation.Village, Mode=TwoWay}"
+                            ValueMemberPath="Id" />
+
+                    </Grid>
+
+                    <input:EditorWithTitle
+                        Title="نشانی کامل"
+                        AutoSize="TextChanges"
+                        EditorHeight="105"
+                        Placeholder="نام خیابان، کوچه، پلاک و واحد را وارد کنید"
+                        Text="{Binding OrganizationLocation.FullAddress, Mode=TwoWay}" />
+
+                    <input:NumericEntryWithTitle
+                        Title="کد پستی"
+                        MaxLength="10"
+                        NumericType="Price"
+                        Placeholder="کد پستی ۱۰ رقمی"
+                        Text="{Binding OrganizationLocation.PostalCode, Mode=TwoWay}" />
+
+                    <Button
+                        BackgroundColor="{StaticResource SuccessSoft}"
+                        Command="{Binding ConfirmLocationCommand}"
+                        Text="تأیید موقعیت مکانی"
+                        TextColor="{StaticResource Success}" />
+
+                </VerticalStackLayout>
+            </combo:ComboBoxOverlayHost.MainContent>
+        </combo:ComboBoxOverlayHost>
+
+    </VerticalStackLayout>
+
+</ContentView>

@@ -160,6 +160,7 @@
                 </CollectionView>
 
             </VerticalStackLayout>
+
         </ScrollView>
         <indicator:LoadingIndicator
             Grid.Row="1"

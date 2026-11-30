@@ -1,0 +1,162 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ContentView
+    x:Class="BeautySalonBooking.Maui.Features.WorkFlows.Upgrade.Views.OrganizationRegistrationView"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:combo="clr-namespace:BeautySalonBooking.Maui.Components.ComboBox"
+    xmlns:input="clr-namespace:BeautySalonBooking.Maui.Components.Input"
+    xmlns:models="clr-namespace:BeautySalonBooking.Maui.Features.WorkFlows.Upgrade.Models"
+    xmlns:vm="clr-namespace:BeautySalonBooking.Maui.Features.WorkFlows.Upgrade.ViewModels"
+    x:Name="Root"
+    x:DataType="vm:RegistrationWizardViewModel">
+
+    <VerticalStackLayout Margin="5,0" Spacing="17">
+
+        <Label Style="{StaticResource PageTitle}" Text="سازمان خود را معرفی کنید" />
+
+        <Label Style="{StaticResource PageSubtitle}" Text="اطلاعات سازمان خود را وارد کنید تا مشتریان بتوانند کسب‌وکار شما را بهتر بشناسند." />
+
+        <Border
+            BackgroundColor="{StaticResource SurfaceSoft}"
+            StrokeShape="RoundRectangle 17"
+            StrokeThickness="0">
+
+            <Grid
+                Padding="14"
+                ColumnDefinitions="80,*"
+                ColumnSpacing="14">
+
+                <Border
+                    Grid.Column="0"
+                    BackgroundColor="White"
+                    Stroke="{StaticResource Border}"
+                    StrokeShape="RoundRectangle 16">
+
+                    <Grid>
+                        <Label Style="{StaticResource GlyphLable}" Text="photo_camera" />
+
+                        <Image
+                            Aspect="AspectFit"
+                            HeightRequest="80"
+                            Source="{Binding OrganizationInformation.LogoPreview}"
+                            WidthRequest="80" />
+                    </Grid>
+
+                </Border>
+
+                <VerticalStackLayout
+                    Grid.Column="1"
+                    Spacing="4"
+                    VerticalOptions="Center">
+
+                    <Label
+                        FontAttributes="Bold"
+                        FontSize="11"
+                        Text="لوگو سازمان" />
+
+                    <Label
+                        FontSize="9"
+                        Text="تصویر مربع JPG یا PNG، حداقل ۴۰۰ × ۴۰۰"
+                        TextColor="{StaticResource TextMuted}" />
+
+                    <Button
+                        BackgroundColor="{StaticResource PrimarySoft}"
+                        Command="{Binding AddOrganizationLogoCommand}"
+                        FontSize="10"
+                        HeightRequest="28"
+                        HorizontalOptions="Start"
+                        Text="بارگذاری تصویر"
+                        TextColor="{StaticResource Primary}" />
+
+                </VerticalStackLayout>
+
+
+            </Grid>
+
+        </Border>
+
+        <input:TextEntryWithTitle
+            Title="نام سازمان"
+            Placeholder="نام سازمان خود را وارد کنید"
+            Text="{Binding OrganizationInformation.Title, Mode=TwoWay}" />
+
+
+        <combo:ComboBoxOverlayHost>
+            <combo:ComboBoxOverlayHost.MainContent>
+                <VerticalStackLayout Spacing="17">
+
+                    <combo:AppComboBox
+                        Title="نوع سازمان"
+                        DisplayMemberPath="{Binding Title}"
+                        IsSearchEnabled="True"
+                        ItemsSource="{Binding OrganizationTypes}"
+                        Placeholder="انتخاب نوع"
+                        SelectedItem="{Binding OrganizationInformation.SelectedTypeOption, Mode=TwoWay}"
+                        ValueMemberPath="Id" />
+
+                    <input:TextEntryWithTitle
+                        Title="شماره مجوز کسب‌وکار"
+                        Placeholder="شماره مجوز را وارد کنید"
+                        Text="{Binding OrganizationInformation.LicenseNumber, Mode=TwoWay}" />
+
+                    <VerticalStackLayout Spacing="12">
+
+                        <Label
+                            FontAttributes="Bold"
+                            FontSize="12"
+                            Text="مدارک موردنیاز کسب‌وکار" />
+
+                        <VerticalStackLayout BindableLayout.ItemsSource="{Binding OrganizationDocuments}" Spacing="12">
+
+                            <BindableLayout.ItemTemplate>
+                                <DataTemplate x:DataType="models:RequiredDocumentModel">
+
+                                    <input:FileUploadView
+                                        Title="{Binding Title}"
+                                        Command="{Binding Source={x:Reference Root}, Path=BindingContext.UploadRequiredDocumentCommand, x:DataType=vm:RegistrationWizardViewModel}"
+                                        CommandParameter="{Binding DocumentTypeId}"
+                                        ErrorMessage="{Binding ErrorMessage}"
+                                        File="{Binding SelectedFile}"
+                                        FileName="{Binding FileName}"
+                                        FileSizeText="{Binding FileSizeText}"
+                                        HasFile="{Binding HasFile}"
+                                        IsBusy="{Binding IsBusy}"
+                                        IsUploaded="False"
+                                        PreviewCommand="{Binding Source={x:Reference Root}, Path=BindingContext.PreviewRequiredDocumentCommand, x:DataType=vm:RegistrationWizardViewModel}"
+                                        PreviewCommandParameter="{Binding DocumentTypeId}"
+                                        PreviewSource="{Binding Preview}"
+                                        RemoveCommand="{Binding Source={x:Reference Root}, Path=BindingContext.RemoveRequiredDocumentCommand, x:DataType=vm:RegistrationWizardViewModel}"
+                                        RemoveCommandParameter="{Binding DocumentTypeId}"
+                                        Subtitle="ثبت تصویر یا انتخاب فایل" />
+
+                                </DataTemplate>
+                            </BindableLayout.ItemTemplate>
+
+                        </VerticalStackLayout>
+
+                    </VerticalStackLayout>
+
+                    <input:EditorWithTitle
+                        Title="توضیحات سازمان"
+                        AutoSize="TextChanges"
+                        EditorHeight="105"
+                        Placeholder="درباره سازمان و فعالیت‌های آن توضیح دهید..."
+                        Text="{Binding OrganizationInformation.Description, Mode=TwoWay}" />
+
+                    <input:PhoneNumberEntryWithTitle
+                        Title="شماره تماس سازمان"
+                        Placeholder="شماره تماس را وارد کنید"
+                        Text="{Binding OrganizationInformation.PhoneNumber, Mode=TwoWay}" />
+
+                </VerticalStackLayout>
+            </combo:ComboBoxOverlayHost.MainContent>
+        </combo:ComboBoxOverlayHost>
+
+        <input:TextEntryWithTitle
+            Title="صفحه اینستاگرام"
+            Placeholder="instagram.com/your-organization"
+            Text="{Binding OrganizationInformation.Instagram, Mode=TwoWay}" />
+
+    </VerticalStackLayout>
+
+</ContentView>

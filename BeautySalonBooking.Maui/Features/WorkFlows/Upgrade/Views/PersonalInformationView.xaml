@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView
+    x:Class="BeautySalonBooking.Maui.Features.WorkFlows.Upgrade.Views.PersonalInformationView"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:combo="clr-namespace:BeautySalonBooking.Maui.Components.ComboBox"
+    xmlns:input="clr-namespace:BeautySalonBooking.Maui.Components.Input"
+    xmlns:vm="clr-namespace:BeautySalonBooking.Maui.Features.WorkFlows.Upgrade.ViewModels"
+    x:DataType="vm:RegistrationWizardViewModel">
+
+    <VerticalStackLayout Margin="5,0" Spacing="17">
+
+        <Label Style="{StaticResource PageTitle}" Text="درباره خودتان بگویید" />
+
+        <Label Style="{StaticResource PageSubtitle}" Text="نام قانونی خود را دقیقاً مطابق مدرک هویتی وارد کنید." />
+
+        <!--  نام  -->
+        <input:TextEntryWithTitle
+            Title="نام"
+            MaxLength="50"
+            Placeholder="نام خود را وارد کنید"
+            Text="{Binding PersonalInformation.FirstName, Mode=TwoWay}"
+            TextType="PersonName" />
+
+        <!--  نام خانوادگی  -->
+        <input:TextEntryWithTitle
+            Title="نام خانوادگی"
+            MaxLength="50"
+            Placeholder="نام خانوادگی خود را وارد کنید"
+            Text="{Binding PersonalInformation.LastName, Mode=TwoWay}"
+            TextType="PersonName" />
+
+        <!--  نام پدر  -->
+        <input:TextEntryWithTitle
+            Title="نام پدر"
+            MaxLength="50"
+            Placeholder="نام پدر خود را وارد کنید"
+            Text="{Binding PersonalInformation.FatherName, Mode=TwoWay}"
+            TextType="PersonName" />
+
+        <!--  تاریخ تولد  -->
+        <input:TextEntryWithTitle
+            Title="تاریخ تولد (اختیاری)"
+            IsReadOnly="False"
+            MaxLength="10"
+            Placeholder="1377/09/24"
+            Text="{Binding PersonalInformation.BirthDate, Mode=TwoWay}"
+            TextType="Date" />
+
+        <!--  کد ملی  -->
+        <input:TextEntryWithTitle
+            Title="کد ملی"
+            IsEnabled="False"
+            MaxLength="10"
+            Placeholder="کد ملی"
+            Text="{Binding PersonalInformation.NationalCode}"
+            TextType="None" />
+
+        <!--  شماره سریال  -->
+        <input:TextEntryWithTitle
+            Title="شماره سریال"
+            MaxLength="10"
+            Placeholder="شماره سریال"
+            Text="{Binding PersonalInformation.BirthCertificateSerial}"
+            TextType="AlphaNumeric" />
+
+        <!--  شماره سریال  -->
+        <input:TextEntryWithTitle
+            Title="شماره شناسنامه"
+            MaxLength="10"
+            Placeholder="شماره شناسنامه"
+            Text="{Binding PersonalInformation.BirthCertificateNumber}"
+            TextType="None" />
+
+        <!--  ایمیل  -->
+        <input:TextEntryWithTitle
+            Title="ایمیل (اختیاری)"
+            MaxLength="150"
+            Placeholder="example@gmail.com"
+            Text="{Binding PersonalInformation.Email, Mode=TwoWay}"
+            TextType="Email" />
+
+        <!--  شماره موبایل  -->
+        <input:PhoneNumberEntryWithTitle
+            Title="شماره موبایل"
+            IsEnabled="False"
+            Placeholder="شماره موبایل"
+            Text="{Binding PersonalInformation.MobileNumber}" />
+
+        <HorizontalStackLayout HorizontalOptions="Center" Spacing="7">
+
+            <Label
+                FontSize="10"
+                Text="اطلاعات شخصی شما رمزنگاری و محافظت می‌شود."
+                TextColor="{StaticResource TextSecondary}" />
+
+            <Label
+                FontAttributes="Bold"
+                FontSize="14"
+                Style="{x:StaticResource GlyphLable}"
+                Text="lock" />
+
+        </HorizontalStackLayout>
+
+    </VerticalStackLayout>
+</ContentView>

@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView
+    x:Class="BeautySalonBooking.Maui.Features.WorkFlows.Upgrade.Views.IdentityVerificationView"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:card="clr-namespace:BeautySalonBooking.Maui.Components.Card"
+    xmlns:icon="clr-namespace:BeautySalonBooking.Maui.Resources"
+    xmlns:input="clr-namespace:BeautySalonBooking.Maui.Components.Input"
+    xmlns:models="clr-namespace:BeautySalonBooking.Maui.Features.WorkFlows.Upgrade.Models"
+    xmlns:vm="clr-namespace:BeautySalonBooking.Maui.Features.WorkFlows.Upgrade.ViewModels"
+    x:Name="Root"
+    x:DataType="vm:RegistrationWizardViewModel">
+
+    <VerticalStackLayout Margin="5,0" Spacing="17">
+
+        <Label Style="{StaticResource PageTitle}" Text="هویت خود را تأیید کنید" />
+
+        <Label Style="{StaticResource PageSubtitle}" Text="مدارک موردنیاز برای بررسی درخواست ارتقای حساب خود را بارگذاری کنید." />
+
+        <!--  امنیت مدارک  -->
+
+        <Border BackgroundColor="{StaticResource PrimarySoft}" StrokeThickness="0">
+
+            <Border.StrokeShape>
+                <RoundRectangle CornerRadius="17" />
+            </Border.StrokeShape>
+
+            <Grid
+                Padding="15"
+                ColumnDefinitions="40,*"
+                ColumnSpacing="12">
+
+                <VerticalStackLayout
+                    Grid.Column="1"
+                    Spacing="3"
+                    VerticalOptions="Center">
+
+                    <Label
+                        FontAttributes="Bold"
+                        FontSize="11"
+                        Text="احراز هویت امن" />
+
+                    <Label
+                        FontSize="10"
+                        LineHeight="1.5"
+                        Text="مدارک شما صرفاً برای بررسی و تأیید درخواست استفاده می‌شوند."
+                        TextColor="{StaticResource TextSecondary}" />
+
+                </VerticalStackLayout>
+
+                <Border
+                    Grid.Column="0"
+                    BackgroundColor="White"
+                    HeightRequest="50"
+                    StrokeThickness="0"
+                    WidthRequest="40">
+
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="12" />
+                    </Border.StrokeShape>
+
+                    <Label
+                        FontAttributes="Bold"
+                        HorizontalTextAlignment="Center"
+                        Style="{StaticResource GlyphLable}"
+                        Text="{x:Static icon:IconSymbols.Security}"
+                        TextColor="{StaticResource Primary}"
+                        VerticalTextAlignment="Center" />
+
+                </Border>
+
+            </Grid>
+
+        </Border>
+
+        <Label
+            Margin="0,8,0,0"
+            FontAttributes="Bold"
+            FontSize="12"
+            Text="مدارک موردنیاز" />
+
+        <ActivityIndicator
+            IsRunning="{Binding IsLoadingRequiredDocuments}"
+            IsVisible="{Binding IsLoadingRequiredDocuments}"
+            Color="{StaticResource Primary}" />
+
+        <VerticalStackLayout BindableLayout.ItemsSource="{Binding IdentityDocuments}" Spacing="12">
+            <BindableLayout.ItemTemplate>
+                <DataTemplate x:DataType="models:RequiredDocumentModel">
+
+                    <input:FileUploadView
+                        Title="{Binding Title}"
+                        Command="{Binding Source={x:Reference Root}, Path=BindingContext.UploadRequiredDocumentCommand, x:DataType=vm:RegistrationWizardViewModel}"
+                        CommandParameter="{Binding DocumentTypeId}"
+                        ErrorMessage="{Binding ErrorMessage}"
+                        File="{Binding SelectedFile}"
+                        FileName="{Binding FileName}"
+                        FileSizeText="{Binding FileSizeText}"
+                        HasFile="{Binding HasFile}"
+                        IsBusy="{Binding IsBusy}"
+                        IsUploaded="False"
+                        PreviewCommand="{Binding Source={x:Reference Root}, Path=BindingContext.PreviewRequiredDocumentCommand, x:DataType=vm:RegistrationWizardViewModel}"
+                        PreviewCommandParameter="{Binding DocumentTypeId}"
+                        PreviewSource="{Binding Preview}"
+                        RemoveCommand="{Binding Source={x:Reference Root}, Path=BindingContext.RemoveRequiredDocumentCommand, x:DataType=vm:RegistrationWizardViewModel}"
+                        RemoveCommandParameter="{Binding DocumentTypeId}"
+                        Subtitle="ثبت تصویر یا انتخاب فایل" />
+                </DataTemplate>
+            </BindableLayout.ItemTemplate>
+        </VerticalStackLayout>
+        <card:StatusCardView
+            Title="احراز هویت"
+            Description="مدارک انتخاب‌شده پس از ثبت درخواست برای بررسی ارسال خواهند شد."
+            StatusText="در انتظار ثبت درخواست"
+            StatusType="Pending" />
+
+        <Label
+            FontSize="9"
+            HorizontalTextAlignment="Center"
+            Text="فرمت‌های مجاز: JPG، PNG یا PDF؛ حداکثر حجم هر فایل ۱۰ مگابایت"
+            TextColor="{StaticResource TextMuted}" />
+
+    </VerticalStackLayout>
+
+</ContentView>

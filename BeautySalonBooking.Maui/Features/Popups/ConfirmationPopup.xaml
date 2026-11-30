@@ -1,0 +1,180 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<toolkit:Popup
+    x:Class="BeautySalonBooking.Maui.Components.Popups.ConfirmationPopup"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+    x:Name="root"
+    HorizontalOptions="Fill"
+    VerticalOptions="End"
+    Color="#80000000">
+
+    <Border
+        x:Name="SheetBorder"
+        Padding="22,12,22,25"
+        BackgroundColor="White"
+        Loaded="OnSheetLoaded"
+        StrokeThickness="0">
+
+        <Border.StrokeShape>
+            <RoundRectangle CornerRadius="28,28,0,0" />
+        </Border.StrokeShape>
+
+        <VerticalStackLayout Spacing="19">
+
+            <!--  Drag Handle  -->
+            <Border
+                BackgroundColor="#E9E2DE"
+                HeightRequest="5"
+                HorizontalOptions="Center"
+                StrokeThickness="0"
+                WidthRequest="42">
+
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="3" />
+                </Border.StrokeShape>
+            </Border>
+
+            <!--  Icon  -->
+            <Border
+                BackgroundColor="{Binding IconBackgroundColor}"
+                HeightRequest="76"
+                HorizontalOptions="Center"
+                StrokeThickness="0"
+                WidthRequest="76">
+
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="25" />
+                </Border.StrokeShape>
+
+                <Label
+                    FontFamily="MaterialIconsRnd"
+                    FontSize="39"
+                    HorizontalTextAlignment="Center"
+                    Text="{Binding Icon}"
+                    TextColor="{Binding IconColor}"
+                    VerticalTextAlignment="Center" />
+            </Border>
+
+            <!--  Title and Description  -->
+            <VerticalStackLayout Spacing="8">
+
+                <Label
+                    FontAttributes="Bold"
+                    FontSize="21"
+                    HorizontalTextAlignment="Center"
+                    Text="{Binding Title}"
+                    TextColor="#302825" />
+
+                <Label
+                    FontSize="11"
+                    HorizontalTextAlignment="Center"
+                    LineHeight="1.6"
+                    Text="{Binding Description}"
+                    TextColor="#8E817B" />
+
+            </VerticalStackLayout>
+
+            <!--  Optional Information  -->
+            <Border
+                Padding="13"
+                BackgroundColor="#F8F6F4"
+                IsVisible="{Binding ShowInfo}"
+                Stroke="#EFE9E5"
+                StrokeThickness="1">
+
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="16" />
+                </Border.StrokeShape>
+
+                <Grid ColumnDefinitions="34,*" ColumnSpacing="10">
+
+                    <Border
+                        BackgroundColor="#EFE5E0"
+                        HeightRequest="34"
+                        StrokeThickness="0"
+                        WidthRequest="34">
+
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="12" />
+                        </Border.StrokeShape>
+
+                        <Label
+                            FontFamily="MaterialIconsRnd"
+                            FontSize="19"
+                            HorizontalTextAlignment="Center"
+                            Text="{Binding InfoIcon}"
+                            TextColor="#76534B"
+                            VerticalTextAlignment="Center" />
+
+                    </Border>
+
+                    <VerticalStackLayout
+                        Grid.Column="1"
+                        Spacing="4"
+                        VerticalOptions="Center">
+
+                        <Label
+                            FontAttributes="Bold"
+                            FontSize="11"
+                            Text="{Binding InfoTitle}"
+                            TextColor="#44352F" />
+
+                        <Label
+                            FontSize="9"
+                            LineHeight="1.4"
+                            Text="{Binding InfoDescription}"
+                            TextColor="#968983" />
+
+                    </VerticalStackLayout>
+
+                </Grid>
+
+            </Border>
+
+            <!--  Privacy Note  -->
+            <HorizontalStackLayout HorizontalOptions="Center" Spacing="6">
+
+                <Label
+                    FontFamily="MaterialIconsRnd"
+                    FontSize="14"
+                    Text="lock"
+                    TextColor="#A18E84"
+                    VerticalTextAlignment="Center" />
+
+                <Label
+                    FontSize="9"
+                    Text="اطلاعات شما با حفظ محرمانگی نگهداری می‌شوند."
+                    TextColor="#A18E84"
+                    VerticalTextAlignment="Center" />
+
+            </HorizontalStackLayout>
+
+            <!--  Actions  -->
+            <VerticalStackLayout Spacing="10">
+
+                <Button
+                    BackgroundColor="{Binding ConfirmColor}"
+                    Clicked="OnConfirmClicked"
+                    CornerRadius="15"
+                    FontAttributes="Bold"
+                    FontSize="13"
+                    HeightRequest="54"
+                    Text="{Binding ConfirmText}"
+                    TextColor="{Binding ConfirmTextColor}" />
+
+                <Button
+                    BackgroundColor="Transparent"
+                    Clicked="OnCancelClicked"
+                    FontSize="11"
+                    HeightRequest="40"
+                    Text="{Binding CancelText}"
+                    TextColor="#81736D" />
+
+            </VerticalStackLayout>
+
+        </VerticalStackLayout>
+
+    </Border>
+
+</toolkit:Popup>

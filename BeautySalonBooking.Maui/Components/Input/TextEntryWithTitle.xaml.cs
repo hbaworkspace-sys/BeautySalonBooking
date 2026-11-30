@@ -1,4 +1,5 @@
-﻿using Icon = BeautySalonBooking.Maui.Resources;
+﻿using BeautySalonBooking.Maui.Common.Helpers;
+using Icon = BeautySalonBooking.Maui.Resources;
 
 namespace BeautySalonBooking.Maui.Components.Input;
 
@@ -6,6 +7,7 @@ public partial class TextEntryWithTitle : ContentView
 {
     public event EventHandler? TextChanging;
     public event EventHandler? Completed;
+    private bool _isUpdatingText;
 
     public TextEntryWithTitle()
     {
@@ -13,18 +15,19 @@ public partial class TextEntryWithTitle : ContentView
 
         UpdateGlyph();
         UpdateText();
+        UpdateTitle();
         UpdatePlaceholder();
         UpdateReturnType();
+        UpdateMaxLength();
         UpdateVisualState();
     }
-    #region Glyph
 
+    #region Glyph
     public string Glyph
     {
         get => (string)GetValue(GlyphProperty);
         set => SetValue(GlyphProperty, value);
     }
-
     public static readonly BindableProperty GlyphProperty =
         BindableProperty.Create(
             nameof(Glyph),
@@ -41,16 +44,40 @@ public partial class TextEntryWithTitle : ContentView
         if (bindable is TextEntryWithTitle control)
             control.UpdateGlyph();
     }
-
     private void UpdateGlyph()
     {
         GlyphLabel.Text = Glyph;
     }
+    #endregion
 
+    #region MaxLength
+    public int MaxLength
+    {
+        get => (int)GetValue(MaxLengthProperty);
+        set => SetValue(MaxLengthProperty, value);
+    }
+    public static readonly BindableProperty MaxLengthProperty =
+            BindableProperty.Create(
+                nameof(MaxLength),
+                typeof(int),
+                typeof(TextEntryWithTitle),
+                100,
+                propertyChanged: OnMaxLengthChanged);
+    private static void OnMaxLengthChanged(
+        BindableObject bindable,
+        object oldValue,
+        object newValue)
+    {
+        if (bindable is TextEntryWithTitle control)
+            control.UpdateMaxLength();
+    }
+    private void UpdateMaxLength()
+    {
+        MainEntry.MaxLength = MaxLength;
+    }
     #endregion
 
     #region Text
-
     public string Text
     {
         get => (string)GetValue(TextProperty);
@@ -77,10 +104,28 @@ public partial class TextEntryWithTitle : ContentView
 
     private void UpdateText()
     {
-        if (MainEntry.Text != Text)
-            MainEntry.Text = Text;
-    }
+        if (_isUpdatingText)
+            return;
 
+        SetEntryText(Text ?? string.Empty);
+    }
+    private void SetEntryText(string value)
+    {
+        _isUpdatingText = true;
+
+        try
+        {
+            MainEntry.Text = value;
+
+            MainEntry.CursorPosition = Math.Min(
+                MainEntry.CursorPosition,
+                value.Length);
+        }
+        finally
+        {
+            _isUpdatingText = false;
+        }
+    }
     public string Title
     {
         get => (string)GetValue(TitleProperty);
@@ -103,7 +148,6 @@ public partial class TextEntryWithTitle : ContentView
     #endregion
 
     #region Placeholder
-
     public string Placeholder
     {
         get => (string)GetValue(PlaceholderProperty);
@@ -167,13 +211,42 @@ public partial class TextEntryWithTitle : ContentView
     #endregion
 
     #region Events
-
     private void MainEntry_TextChanged(
         object? sender,
         TextChangedEventArgs e)
     {
-        if (Text != e.NewTextValue)
-            Text = e.NewTextValue ?? string.Empty;
+        if (_isUpdatingText)
+            return;
+
+        var input = e.NewTextValue ?? string.Empty;
+
+        if (TextType == TextMode.Date)
+        {
+            var formatted = FormatDate(input);
+
+            if (Text != formatted)
+                Text = formatted;
+
+            if (MainEntry.Text != formatted)
+                SetEntryText(formatted);
+
+            TextChanging?.Invoke(this, e);
+            return;
+        }
+        if (!IsValidInput(input))
+        {
+            SetEntryText(e.OldTextValue ?? string.Empty);
+            return;
+        }
+
+        if (MaxLength > 0 && input.Length > MaxLength)
+        {
+            input = input[..MaxLength];
+            SetEntryText(input);
+        }
+
+        if (Text != input)
+            Text = input;
 
         TextChanging?.Invoke(this, e);
     }
@@ -308,6 +381,7 @@ public partial class TextEntryWithTitle : ContentView
 
     private void UpdateVisualState()
     {
+        MainEntry.IsReadOnly = IsReadOnly;
         var normalState = new
         {
             MainEntryBackgroundColor = MainEntry.BackgroundColor,
@@ -355,4 +429,133 @@ public partial class TextEntryWithTitle : ContentView
         GlyphLabel.TextColor = normalState.GlyphLabelTextColor;
     }
     #endregion
+
+    public enum TextMode
+    {
+        None = 0,
+        PersonName = 1,
+        LettersOnly = 2,
+        AlphaNumeric = 3,
+        Address = 4,
+        Description = 5,
+        Email = 6,
+        Username = 7,
+        Password = 8,
+        Date = 9
+    }
+    #region TextMode
+
+    public TextMode TextType
+    {
+        get => (TextMode)GetValue(TextTypeProperty);
+        set => SetValue(TextTypeProperty, value);
+    }
+
+    public static readonly BindableProperty TextTypeProperty =
+        BindableProperty.Create(
+            nameof(TextType),
+            typeof(TextMode),
+            typeof(TextEntryWithTitle),
+            TextMode.None,
+            propertyChanged: OnTextTypeChanged);
+
+    private static void OnTextTypeChanged(
+        BindableObject bindable,
+        object oldValue,
+        object newValue)
+    {
+        if (bindable is TextEntryWithTitle control)
+            control.UpdateTextType();
+    }
+
+    private void UpdateTextType()
+    {
+        UpdateText();
+    }
+
+    #endregion
+    #region Input Validation
+
+    private bool IsValidInput(string value)
+    {
+        if (string.IsNullOrEmpty(value))
+            return true;
+
+        return TextType switch
+        {
+            TextMode.None => true,
+
+            TextMode.Address => true,
+
+            TextMode.Description => true,
+
+            TextMode.PersonName =>
+                IsPersonName(value),
+
+            TextMode.LettersOnly =>
+                IsLettersOnly(value),
+
+            TextMode.AlphaNumeric =>
+                IsAlphaNumeric(value),
+
+            TextMode.Email => true,
+
+            TextMode.Username => true,
+
+            TextMode.Password => true,
+
+            _ => false
+        };
+    }
+
+    private static bool IsPersonName(string value)
+    {
+        return value.All(c =>
+            char.IsLetter(c) ||
+            char.GetUnicodeCategory(c) ==
+                System.Globalization.UnicodeCategory.NonSpacingMark ||
+            c == ' ' ||
+            c == '\u200C' || // نیم‌فاصله
+            c == '-');
+    }
+
+    private static bool IsLettersOnly(string value)
+    {
+        return value.All(c =>
+            char.IsLetter(c) ||
+            char.GetUnicodeCategory(c) ==
+                System.Globalization.UnicodeCategory.NonSpacingMark ||
+            c == '\u200C');
+    }
+
+    private static bool IsAlphaNumeric(string value)
+    {
+        return value.All(c =>
+            char.IsLetterOrDigit(c) ||
+            char.GetUnicodeCategory(c) ==
+                System.Globalization.UnicodeCategory.NonSpacingMark ||
+            c == ' ' ||
+            c == '\u200C' ||
+            c == '-' ||
+            c == '_');
+    }
+
+    #endregion
+    private string FormatDate(string value)
+    {
+        var digits = new DigitConvertor().ToEnglish(value);
+
+        digits = new string(digits.Where(char.IsDigit).ToArray());
+
+        if (digits.Length > 8)
+            digits = digits[..8];
+
+        if (digits.Length <= 4)
+            return digits;
+
+        if (digits.Length <= 6)
+            return $"{digits[..4]}/{digits[4..]}";
+
+        return $"{digits[..4]}/{digits.Substring(4, 2)}/{digits[6..]}";
+    }
 }

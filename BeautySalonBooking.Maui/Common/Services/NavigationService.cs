@@ -1,7 +1,9 @@
-﻿using BeautySalonBooking.Maui.Common.Interfaces;
+﻿using BeautySalonBooking.Maui.Common.Enums;
+using BeautySalonBooking.Maui.Common.Interfaces;
 using BeautySalonBooking.Maui.Common.Navigation;
 using BeautySalonBooking.Maui.Features.Auth.Models;
 using BeautySalonBooking.Maui.Features.Main.Models;
+using BeautySalonBooking.Maui.Features.WorkFlows.Upgrade.Models;
 
 namespace BeautySalonBooking.Maui.Common.Services;
 
@@ -133,5 +135,30 @@ public sealed class NavigationService : INavigationService
         return Shell.Current.GoToAsync(AppRoutes.DeleteAccountConfirmation);
     }
 
-    #endregion
+    public Task GoToUpgradeAccountAsync()
+    {
+        return Shell.Current.GoToAsync(AppRoutes.UpgradeAccount);
+    }
+
+    public Task GoToRegistrationWizardAsync(UpgradeType type)
+    {
+        return Shell.Current.GoToAsync(
+              AppRoutes.RegistrationWizard,
+              new Dictionary<string, object>
+              {
+                  ["SelectedUpgradeType"] = type
+              });
+    }
+
+    public Task GoToRegistrationResultAsync(
+    RegistrationResultModel model)
+    {
+        return Shell.Current.GoToAsync(
+            AppRoutes.UpgradeResult,
+            new Dictionary<string, object>
+            {
+                ["UpgradeResult"] = model
+            });
+    }
+    #endregion  
 }

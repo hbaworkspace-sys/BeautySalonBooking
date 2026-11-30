@@ -31,7 +31,8 @@
     <Style x:Key="GlyphLable" TargetType="Label">
         <Setter Property="FontFamily" Value="MaterialIconsOut" />
         <Setter Property="FontSize" Value="25" />
-        <Setter Property="TextColor" Value="#ED7F89" />
+        <!--<Setter Property="TextColor" Value="#ED7F89" />-->
+        <Setter Property="TextColor" Value="#76534B" />
         <!--  #D64550  -->
         <Setter Property="HorizontalOptions" Value="Center" />
         <Setter Property="HorizontalTextAlignment" Value="Center" />

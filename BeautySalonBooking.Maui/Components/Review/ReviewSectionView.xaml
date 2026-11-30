@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ContentView
+    x:Class="BeautySalonBooking.Maui.Components.Review.ReviewSectionView"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Name="Root">
+
+    <Border IsVisible="{Binding Source={x:Reference Root}, Path=Section.IsVisible}" Style="{StaticResource Card}">
+
+        <VerticalStackLayout Spacing="10">
+
+            <!--  Header  -->
+            <Grid ColumnDefinitions="Auto,*,36" ColumnSpacing="10">
+
+                <Button
+                    Grid.Column="1"
+                    Padding="0"
+                    BackgroundColor="{x:StaticResource PrimarySoft}"
+                    Command="{Binding Source={x:Reference Root}, Path=EditCommand}"
+                    CommandParameter="{Binding Source={x:Reference Root}, Path=Section.EditKey}"
+                    CornerRadius="100"
+                    FontFamily="MaterialIconsOut"
+                    FontSize="20"
+                    HeightRequest="25"
+                    HorizontalOptions="Start"
+                    Text="edit"
+                    TextColor="{StaticResource Primary}"
+                    WidthRequest="25" />
+
+                <Label
+                    Grid.Column="0"
+                    FontAttributes="Bold"
+                    FontSize="12"
+                    Text="{Binding Source={x:Reference Root}, Path=Section.Title}"
+                    VerticalTextAlignment="Center" />
+
+                <Border
+                    Grid.Column="2"
+                    BackgroundColor="{StaticResource PrimarySoft}"
+                    StrokeShape="RoundRectangle 10"
+                    StrokeThickness="0">
+
+                    <Label
+                        FontAttributes="Bold"
+                        HorizontalTextAlignment="Center"
+                        Text="{Binding Source={x:Reference Root}, Path=Section.IconText}"
+                        TextColor="{StaticResource Primary}"
+                        VerticalTextAlignment="Center" />
+
+                </Border>
+
+            </Grid>
+
+            <!--  Divider  -->
+            <BoxView BackgroundColor="{StaticResource Border}" HeightRequest="1" />
+
+            <!--  Information Rows  -->
+            <VerticalStackLayout BindableLayout.ItemsSource="{Binding Source={x:Reference Root}, Path=Section.Rows}" Spacing="10">
+
+                <BindableLayout.ItemTemplate>
+                    <DataTemplate>
+
+                        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+
+                            <Label
+                                FontSize="10"
+                                Text="{Binding Title}"
+                                TextColor="{StaticResource TextMuted}"
+                                VerticalTextAlignment="Center" />
+
+                            <Label
+                                Grid.Column="1"
+                                FontAttributes="Bold"
+                                FontSize="10"
+                                HorizontalTextAlignment="End"
+                                Text="{Binding Value}"
+                                VerticalTextAlignment="Center" />
+
+                        </Grid>
+
+                    </DataTemplate>
+                </BindableLayout.ItemTemplate>
+
+            </VerticalStackLayout>
+
+        </VerticalStackLayout>
+
+    </Border>
+
+</ContentView>

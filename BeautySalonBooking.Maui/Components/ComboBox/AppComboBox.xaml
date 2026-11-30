@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView
+    x:Class="BeautySalonBooking.Maui.Components.ComboBox.AppComboBox"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Name="Root">
+
+    <VerticalStackLayout Spacing="6">
+
+        <!--  Field Title  -->
+        <Label
+            x:Name="TitleLabel"
+            Margin="10,0"
+            FontSize="11"
+            IsVisible="False"
+            TextColor="#76534B" />
+
+        <Border
+            x:Name="SelectionBorder"
+            Padding="14,12"
+            BackgroundColor="White"
+            Stroke="#EEE8ED"
+            StrokeShape="RoundRectangle 12"
+            StrokeThickness="1">
+
+            <Grid ColumnDefinitions="*,Auto">
+
+                <Label
+                    x:Name="SelectedLabel"
+                    Grid.Column="0"
+                    FontSize="14"
+                    LineBreakMode="TailTruncation"
+                    VerticalOptions="Center" />
+
+                <Label
+                    x:Name="ArrowLabel"
+                    Grid.Column="1"
+                    Margin="8,0,0,0"
+                    Style="{x:StaticResource GlyphLable}"
+                    Text="arrow_drop_down"
+                    VerticalOptions="Center" />
+
+            </Grid>
+
+        </Border>
+
+        <!--  Validation  -->
+        <Label
+            x:Name="ErrorLabel"
+            FontSize="11"
+            IsVisible="False"
+            TextColor="#D64545" />
+
+    </VerticalStackLayout>
+
+</ContentView>

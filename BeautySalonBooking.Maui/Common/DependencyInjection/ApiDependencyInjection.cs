@@ -1,12 +1,15 @@
-﻿using BeautySalonBooking.Maui.Features.Auth;
+﻿using BeautySalonBooking.Maui.Common.Handlers;
+using BeautySalonBooking.Maui.Features.Appointment.Services;
+using BeautySalonBooking.Maui.Features.Auth;
 using BeautySalonBooking.Maui.Features.Auth.Services;
 using BeautySalonBooking.Maui.Features.Booking.Services;
 using BeautySalonBooking.Maui.Features.Branch.BranchMemberService.Services;
 using BeautySalonBooking.Maui.Features.Branch.BranchService.Services;
 using BeautySalonBooking.Maui.Features.Category.Services;
+using BeautySalonBooking.Maui.Features.Geography.Services;
+using BeautySalonBooking.Maui.Features.Request.Services;
 using BeautySalonBooking.Maui.Features.Service.Services;
-using BeautySalonBooking.Maui.Features.Appointment.Services;
-using BeautySalonBooking.Maui.Common.Handlers;
+using BeautySalonBooking.Maui.Features.WorkFlows.Upgrade.Services;
 
 namespace BeautySalonBooking.Maui.Common.DependencyInjection;
 
@@ -50,6 +53,15 @@ public static class ApiDependencyInjection
             .AddHttpMessageHandler<AuthTokenHandler>()
             .ConfigurePrimaryHttpMessageHandler(CreateHttpClientHandler);
 
+        services.AddHttpClient<IRegionApiService, RegionApiService>(Configure)
+            .AddHttpMessageHandler<AuthTokenHandler>()
+            .ConfigurePrimaryHttpMessageHandler(CreateHttpClientHandler);
+
+        services.AddHttpClient<IRequestApiService, RequestApiService>(Configure)
+            .AddHttpMessageHandler<AuthTokenHandler>()
+            .ConfigurePrimaryHttpMessageHandler(CreateHttpClientHandler);
+
+        services.AddSingleton<IWorkLocationService, MockWorkLocationService>();
         return services;
     }
     private async static void Configure(HttpClient client)
@@ -57,15 +69,10 @@ public static class ApiDependencyInjection
         //var response = await client.GetAsync("http://94.183.31.34:4545/swagger/index.html");
         //await Shell.Current.DisplayAlert("نتیجه تست", $"HTTP Status: {(int)response.StatusCode}", "OK");
 
-        //client.BaseAddress = new Uri("https://192.168.1.109:7036/");
-        client.BaseAddress = new Uri("http://94.183.31.34:4545/");
+        client.BaseAddress = new Uri("https://192.168.1.101:7036/");
+        //client.BaseAddress = new Uri("http://94.183.31.34:4545/");
+        // client.BaseAddress = new Uri("http://192.168.1.117:4545/");
         //client.Timeout = TimeSpan.FromSeconds(30);
-
-        //client.BaseAddress = new Uri(
-        //"http://192.168.1.117:4545/");
-
-        ////client.BaseAddress = new Uri(
-        ////"http://94.183.31.34:4545/");
     }
 
     private static HttpMessageHandler CreateHttpClientHandler()

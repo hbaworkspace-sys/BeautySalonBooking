@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView
+    x:Class="BeautySalonBooking.Maui.Components.Card.RoleSelectionCardView"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Name="root"
+    FlowDirection="RightToLeft">
+
+    <Border
+        x:Name="CardBorder"
+        Stroke="{StaticResource Border}"
+        StrokeShape="RoundRectangle 24">
+
+        <Border.Shadow>
+            <Shadow
+                Brush="#16000000"
+                Radius="18"
+                Offset="0,6" />
+        </Border.Shadow>
+
+        <VerticalStackLayout Padding="20" Spacing="10">
+
+            <!--  Header  -->
+
+            <Grid ColumnDefinitions="*,56">
+
+                <Border
+                    x:Name="TagBorder"
+                    Padding="10,5"
+                    HeightRequest="25"
+                    HorizontalOptions="Start"
+                    StrokeShape="RoundRectangle 14"
+                    StrokeThickness="0">
+
+                    <Label
+                        x:Name="TagLabel"
+                        FontAttributes="Bold"
+                        FontSize="11" />
+
+                </Border>
+
+                <Border
+                    x:Name="SymbolBorder"
+                    Grid.Column="1"
+                    HeightRequest="50"
+                    StrokeShape="RoundRectangle 17"
+                    StrokeThickness="0"
+                    WidthRequest="50">
+
+                    <Label
+                        x:Name="SymbolLabel"
+                        FontFamily="MaterialSymbolsOutlined"
+                        FontSize="35"
+                        HorizontalTextAlignment="Center"
+                        VerticalTextAlignment="Center" />
+
+                </Border>
+
+            </Grid>
+
+            <!--  Title  -->
+
+            <Label
+                x:Name="TitleLabel"
+                FontAttributes="Bold"
+                FontSize="20" />
+
+            <!--  Description  -->
+
+            <Label x:Name="DescriptionLabel" Style="{StaticResource PageSubtitle}" />
+
+            <!--  Features  -->
+
+            <VerticalStackLayout Spacing="6">
+
+                <Label x:Name="FeatureOneLabel" FontSize="10" />
+
+                <Label x:Name="FeatureTwoLabel" FontSize="10" />
+
+            </VerticalStackLayout>
+
+            <!--  Action  -->
+
+            <Button
+                x:Name="ActionButton"
+                FontFamily="Sans"
+                HeightRequest="50"
+                TextColor="White" />
+
+        </VerticalStackLayout>
+
+    </Border>
+
+</ContentView>

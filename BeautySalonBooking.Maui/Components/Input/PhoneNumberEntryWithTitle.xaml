@@ -8,9 +8,9 @@
 
         <Border
             x:Name="EntryBorder"
-            BackgroundColor="{x:StaticResource White}"
+            BackgroundColor="White"
             Stroke="#EEE8ED"
-            StrokeThickness="0">
+            StrokeThickness="1">
 
             <Border.GestureRecognizers>
                 <TapGestureRecognizer Tapped="TapGestureRecognizer_Tapped" />
@@ -41,12 +41,14 @@
                     <Label
                         x:Name="TitleLabel"
                         Margin="10,0"
-                        FontSize="12"
+                        FontAttributes="Bold"
+                        FontSize="11"
                         HeightRequest="28"
                         HorizontalOptions="Fill"
-                        TextColor="#ED5F91"
+                        TextColor="#76534B"
                         VerticalTextAlignment="Center" />
 
+                    <!--  TextColor="#ED5F91"  -->
                     <HorizontalStackLayout HorizontalOptions="End">
 
                         <Entry

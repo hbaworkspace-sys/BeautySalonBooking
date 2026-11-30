@@ -1,0 +1,446 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="BeautySalonBooking.Maui.Features.WorkFlows.Upgrade.Views.UpgradeResultPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:btn="clr-namespace:BeautySalonBooking.Maui.Components.Button"
+    xmlns:models="clr-namespace:BeautySalonBooking.Maui.Features.WorkFlows.Upgrade.Models"
+    xmlns:nav="clr-namespace:BeautySalonBooking.Maui.Components.Navigation"
+    Title="وضعیت درخواست"
+    BackgroundColor="{StaticResource PageBackground}"
+    FlowDirection="RightToLeft">
+
+    <Grid RowDefinitions="Auto,*">
+
+        <nav:NavigationHeaderView
+            x:Name="HeaderView"
+            Title="انتخاب سرویس"
+            Grid.Row="0"
+            BackCommand="{Binding GoBackCommand}"
+            IsBackEnabled="True"
+            IsBackVisible="True" />
+
+        <ScrollView Grid.Row="1">
+
+            <VerticalStackLayout Padding="24,30,24,28" Spacing="16">
+
+                <!--  Status Illustration  -->
+                <Grid
+                    HeightRequest="124"
+                    HorizontalOptions="Center"
+                    WidthRequest="124">
+
+                    <Ellipse Fill="{Binding StatusSoftColor}" Opacity="0.45" />
+
+                    <Ellipse Margin="14" Fill="{Binding StatusSoftColor}" />
+
+                    <Border
+                        BackgroundColor="{StaticResource Surface}"
+                        HeightRequest="70"
+                        HorizontalOptions="Center"
+                        StrokeShape="RoundRectangle 35"
+                        StrokeThickness="0"
+                        VerticalOptions="Center"
+                        WidthRequest="70">
+
+                        <Border.Shadow>
+                            <Shadow
+                                Brush="#24000000"
+                                Radius="18"
+                                Offset="0,8" />
+                        </Border.Shadow>
+
+                        <Label
+                            FontFamily="MaterialIconsRnd"
+                            FontSize="34"
+                            HorizontalOptions="Center"
+                            Text="{Binding StatusIcon}"
+                            TextColor="{Binding StatusColor}"
+                            VerticalOptions="Center" />
+                    </Border>
+
+                </Grid>
+
+                <!--  Status Badge  -->
+                <Border
+                    Padding="12,6"
+                    BackgroundColor="{Binding StatusSoftColor}"
+                    HorizontalOptions="Center"
+                    StrokeShape="RoundRectangle 16"
+                    StrokeThickness="0">
+
+                    <Label
+                        FontAttributes="Bold"
+                        FontSize="11"
+                        Text="{Binding StatusLabel}"
+                        TextColor="{Binding StatusColor}" />
+
+                </Border>
+
+                <!--  Title  -->
+                <Label
+                    FontAttributes="Bold"
+                    FontSize="25"
+                    HorizontalTextAlignment="Center"
+                    LineHeight="1.2"
+                    Text="{Binding Title}"
+                    TextColor="{StaticResource TextPrimary}" />
+
+                <!--  Description  -->
+                <Label
+                    FontSize="12"
+                    HorizontalTextAlignment="Center"
+                    LineHeight="1.6"
+                    Text="{Binding Description}"
+                    TextColor="{StaticResource TextSecondary}" />
+
+                <!--  Tracking Card  -->
+                <Border
+                    Padding="16"
+                    BackgroundColor="{StaticResource Surface}"
+                    StrokeShape="RoundRectangle 18"
+                    StrokeThickness="0">
+
+                    <VerticalStackLayout Spacing="12">
+
+                        <Grid ColumnDefinitions="*,Auto">
+
+                            <Label
+                                FontAttributes="Bold"
+                                FontSize="13"
+                                Text="اطلاعات درخواست"
+                                TextColor="{StaticResource TextPrimary}"
+                                VerticalOptions="Center" />
+
+                            <Label
+                                Grid.Column="1"
+                                FontSize="17"
+                                Text="✦"
+                                TextColor="{StaticResource Primary}"
+                                VerticalOptions="Center" />
+
+                        </Grid>
+
+                        <BoxView HeightRequest="1" Color="{StaticResource BorderColor}" />
+
+                        <Grid ColumnDefinitions="*,Auto">
+
+                            <Label
+                                FontSize="11"
+                                Text="نوع درخواست"
+                                TextColor="{StaticResource TextSecondary}" />
+
+                            <Label
+                                Grid.Column="1"
+                                FontAttributes="Bold"
+                                FontSize="11"
+                                Text="{Binding RequestTypeTitle}"
+                                TextColor="{StaticResource TextPrimary}" />
+
+                        </Grid>
+
+                        <Grid ColumnDefinitions="*,Auto">
+
+                            <Label
+                                FontSize="11"
+                                Text="تاریخ ثبت"
+                                TextColor="{StaticResource TextSecondary}" />
+
+                            <Label
+                                Grid.Column="1"
+                                FontAttributes="Bold"
+                                FontSize="11"
+                                Text="{Binding SubmittedDate}"
+                                TextColor="{StaticResource TextPrimary}" />
+
+                        </Grid>
+
+                        <Grid ColumnDefinitions="*,Auto">
+
+                            <Label
+                                FontSize="11"
+                                Text="کد پیگیری"
+                                TextColor="{StaticResource TextSecondary}" />
+
+                            <Label
+                                Grid.Column="1"
+                                FontAttributes="Bold"
+                                FontSize="11"
+                                Text="{Binding TrackingCode}"
+                                TextColor="{StaticResource Primary}" />
+
+                        </Grid>
+
+                    </VerticalStackLayout>
+
+                </Border>
+
+                <!--  Pending Timeline  -->
+                <Border IsVisible="{Binding IsPending}" Style="{StaticResource Card}">
+
+                    <VerticalStackLayout Spacing="18">
+
+                        <Label
+                            FontAttributes="Bold"
+                            FontSize="13"
+                            Text="مراحل بررسی درخواست"
+                            TextColor="{StaticResource TextPrimary}" />
+
+                        <!--  Step 1  -->
+                        <Grid ColumnDefinitions="*,36">
+
+                            <VerticalStackLayout Spacing="4">
+
+                                <Label
+                                    FontAttributes="Bold"
+                                    FontSize="11"
+                                    Text="درخواست ثبت شد"
+                                    TextColor="{StaticResource TextPrimary}" />
+
+                                <Label
+                                    FontSize="9"
+                                    Text="{Binding SubmittedTimeText}"
+                                    TextColor="{StaticResource TextMuted}" />
+
+                            </VerticalStackLayout>
+
+                            <Border
+                                Grid.Column="1"
+                                BackgroundColor="{StaticResource Success}"
+                                HeightRequest="28"
+                                HorizontalOptions="Center"
+                                StrokeShape="RoundRectangle 14"
+                                StrokeThickness="0"
+                                WidthRequest="28">
+
+                                <Label
+                                    FontAttributes="Bold"
+                                    FontSize="14"
+                                    HorizontalOptions="Center"
+                                    Text="✓"
+                                    TextColor="White"
+                                    VerticalOptions="Center" />
+
+                            </Border>
+
+                        </Grid>
+
+                        <!--  Timeline connector  -->
+                        <BoxView
+                            Margin="0,-8,0,-8"
+                            HeightRequest="1"
+                            Color="{StaticResource BorderColor}" />
+
+                        <!--  Step 2  -->
+                        <Grid ColumnDefinitions="*,36">
+
+                            <VerticalStackLayout Spacing="4">
+
+                                <Label
+                                    FontAttributes="Bold"
+                                    FontSize="11"
+                                    Text="بررسی هویت و اطلاعات"
+                                    TextColor="{Binding ReviewStepColor}" />
+
+                                <Label
+                                    FontSize="9"
+                                    Text="{Binding ReviewStepDescription}"
+                                    TextColor="{StaticResource TextMuted}" />
+
+                            </VerticalStackLayout>
+
+                            <Border
+                                Grid.Column="1"
+                                BackgroundColor="{Binding ReviewStepSoftColor}"
+                                HeightRequest="28"
+                                HorizontalOptions="Center"
+                                StrokeShape="RoundRectangle 14"
+                                StrokeThickness="0"
+                                WidthRequest="28">
+
+                                <Label
+                                    FontSize="16"
+                                    HorizontalOptions="Center"
+                                    Text="{Binding ReviewStepIcon}"
+                                    TextColor="{Binding ReviewStepColor}"
+                                    VerticalOptions="Center" />
+
+                            </Border>
+
+                        </Grid>
+
+                        <!--  Timeline connector  -->
+                        <BoxView
+                            Margin="0,-8,0,-8"
+                            HeightRequest="1"
+                            Color="{StaticResource BorderColor}" />
+
+                        <!--  Step 3  -->
+                        <Grid ColumnDefinitions="*,36">
+
+                            <VerticalStackLayout Spacing="4">
+
+                                <Label
+                                    FontAttributes="Bold"
+                                    FontSize="11"
+                                    Text="نتیجه نهایی"
+                                    TextColor="{StaticResource TextSecondary}" />
+
+                                <Label
+                                    FontSize="9"
+                                    Text="پس از تکمیل بررسی، نتیجه اطلاع‌رسانی می‌شود."
+                                    TextColor="{StaticResource TextMuted}" />
+
+                            </VerticalStackLayout>
+
+                            <Border
+                                Grid.Column="1"
+                                BackgroundColor="{StaticResource SurfaceSoft}"
+                                HeightRequest="28"
+                                HorizontalOptions="Center"
+                                StrokeShape="RoundRectangle 14"
+                                StrokeThickness="0"
+                                WidthRequest="28" />
+
+                        </Grid>
+
+                    </VerticalStackLayout>
+
+                </Border>
+
+                <!--  Approved  -->
+                <Border
+                    BackgroundColor="{StaticResource PlumSoft}"
+                    IsVisible="{Binding IsApproved}"
+                    StrokeShape="RoundRectangle 18"
+                    StrokeThickness="0">
+
+                    <VerticalStackLayout Padding="16" Spacing="8">
+
+                        <Grid ColumnDefinitions="Auto,*">
+
+                            <Label
+                                FontSize="20"
+                                Text="✦"
+                                TextColor="{StaticResource Plum}"
+                                VerticalOptions="Center" />
+
+                            <Label
+                                Grid.Column="1"
+                                FontAttributes="Bold"
+                                FontSize="12"
+                                Text="ابزارهای حرفه‌ای فعال شدند"
+                                TextColor="{StaticResource Plum}"
+                                VerticalOptions="Center" />
+
+                        </Grid>
+
+                        <Label
+                            FontSize="10"
+                            LineHeight="1.5"
+                            Text="{Binding ApprovedDescription}"
+                            TextColor="{StaticResource TextSecondary}" />
+
+                    </VerticalStackLayout>
+
+                </Border>
+
+                <!--  Rejected  -->
+                <Border
+                    BackgroundColor="{StaticResource DangerSoft}"
+                    IsVisible="{Binding IsRejected}"
+                    Stroke="{StaticResource Danger}"
+                    StrokeShape="RoundRectangle 18"
+                    StrokeThickness="0">
+
+                    <VerticalStackLayout Padding="16" Spacing="8">
+
+                        <Label
+                            FontAttributes="Bold"
+                            FontSize="12"
+                            Text="علت عدم تأیید درخواست"
+                            TextColor="{StaticResource Danger}" />
+
+                        <Label
+                            FontSize="10"
+                            LineHeight="1.5"
+                            Text="{Binding RejectionReason}"
+                            TextColor="{StaticResource TextSecondary}" />
+
+                    </VerticalStackLayout>
+
+                </Border>
+
+                <!--  Action Button  -->
+                <btn:PrimaryButtonView
+                    Title="{Binding PrimaryActionText}"
+                    Command="{Binding PrimaryActionCommand}"
+                    FillBrush="{StaticResource Primary}" />
+
+                <!--  Profile  -->
+                <Button
+                    BackgroundColor="Transparent"
+                    Command="{Binding GoToProfileCommand}"
+                    FontSize="11"
+                    HeightRequest="44"
+                    Text="بازگشت به پروفایل"
+                    TextColor="{StaticResource TextSecondary}" />
+
+                <!--  Status Preview  -->
+                <Border
+                    Margin="0,8,0,0"
+                    BackgroundColor="{StaticResource SurfaceSoft}"
+                    StrokeShape="RoundRectangle 14"
+                    StrokeThickness="0">
+
+                    <VerticalStackLayout Padding="12" Spacing="8">
+
+                        <Label
+                            FontAttributes="Bold"
+                            FontSize="9"
+                            HorizontalTextAlignment="Center"
+                            Text="پیش‌نمایش وضعیت‌ها"
+                            TextColor="{StaticResource TextMuted}" />
+
+                        <Grid ColumnDefinitions="*,*,*,*" ColumnSpacing="5">
+
+                            <Button
+                                Grid.Column="0"
+                                Padding="2,0"
+                                Command="{Binding PreviewStatusCommand}"
+                                CommandParameter="{x:Static models:RegistrationStatus.Submitted}"
+                                FontSize="8"
+                                HeightRequest="32"
+                                Text="ارسال‌شده" />
+
+                            <Button
+                                Grid.Column="1"
+                                Padding="2,0"
+                                Command="{Binding PreviewStatusCommand}"
+                                CommandParameter="{x:Static models:RegistrationStatus.Pending}"
+                                FontSize="8"
+                                HeightRequest="32"
+                                Text="در انتظار" />
+
+                            <Button
+                                Grid.Column="2"
+                                Padding="2,0"
+                                CommandParameter="{x:Static models:RegistrationStatus.Approved}"
+                                FontSize="8"
+                                HeightRequest="32"
+                                Text="تأییدشده" />
+
+                            <Button
+                                Grid.Column="3"
+                                Padding="2,0"
+                                CommandParameter="{x:Static models:RegistrationStatus.Rejected}"
+                                FontSize="8"
+                                HeightRequest="32"
+                                Text="ردشده" />
+                        </Grid>
+                    </VerticalStackLayout>
+                </Border>
+            </VerticalStackLayout>
+        </ScrollView>
+    </Grid>
+</ContentPage>

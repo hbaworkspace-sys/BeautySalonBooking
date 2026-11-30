@@ -22,22 +22,42 @@ public partial class EditProfileViewModel :
     [RelayCommand]
     private async Task ChangeImageAsync()
     {
-        var result = await Shell.Current.ShowPopupAsync(
-                new ProfileImagePopup());
+        var popup = new FileSourcePickerPopup();
 
-        if (result is not FileResult photo)
+        object? result = await Shell.Current.ShowPopupAsync(popup);
+
+        if (result is not FileSelectionSource source)
             return;
 
-        ProfileImage = ImageSource.FromFile(photo.FullPath);
-        // AvatarImage = await Shell.Current.ShowPopupAsync(new ProfileImagePopup());
-        //try
-        //{
-        //    var photo = await MediaPicker.Default.PickPhotoAsync();
-        //}
-        //catch (Exception)
-        //{
-        //    throw;
-        //}
+        FileResult? selectedFile = null;
+
+        switch (source)
+        {
+            case FileSelectionSource.Camera:
+                selectedFile = await MediaPicker.Default.CapturePhotoAsync();
+                break;
+
+            case FileSelectionSource.Gallery:
+                selectedFile = await MediaPicker.Default.PickPhotoAsync();
+                break;
+
+            case FileSelectionSource.File:
+
+                var file = await FilePicker.Default.PickAsync(
+                    new PickOptions
+                    {
+                        PickerTitle = "انتخاب تصویر",
+                        FileTypes = FilePickerFileType.Images
+                    });
+
+                selectedFile = file;
+                break;
+        }
+
+        if (selectedFile is null)
+            return;
+
+        ProfileImage = ImageSource.FromFile(selectedFile.FullPath);
     }
 
     [RelayCommand]

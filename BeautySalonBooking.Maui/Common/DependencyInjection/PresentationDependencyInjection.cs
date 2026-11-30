@@ -1,6 +1,7 @@
 ﻿using BeautySalonBooking.Contracts.Authentication.Services;
 using BeautySalonBooking.Maui.Common.Interfaces;
 using BeautySalonBooking.Maui.Common.Services;
+using BeautySalonBooking.Maui.Components.Popups;
 using BeautySalonBooking.Maui.Features.Appointment.ViewModels;
 using BeautySalonBooking.Maui.Features.Appointment.Views;
 using BeautySalonBooking.Maui.Features.Auth.Services;
@@ -21,6 +22,8 @@ using BeautySalonBooking.Maui.Features.Profile.Views;
 using BeautySalonBooking.Maui.Features.Service.Cache;
 using BeautySalonBooking.Maui.Features.Splash.ViewModels;
 using BeautySalonBooking.Maui.Features.Splash.Views;
+using BeautySalonBooking.Maui.Features.WorkFlows.Upgrade.ViewModels;
+using BeautySalonBooking.Maui.Features.WorkFlows.Upgrade.Views;
 using CommunityToolkit.Maui;
 
 namespace BeautySalonBooking.Maui.Common.DependencyInjection;
@@ -94,6 +97,19 @@ public static class PresentationDependencyInjection
         services.AddTransient<DeleteAccountPage>();
         services.AddTransient<DeleteAccountViewModel>();
 
+        services.AddTransient<UpgradeAccountPage>();
+        services.AddTransient<UpgradeAccountViewModel>();
+
+        services.AddTransient<RegistrationWizardPage>();
+        services.AddTransient<RegistrationWizardViewModel>();
+
+        services.AddTransient<PersonalInformationView>();
+        services.AddTransient<IdentityVerificationView>();
+
+        services.AddTransient<UpgradeResultPage>();
+        services.AddTransient<UpgradeResultViewModel>();
+
+
         services.AddSingleton<INavigationService, NavigationService>();
         services.AddSingleton<IDialogService, DialogService>();
         services.AddSingleton<IViewService, ViewService>();
@@ -105,6 +121,7 @@ public static class PresentationDependencyInjection
         services.AddSingleton<IUserContext, UserContext>();
         services.AddSingleton<IProfileDemoService, ProfileDemoService>();
         services.AddSingleton<AuthValidator>();
+        services.AddSingleton<IConfirmationPopupService, ConfirmationPopupService>();
 
         return services;
     }

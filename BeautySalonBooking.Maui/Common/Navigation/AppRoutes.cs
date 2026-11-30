@@ -33,4 +33,10 @@ public static class AppRoutes
     public const string Privacy = "profile/privacy";
     public const string DeleteAccount = "profile/delete-account";
     public const string DeleteAccountConfirmation = "profile/delete-account-confirmation";
+
+
+    //Upgrade
+    public const string UpgradeAccount = "upgrade-account";
+    public const string RegistrationWizard = "upgrade/registration-wizard";
+    public const string UpgradeResult = "upgrade/result";
 }

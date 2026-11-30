@@ -29,6 +29,14 @@ public partial class ProfileViewModel : ObservableObject
         _dialogService = dialogService;
     }
 
+    [RelayCommand]
+    private Task GoToUpgradeAccountAsync()
+    {
+        return _navigationService.GoToUpgradeAccountAsync();
+    }
+
+
+
     public ObservableCollection<AppointmentSummaryDto> Appointments { get; } = [];
     public ObservableCollection<FavoriteSalonDto> Favorites { get; } = [];
     public ObservableCollection<string> FaqItems { get; } = ["چگونه نوبت خود را لغو کنم؟", "پرداخت چگونه انجام می‌شود؟", "چرا پیامک تأیید دریافت نکردم؟"];
@@ -229,7 +237,8 @@ public partial class ProfileViewModel : ObservableObject
     private async Task LogoutAsync()
     {
         if (!await _dialogService.ShowConfirmationAsync("خروج از حساب", "آیا می‌خواهید از حساب خارج شوید؟", "خروج", "انصراف")) return;
-        await _authSessionService.ClearAsync(); _userContext.Clear(); await _navigationService.GoToLoginAsRootAsync();
+        await _authSessionService.ClearAsync();
+        _userContext.Clear(); await _navigationService.GoToLoginAsRootAsync();
     }
 
     [RelayCommand]

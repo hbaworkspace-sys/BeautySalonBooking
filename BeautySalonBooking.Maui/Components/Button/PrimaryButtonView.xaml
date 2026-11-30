@@ -6,6 +6,7 @@
     HeightRequest="52">
     <Button
         x:Name="Button"
+        HeightRequest="52"
         HorizontalOptions="Fill"
         VerticalOptions="Fill" />
 </ContentView>

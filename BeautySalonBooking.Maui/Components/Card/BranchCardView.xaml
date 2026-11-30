@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView
+    x:Class="BeautySalonBooking.Maui.Components.Card.BranchCardView"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:category="clr-namespace:BeautySalonBooking.Maui.Components.CategoryPicker"
+    x:Name="root">
+
+    <Border
+        Padding="13"
+        BackgroundColor="{StaticResource Surface}"
+        Stroke="{StaticResource Border}"
+        StrokeShape="RoundRectangle 15"
+        StrokeThickness="1">
+
+        <VerticalStackLayout Spacing="12">
+
+            <!--  Branch Information  -->
+
+            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="10">
+
+                <Grid.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnBranchHeaderTapped" />
+                </Grid.GestureRecognizers>
+
+                <VerticalStackLayout
+                    Grid.Column="0"
+                    Spacing="5"
+                    VerticalOptions="Center">
+
+                    <Label
+                        x:Name="BranchTitleLabel"
+                        FontAttributes="Bold"
+                        FontSize="12"
+                        TextColor="{StaticResource TextPrimary}" />
+
+                    <Label
+                        x:Name="BranchAddressLabel"
+                        FontSize="10"
+                        TextColor="{StaticResource TextSecondary}" />
+
+                </VerticalStackLayout>
+
+                <CheckBox
+                    x:Name="BranchCheckBox"
+                    Grid.Column="1"
+                    CheckedChanged="OnBranchSelectionChanged"
+                    VerticalOptions="Center"
+                    Color="{StaticResource Primary}" />
+
+            </Grid>
+
+            <!--  Selection Description  -->
+
+            <Label
+                x:Name="SelectionDescriptionLabel"
+                FontSize="10"
+                IsVisible="False"
+                TextColor="{StaticResource TextSecondary}" />
+
+            <!--  Expertise Summary  -->
+
+            <VerticalStackLayout
+                x:Name="SelectedExpertiseLayout"
+                IsVisible="False"
+                Spacing="8">
+
+                <Grid ColumnDefinitions="*,Auto">
+
+                    <Label
+                        FontAttributes="Bold"
+                        FontSize="11"
+                        Text="خدمات انتخاب‌شده"
+                        TextColor="{StaticResource TextPrimary}"
+                        VerticalOptions="Center" />
+
+                    <Button
+                        x:Name="EditExpertiseButton"
+                        Grid.Column="1"
+                        Padding="10,5"
+                        BackgroundColor="{StaticResource PrimarySoft}"
+                        Clicked="OnToggleExpertiseClicked"
+                        CornerRadius="9"
+                        FontSize="10"
+                        Text="ویرایش تخصص‌ها"
+                        TextColor="{StaticResource Primary}" />
+
+                </Grid>
+
+                <category:SelectedCategoryChips x:Name="SelectedCategoriesView" />
+
+            </VerticalStackLayout>
+
+            <BoxView BackgroundColor="{StaticResource Border}" HeightRequest="1" />
+
+            <!--  Expertise Editor  -->
+
+            <VerticalStackLayout
+                x:Name="ExpertiseLayout"
+                IsVisible="False"
+                Spacing="9">
+
+                <Label
+                    FontAttributes="Bold"
+                    FontSize="11"
+                    Text="خدمات قابل ارائه در این شعبه"
+                    TextColor="{StaticResource TextPrimary}" />
+
+                <Label
+                    FontSize="10"
+                    Text="خدماتی را که در این شعبه ارائه می‌دهید انتخاب کنید."
+                    TextColor="{StaticResource TextSecondary}" />
+
+                <category:HierarchicalCategoryPicker x:Name="ExpertisePicker" />
+
+            </VerticalStackLayout>
+
+        </VerticalStackLayout>
+
+    </Border>
+
+</ContentView>

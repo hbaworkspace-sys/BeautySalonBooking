@@ -1,0 +1,180 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView
+    x:Class="BeautySalonBooking.Maui.Components.Input.FileUploadView"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml">
+
+    <Border
+        x:Name="MainBorder"
+        BackgroundColor="White"
+        Stroke="{StaticResource Border}"
+        StrokeShape="RoundRectangle 15"
+        StrokeThickness="1">
+
+        <Border.GestureRecognizers>
+            <TapGestureRecognizer Tapped="Upload_Tapped" />
+        </Border.GestureRecognizers>
+
+        <Grid Padding="13" RowDefinitions="Auto,Auto,Auto">
+
+            <!--  Main Content  -->
+
+            <Grid
+                x:Name="MainContent"
+                Grid.Row="0"
+                ColumnDefinitions="*,40"
+                ColumnSpacing="10">
+
+                <VerticalStackLayout Spacing="4" VerticalOptions="Center">
+
+                    <Label
+                        x:Name="TitleLabel"
+                        FontAttributes="Bold"
+                        FontSize="11" />
+
+                    <Label
+                        x:Name="SubtitleLabel"
+                        FontSize="9"
+                        TextColor="{StaticResource TextMuted}" />
+
+                </VerticalStackLayout>
+
+                <!--  Empty State  -->
+
+                <Border
+                    x:Name="EmptyStateLayout"
+                    Grid.Column="1"
+                    BackgroundColor="{StaticResource PrimarySoft}"
+                    HeightRequest="40"
+                    StrokeThickness="0"
+                    WidthRequest="40">
+
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="11" />
+                    </Border.StrokeShape>
+
+                    <Label
+                        FontAttributes="Bold"
+                        FontSize="22"
+                        Style="{x:StaticResource GlyphLable}"
+                        Text="add" />
+
+                </Border>
+
+            </Grid>
+
+            <!--  Selected File  -->
+
+            <Grid
+                x:Name="FileStateLayout"
+                Grid.Row="1"
+                Margin="0,12,0,0"
+                ColumnDefinitions="65,*,Auto"
+                ColumnSpacing="10"
+                IsVisible="False">
+
+                <Border
+                    HeightRequest="65"
+                    Stroke="{StaticResource Border}"
+                    StrokeShape="RoundRectangle 10"
+                    StrokeThickness="1"
+                    WidthRequest="65">
+
+                    <Grid>
+
+                        <Image
+                            x:Name="PreviewImage"
+                            Aspect="AspectFill"
+                            IsVisible="False" />
+
+                        <Label
+                            x:Name="FileIconLabel"
+                            FontAttributes="Bold"
+                            FontSize="13"
+                            HorizontalTextAlignment="Center"
+                            Text="فایل"
+                            TextColor="{StaticResource Primary}"
+                            VerticalTextAlignment="Center" />
+
+                    </Grid>
+
+                </Border>
+
+                <VerticalStackLayout
+                    Grid.Column="1"
+                    Spacing="4"
+                    VerticalOptions="Center">
+
+                    <Label
+                        x:Name="FileNameLabel"
+                        FontAttributes="Bold"
+                        FontSize="10"
+                        LineBreakMode="TailTruncation" />
+
+                    <Label
+                        x:Name="FileSizeLabel"
+                        FontSize="9"
+                        IsVisible="False"
+                        TextColor="{StaticResource TextMuted}" />
+
+                    <Label
+                        x:Name="StatusLabel"
+                        FontSize="9"
+                        IsVisible="False" />
+
+                </VerticalStackLayout>
+
+                <VerticalStackLayout
+                    Grid.Column="2"
+                    Spacing="5"
+                    VerticalOptions="Center">
+
+                    <Button
+                        x:Name="PreviewButton"
+                        Padding="8,0"
+                        BackgroundColor="{StaticResource PrimarySoft}"
+                        Clicked="PreviewButton_Clicked"
+                        FontSize="9"
+                        HeightRequest="28"
+                        Text="مشاهده"
+                        TextColor="{x:StaticResource Primary}" />
+
+                    <Button
+                        x:Name="RemoveButton"
+                        Padding="8,0"
+                        BackgroundColor="{StaticResource PrimarySoft}"
+                        Clicked="RemoveButton_Clicked"
+                        FontSize="9"
+                        HeightRequest="28"
+                        Text="حذف"
+                        TextColor="{x:StaticResource Primary}" />
+
+                </VerticalStackLayout>
+
+            </Grid>
+
+            <!--  Error  -->
+
+            <Label
+                x:Name="ErrorLabel"
+                Grid.Row="2"
+                Margin="0,8,0,0"
+                FontSize="10"
+                IsVisible="False"
+                TextColor="Red" />
+
+            <!--  Loading  -->
+
+            <ActivityIndicator
+                x:Name="LoadingIndicator"
+                Grid.RowSpan="3"
+                HorizontalOptions="Center"
+                IsVisible="False"
+                VerticalOptions="Center"
+                Color="{StaticResource Primary}" />
+
+        </Grid>
+
+    </Border>
+
+</ContentView>

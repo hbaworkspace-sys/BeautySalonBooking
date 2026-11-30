@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView
+    x:Class="BeautySalonBooking.Maui.Components.Indicator.StepProgressView"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Name="root">
+
+    <VerticalStackLayout
+        Padding="20,14,20,16"
+        BackgroundColor="{StaticResource Surface}"
+        Spacing="10">
+
+        <Grid ColumnDefinitions="*,Auto">
+
+            <Label
+                x:Name="StepTitleLabel"
+                FontAttributes="Bold"
+                FontSize="11"
+                TextColor="{StaticResource Primary}" />
+
+            <Label
+                x:Name="CounterLabel"
+                Grid.Column="1"
+                FontSize="10"
+                TextColor="{StaticResource TextSecondary}" />
+
+        </Grid>
+
+        <ProgressBar
+            x:Name="StepProgressBar"
+            FlowDirection="RightToLeft"
+            HeightRequest="4"
+            ProgressColor="#76534B" />
+
+    </VerticalStackLayout>
+</ContentView>

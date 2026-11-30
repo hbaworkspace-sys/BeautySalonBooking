@@ -1,5 +1,7 @@
-﻿using BeautySalonBooking.Maui.Features.Auth.Models;
+﻿using BeautySalonBooking.Maui.Common.Enums;
+using BeautySalonBooking.Maui.Features.Auth.Models;
 using BeautySalonBooking.Maui.Features.Main.Models;
+using BeautySalonBooking.Maui.Features.WorkFlows.Upgrade.Models;
 
 namespace BeautySalonBooking.Maui.Common.Interfaces;
 
@@ -40,4 +42,10 @@ public interface INavigationService
     Task GoToPrivacyAsync();
     Task GoToDeleteAccountAsync();
     Task GoToDeleteAccountConfirmationAsync();
+
+
+    //upgrade
+    Task GoToUpgradeAccountAsync();
+    Task GoToRegistrationWizardAsync(UpgradeType type);
+    Task GoToRegistrationResultAsync(RegistrationResultModel model);
 }

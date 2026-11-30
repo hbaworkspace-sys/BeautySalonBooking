@@ -1,4 +1,6 @@
-﻿using BeautySalonBooking.Contracts.Authentication.Requests;
+﻿using BeautySalonBooking.Contracts.Authentication.Dtos;
+using BeautySalonBooking.Contracts.Authentication.Enums;
+using BeautySalonBooking.Contracts.Authentication.Requests;
 using BeautySalonBooking.Contracts.Authentication.Responses;
 using BeautySalonBooking.Contracts.Authentication.Services;
 using BeautySalonBooking.Contracts.Common;
@@ -109,8 +111,39 @@ public partial class OtpViewModel : ObservableObject, IQueryAttributable
             }
             if (NavigationModel.Purpose == OtpPurpose.Login)
             {
-                var tokens = response.Payload?.Tokens;
-                var user = response.Payload?.User;
+                var payloads = response.ListPayload;
+
+                TokenResponse? tokens = null;
+                UserDto? user = null;
+
+                if (payloads.Count == 1)
+                {
+                    tokens = payloads[0]?.Tokens;
+                    user = payloads[0]?.User;
+                }
+                else
+                {
+                    var roles = payloads.Select(p => p.User).Select(u => u.ListRoles[0]).Select(r => r.Code).ToList();
+
+                    if (roles.Contains("OrganizationManager"))
+                    {
+                        var organizationManager = payloads.Where(p => p.User?.ListRoles[0].Code == "OrganizationManager").FirstOrDefault();
+                        tokens = organizationManager?.Tokens;
+                        user = organizationManager?.User;
+                    }
+                    else if (roles.Contains("ServiceProvider"))
+                    {
+                        var serviceProvider = payloads.Where(p => p.User?.ListRoles[0].Code == "ServiceProvider").FirstOrDefault();
+                        tokens = serviceProvider?.Tokens;
+                        user = serviceProvider?.User;
+                    }
+                    else if (roles.Contains("Customer"))
+                    {
+                        var customer = payloads.Where(p => p.User?.ListRoles[0].Code == "Customer").FirstOrDefault();
+                        tokens = customer?.Tokens;
+                        user = customer?.User;
+                    }
+                }
 
                 if (tokens is null ||
                     string.IsNullOrWhiteSpace(tokens.AccessToken) ||

@@ -3,6 +3,7 @@ using BeautySalonBooking.Maui.Features.Auth.Views;
 using BeautySalonBooking.Maui.Features.Booking.Views;
 using BeautySalonBooking.Maui.Features.Profile.Views;
 using BeautySalonBooking.Maui.Features.Splash.Views;
+using BeautySalonBooking.Maui.Features.WorkFlows.Upgrade.Views;
 
 namespace BeautySalonBooking.Maui;
 
@@ -39,5 +40,11 @@ public partial class AppShell : Shell
         Routing.RegisterRoute(AppRoutes.Privacy, typeof(PrivacyPage));
         Routing.RegisterRoute(AppRoutes.DeleteAccount, typeof(DeleteAccountPage));
         Routing.RegisterRoute(AppRoutes.DeleteAccountConfirmation, typeof(DeleteAccountConfirmationPage));
+
+
+        //UPGRADE ACCOUNT
+        Routing.RegisterRoute(AppRoutes.UpgradeAccount, typeof(UpgradeAccountPage));
+        Routing.RegisterRoute(AppRoutes.RegistrationWizard, typeof(RegistrationWizardPage));
+        Routing.RegisterRoute(AppRoutes.UpgradeResult, typeof(UpgradeResultPage));
     }
 }

@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView
+    x:Class="BeautySalonBooking.Maui.Features.WorkFlows.Upgrade.Views.FinalReviewView"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:review="clr-namespace:BeautySalonBooking.Maui.Components.Review"
+    x:Name="Root">
+
+    <VerticalStackLayout Spacing="13">
+
+        <!--  Header  -->
+        <VerticalStackLayout Margin="0,0,0,8" Spacing="8">
+
+            <Label Style="{StaticResource PageTitle}" Text="درخواست خود را بازبینی کنید" />
+
+            <Label Style="{StaticResource PageSubtitle}" Text="پیش از ارسال برای احراز هویت، از درست بودن همه اطلاعات مطمئن شوید." />
+
+        </VerticalStackLayout>
+
+        <!--  Personal Information  -->
+        <review:ReviewSectionView EditCommand="{Binding EditSectionCommand}" Section="{Binding PersonalReviewSection}" />
+
+        <!--  Identity Verification  -->
+        <review:ReviewSectionView EditCommand="{Binding EditSectionCommand}" Section="{Binding IdentityReviewSection}" />
+
+        <!--  Organization Information  -->
+        <review:ReviewSectionView
+            EditCommand="{Binding EditSectionCommand}"
+            IsVisible="{Binding IsSalonOwner}"
+            Section="{Binding OrganizationReviewSection}" />
+
+        <review:ReviewSectionView
+            EditCommand="{Binding EditSectionCommand}"
+            IsVisible="{Binding IsSalonOwner}"
+            Section="{Binding LocationReviewSection}" />
+
+        <review:ReviewSectionView
+            EditCommand="{Binding EditSectionCommand}"
+            IsVisible="{Binding IsSalonOwner}"
+            Section="{Binding MainBranchReviewSection}" />
+
+        <!--  Professional Information  -->
+        <review:ReviewSectionView
+            EditCommand="{Binding EditSectionCommand}"
+            IsVisible="{Binding IsBeautician}"
+            Section="{Binding ProfessionalReviewSection}" />
+
+        <!--  Services and Expertise  -->
+        <review:ReviewSectionView
+            EditCommand="{Binding EditSectionCommand}"
+            IsVisible="{Binding IsBeautician}"
+            Section="{Binding ServicesReviewSection}" />
+
+        <!--  Work Locations  -->
+        <review:ReviewSectionView
+            EditCommand="{Binding EditSectionCommand}"
+            IsVisible="{Binding IsBeautician}"
+            Section="{Binding WorkLocationsReviewSection}" />
+        <!--  Required Documents  -->
+        <VerticalStackLayout Spacing="9">
+
+            <Label
+                Margin="0,8,0,0"
+                Style="{StaticResource SectionTitle}"
+                Text="مدارک موردنیاز" />
+
+            <VerticalStackLayout BindableLayout.ItemsSource="{Binding ReviewDocuments}" Spacing="8">
+
+                <BindableLayout.ItemTemplate>
+                    <DataTemplate>
+
+                        <review:ReviewDocumentItemView Document="{Binding .}" UploadCommand="{Binding Source={x:Reference Root}, Path=BindingContext.UploadDocumentCommand}" />
+
+                    </DataTemplate>
+                </BindableLayout.ItemTemplate>
+
+            </VerticalStackLayout>
+
+        </VerticalStackLayout>
+
+        <!--  Terms and Conditions  -->
+        <Border
+            BackgroundColor="White"
+            Stroke="{StaticResource Border}"
+            StrokeShape="RoundRectangle 14">
+
+            <Grid
+                Padding="13"
+                ColumnDefinitions="*,Auto"
+                ColumnSpacing="10">
+
+                <Label
+                    FontSize="10"
+                    LineHeight="1.5"
+                    Text="درستی اطلاعات را تأیید می‌کنم و با قوانین حرفه‌ای و سیاست حریم خصوصی موافقم."
+                    VerticalTextAlignment="Center" />
+
+                <CheckBox
+                    Grid.Column="1"
+                    IsChecked="{Binding HasAcceptedTerms}"
+                    Color="{StaticResource Primary}" />
+
+            </Grid>
+
+        </Border>
+
+    </VerticalStackLayout>
+
+</ContentView>
+

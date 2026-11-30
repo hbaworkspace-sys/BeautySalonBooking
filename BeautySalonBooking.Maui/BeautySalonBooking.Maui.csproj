@@ -82,6 +82,9 @@
 		<MauiXaml Update="Components\Card\AppointmentCardView.xaml">
 			<Generator>MSBuild:Compile</Generator>
 		</MauiXaml>
+		<MauiXaml Update="Components\Card\BranchCardView.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</MauiXaml>
 		<MauiXaml Update="Components\Card\FeatureCardView.xaml">
 			<Generator>MSBuild:Compile</Generator>
 		</MauiXaml>
@@ -94,6 +97,12 @@
 		<MauiXaml Update="Components\Card\OrganizationCardView.xaml">
 			<Generator>MSBuild:Compile</Generator>
 		</MauiXaml>
+		<MauiXaml Update="Components\Card\OrganizationCardView_2.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</MauiXaml>
+		<MauiXaml Update="Components\Card\RoleSelectionCardView.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</MauiXaml>
 		<MauiXaml Update="Components\Card\SectionCardView.xaml">
 			<Generator>MSBuild:Compile</Generator>
 		</MauiXaml>
@@ -103,7 +112,22 @@
 		<MauiXaml Update="Components\Card\ShowcaseCardView.xaml">
 			<Generator>MSBuild:Compile</Generator>
 		</MauiXaml>
+		<MauiXaml Update="Components\Card\StatusCardView.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</MauiXaml>
 		<MauiXaml Update="Components\Card\StylistSelectionCardView.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</MauiXaml>
+		<MauiXaml Update="Components\CategoryPicker\CategoryTreeItemView.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</MauiXaml>
+		<MauiXaml Update="Components\CategoryPicker\HierarchicalCategoryPicker.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</MauiXaml>
+		<MauiXaml Update="Components\CategoryPicker\SelectedCategoryChips.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</MauiXaml>
+		<MauiXaml Update="Components\ComboBox\AppComboBox.xaml">
 			<Generator>MSBuild:Compile</Generator>
 		</MauiXaml>
 		<MauiXaml Update="Components\DateAndTime\DateItemView.xaml">
@@ -127,6 +151,9 @@
 		<MauiXaml Update="Components\Indicator\LoadingIndicator.xaml">
 			<Generator>MSBuild:Compile</Generator>
 		</MauiXaml>
+		<MauiXaml Update="Components\Indicator\StepProgressView.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</MauiXaml>
 		<MauiXaml Update="Components\Information\InfoSummaryItemView.xaml">
 			<Generator>MSBuild:Compile</Generator>
 		</MauiXaml>
@@ -134,6 +161,15 @@
 			<Generator>MSBuild:Compile</Generator>
 		</MauiXaml>
 		<MauiXaml Update="Components\Input\ComboBox.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</MauiXaml>
+		<MauiXaml Update="Components\Input\FileUploadView.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</MauiXaml>
+		<MauiXaml Update="Components\Input\FormFieldView.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</MauiXaml>
+		<MauiXaml Update="Components\Input\NumericEntryWithTitle.xaml">
 			<Generator>MSBuild:Compile</Generator>
 		</MauiXaml>
 		<MauiXaml Update="Components\Input\PhoneNumberEntryWithTitle.xaml">
@@ -175,6 +211,12 @@
 		<MauiXaml Update="Components\Profile\SettingsRowView.xaml">
 			<Generator>MSBuild:Compile</Generator>
 		</MauiXaml>
+		<MauiXaml Update="Components\Review\ReviewDocumentItemView.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</MauiXaml>
+		<MauiXaml Update="Components\Review\ReviewSectionView.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</MauiXaml>
 		<MauiXaml Update="Components\Shared\ActionIconView.xaml">
 			<Generator>MSBuild:Compile</Generator>
 		</MauiXaml>
@@ -214,7 +256,10 @@
 		<MauiXaml Update="Features\Booking\Views\StylistSelectionPage.xaml">
 			<Generator>MSBuild:Compile</Generator>
 		</MauiXaml>
-		<MauiXaml Update="Features\Popups\ProfileImagePopup.xaml">
+		<MauiXaml Update="Features\Popups\ConfirmationPopup.xaml">
+		  <Generator>MSBuild:Compile</Generator>
+		</MauiXaml>
+		<MauiXaml Update="Features\Popups\FileSourcePickerPopup.xaml">
 			<Generator>MSBuild:Compile</Generator>
 		</MauiXaml>
 		<MauiXaml Update="Features\Profile\Views\ChangeMobilePage.xaml">
@@ -241,6 +286,48 @@
 		<MauiXaml Update="Features\Profile\Views\SecurityPage.xaml">
 			<Generator>MSBuild:Compile</Generator>
 		</MauiXaml>
+		<MauiXaml Update="Components\Input\EditorWithTitle.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</MauiXaml>
+		<MauiXaml Update="Features\WorkFlows\Upgrade\Views\FinalReviewView.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</MauiXaml>
+		<MauiXaml Update="Features\WorkFlows\Upgrade\Views\IdentityVerificationView.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</MauiXaml>
+		<MauiXaml Update="Features\WorkFlows\Upgrade\Views\MainBranchView.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</MauiXaml>
+		<MauiXaml Update="Features\WorkFlows\Upgrade\Views\OrganizationLocationView.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</MauiXaml>
+		<MauiXaml Update="Features\WorkFlows\Upgrade\Views\OrganizationRegistrationView.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</MauiXaml>
+		<MauiXaml Update="Features\WorkFlows\Upgrade\Views\PersonalInformationView.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</MauiXaml>
+		<MauiXaml Update="Features\WorkFlows\Upgrade\Views\ProfessionalInformationView.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</MauiXaml>
+		<MauiXaml Update="Features\WorkFlows\Upgrade\Views\RegistrationWizardPage.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</MauiXaml>
+		<MauiXaml Update="Features\WorkFlows\Upgrade\Views\ServicesExpertiseView.xaml">
+		  <Generator>MSBuild:Compile</Generator>
+		</MauiXaml>
+		<MauiXaml Update="Features\WorkFlows\Upgrade\Views\UpgradeAccountPage.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</MauiXaml>
+		<MauiXaml Update="Features\WorkFlows\Upgrade\Views\UpgradeResultPage.xaml">
+		  <Generator>MSBuild:Compile</Generator>
+		</MauiXaml>
+		<MauiXaml Update="Features\WorkFlows\Upgrade\Views\WorkLocationsView.xaml">
+		  <Generator>MSBuild:Compile</Generator>
+		</MauiXaml>
+		<MauiXaml Update="Resources\Styles\ComboBoxStyles.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</MauiXaml>
 		<MauiXaml Update="TextEntryTestPage.xaml">
 			<Generator>MSBuild:Compile</Generator>
 		</MauiXaml>
@@ -261,6 +348,9 @@
 		</Compile>
 		<Compile Update="Features\Home\Views\HomView.xaml.cs">
 			<DependentUpon>HomView.xaml</DependentUpon>
+		</Compile>
+		<Compile Update="Features\Popups\FileSourcePickerPopup.xaml.cs">
+			<DependentUpon>FileSourcePickerPopup.xaml</DependentUpon>
 		</Compile>
 		<Compile Update="TextEntryTestPage.xaml.cs">
 			<DependentUpon>TextEntryTestPage.xaml</DependentUpon>
