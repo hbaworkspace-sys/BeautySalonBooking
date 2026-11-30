@@ -81,7 +81,8 @@ namespace BeautySalonBooking.Application.Request.Services
                 DocumentTypeId = x.DocumentTypeId,
                 DocumentTypeTitle = x.DocumentType?.Title ?? "",
                 IsRequired = x.IsRequired,
-                DisplayOrder = x.DisplayOrder
+                DisplayOrder = x.DisplayOrder,
+                Section = (BeautySalonBooking.Contracts.Common.Enums.RequestDocumentSection)(int)x.Section,
             }).ToList();
         }
     }
