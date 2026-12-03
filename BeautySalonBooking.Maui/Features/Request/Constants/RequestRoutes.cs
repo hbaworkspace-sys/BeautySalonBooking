@@ -3,4 +3,7 @@ public static class RequestRoutes
 {
     public const string GetByRequestType =
      "api/RequestRequiredDocuments/by-request-type";
+
+    public const string CreateOrganizationUpgrade =
+    "api/Requests/organization-upgrade";
 }

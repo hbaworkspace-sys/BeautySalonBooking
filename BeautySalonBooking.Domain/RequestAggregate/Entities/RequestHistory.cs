@@ -19,9 +19,16 @@ public class RequestHistory : AuditableEntity<long>
 
     private RequestHistory() { }
 
-    public RequestHistory(long requestId, RequestStatus status, RequestHistoryAction action, long? changedByUserId, string? description)
+    public RequestHistory(
+        Request request,
+        RequestStatus status,
+        RequestHistoryAction action,
+        long? changedByUserId,
+        string? description)
     {
-        RequestId = requestId;
+        ArgumentNullException.ThrowIfNull(request);
+
+        Request = request;
         Status = status;
         Action = action;
         ChangedByUserId = changedByUserId;

@@ -64,5 +64,9 @@ public sealed class RequestConfiguration : IEntityTypeConfiguration<Request>
         builder.Metadata
             .FindNavigation(nameof(Request.Histories))!
             .SetPropertyAccessMode(PropertyAccessMode.Field);
+
+        builder.Metadata
+            .FindNavigation(nameof(Request.Attachments))!
+            .SetPropertyAccessMode(PropertyAccessMode.Field);
     }
 }

@@ -1,17 +1,12 @@
-﻿using BeautySalonBooking.Application.Request.DTOs;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using BeautySalonBooking.Contracts.Request.Dtos;
+using BeautySalonBooking.Contracts.Request.Requests;
 
-namespace BeautySalonBooking.Application.Request.Interfaces
+namespace BeautySalonBooking.Application.Request.Interfaces;
+
+public interface IRequestRequiredDocumentService
 {
-    public interface IRequestRequiredDocumentService
-    {
-        Task<int> CreateAsync(CreateRequestRequiredDocumentDto dto, CancellationToken ct = default);
-        Task UpdateAsync(UpdateRequestRequiredDocumentDto dto, CancellationToken ct = default);
-        Task DeleteAsync(int id, CancellationToken ct = default);
-        Task<List<RequestRequiredDocumentResponseDto>> GetByRequestTypeIdAsync(int requestTypeId, CancellationToken ct = default);
-    }
+    Task<int> CreateAsync(CreateRequestRequiredDocumentRequest dto, CancellationToken ct = default);
+    Task UpdateAsync(UpdateRequestRequiredDocumentRequest dto, CancellationToken ct = default);
+    Task DeleteAsync(int id, CancellationToken ct = default);
+    Task<List<RequestRequiredDocumentDto>> GetByRequestTypeIdAsync(int requestTypeId, CancellationToken ct = default);
 }

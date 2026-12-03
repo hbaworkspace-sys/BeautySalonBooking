@@ -4,7 +4,9 @@
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
     xmlns:review="clr-namespace:BeautySalonBooking.Maui.Components.Review"
-    x:Name="Root">
+    xmlns:vm="clr-namespace:BeautySalonBooking.Maui.Features.WorkFlows.Upgrade.ViewModels"
+    x:Name="Root"
+    x:DataType="vm:RegistrationWizardViewModel">
 
     <VerticalStackLayout Spacing="13">
 
@@ -86,17 +88,18 @@
 
             <Grid
                 Padding="13"
-                ColumnDefinitions="*,Auto"
+                ColumnDefinitions="50,Auto"
                 ColumnSpacing="10">
 
                 <Label
+                    Grid.Column="1"
                     FontSize="10"
                     LineHeight="1.5"
                     Text="درستی اطلاعات را تأیید می‌کنم و با قوانین حرفه‌ای و سیاست حریم خصوصی موافقم."
-                    VerticalTextAlignment="Center" />
+                    VerticalTextAlignment="Start" />
 
                 <CheckBox
-                    Grid.Column="1"
+                    Grid.Column="0"
                     IsChecked="{Binding HasAcceptedTerms}"
                     Color="{StaticResource Primary}" />
 

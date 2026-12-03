@@ -1,6 +1,6 @@
 ﻿namespace BeautySalonBooking.Domain.RequestAggregate.Enums;
 
-public enum RequestHistoryAction : byte
+public enum RequestHistoryAction
 {
     Created = 1,
     Submitted = 2,

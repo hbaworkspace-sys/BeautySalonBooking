@@ -10,7 +10,7 @@
 	  <Folder Include="Booking\CreateBooking\Dtos\" />
 	  <Folder Include="Branch\Branch\Requests\" />
 	  <Folder Include="Organization\Requests\" />
-	  <Folder Include="Request\Requests\" />
+	  <Folder Include="Request\BeauticianUpgrade\" />
 	  <Folder Include="Request\Responses\" />
 	</ItemGroup>
 

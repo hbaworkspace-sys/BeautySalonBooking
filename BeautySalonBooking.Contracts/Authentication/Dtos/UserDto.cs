@@ -1,4 +1,6 @@
-﻿namespace BeautySalonBooking.Contracts.Authentication.Dtos;
+﻿using BeautySalonBooking.Contracts.Authentication.Enums;
+
+namespace BeautySalonBooking.Contracts.Authentication.Dtos;
 
 public class UserDto
 {
@@ -38,6 +40,10 @@ public class UserDto
     public string? BirthCertificateNumber { get; set; }
 
     public string? BirthCertificateSerial { get; set; }
+
+    public Gender Gender { get; set; } = Gender.Female;
+
+    public int? BirthRegionId { get; set; }
 }
 
 public class CreateUserRequest

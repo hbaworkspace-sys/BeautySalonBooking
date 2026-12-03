@@ -125,14 +125,6 @@ public partial class RegistrationWizardViewModel
 
                 return;
             }
-            foreach (var item in response.Payload)
-            {
-                System.Diagnostics.Debug.WriteLine(
-                    $"Document: {item.DocumentTypeTitle} | " +
-                    $"DocumentTypeId: {item.DocumentTypeId} | " +
-                    $"Section: {(int)item.Section} | " +
-                    $"SectionName: {item.Section}");
-            }
             foreach (var item in response.Payload.OrderBy(x => x.DisplayOrder))
             {
                 var document = new RequiredDocumentModel

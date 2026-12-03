@@ -48,13 +48,13 @@
             TextType="Date" />
 
         <!--  کد ملی  -->
-        <input:TextEntryWithTitle
+        <input:NumericEntryWithTitle
             Title="کد ملی"
             IsEnabled="False"
             MaxLength="10"
+            NumericType="None"
             Placeholder="کد ملی"
-            Text="{Binding PersonalInformation.NationalCode}"
-            TextType="None" />
+            Text="{Binding PersonalInformation.NationalCode}" />
 
         <!--  شماره سریال  -->
         <input:TextEntryWithTitle
@@ -64,13 +64,13 @@
             Text="{Binding PersonalInformation.BirthCertificateSerial}"
             TextType="AlphaNumeric" />
 
-        <!--  شماره سریال  -->
-        <input:TextEntryWithTitle
+        <!--  شماره شناستامه  -->
+        <input:NumericEntryWithTitle
             Title="شماره شناسنامه"
             MaxLength="10"
+            NumericType="None"
             Placeholder="شماره شناسنامه"
-            Text="{Binding PersonalInformation.BirthCertificateNumber}"
-            TextType="None" />
+            Text="{Binding PersonalInformation.BirthCertificateNumber}" />
 
         <!--  ایمیل  -->
         <input:TextEntryWithTitle

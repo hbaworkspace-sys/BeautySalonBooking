@@ -178,7 +178,7 @@
                     <input:NumericEntryWithTitle
                         Title="کد پستی"
                         MaxLength="10"
-                        NumericType="Price"
+                        NumericType="None"
                         Placeholder="کد پستی ۱۰ رقمی"
                         Text="{Binding OrganizationLocation.PostalCode, Mode=TwoWay}" />
 

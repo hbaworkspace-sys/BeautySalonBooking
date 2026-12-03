@@ -1825,8 +1825,8 @@ namespace BeautySalonBooking.Infrastructure.Persistence.Migrations
                         .HasColumnType("nvarchar(2000)");
 
                     b.Property<string>("Address")
-                        .HasMaxLength(200)
-                        .HasColumnType("nvarchar(200)");
+                        .HasMaxLength(1000)
+                        .HasColumnType("nvarchar(1000)");
 
                     b.Property<string>("BranchDescription")
                         .HasMaxLength(1000)
@@ -1836,11 +1836,20 @@ namespace BeautySalonBooking.Infrastructure.Persistence.Migrations
                         .HasMaxLength(80)
                         .HasColumnType("nvarchar(80)");
 
+                    b.Property<int>("CountryId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("CountyId")
+                        .HasColumnType("int");
+
                     b.Property<DateTime>("CreatedAt")
                         .HasColumnType("datetime2");
 
                     b.Property<long?>("CreatedBy")
                         .HasColumnType("bigint");
+
+                    b.Property<int?>("DistrictId")
+                        .HasColumnType("int");
 
                     b.Property<string>("Email")
                         .HasMaxLength(100)
@@ -1877,6 +1886,9 @@ namespace BeautySalonBooking.Infrastructure.Persistence.Migrations
                         .HasMaxLength(80)
                         .HasColumnType("nvarchar(80)");
 
+                    b.Property<byte>("OrganizationType")
+                        .HasColumnType("tinyint");
+
                     b.Property<string>("PhoneNumber")
                         .HasMaxLength(10)
                         .HasColumnType("nvarchar(10)");
@@ -1885,11 +1897,20 @@ namespace BeautySalonBooking.Infrastructure.Persistence.Migrations
                         .HasMaxLength(10)
                         .HasColumnType("nvarchar(10)");
 
-                    b.Property<int?>("RegionId")
+                    b.Property<int>("ProvinceId")
                         .HasColumnType("int");
+
+                    b.Property<int>("RegionId")
+                        .HasColumnType("int");
+
+                    b.Property<byte>("RegionLevel")
+                        .HasColumnType("tinyint");
 
                     b.Property<long>("RequestId")
                         .HasColumnType("bigint");
+
+                    b.Property<int?>("RuralDistrictId")
+                        .HasColumnType("int");
 
                     b.Property<string>("Slogan")
                         .HasMaxLength(300)
@@ -1901,6 +1922,9 @@ namespace BeautySalonBooking.Infrastructure.Persistence.Migrations
                     b.Property<long?>("UpdatedBy")
                         .HasColumnType("bigint");
 
+                    b.Property<int?>("VillageId")
+                        .HasColumnType("int");
+
                     b.Property<string>("Website")
                         .HasMaxLength(100)
                         .HasColumnType("nvarchar(100)");
@@ -1911,10 +1935,22 @@ namespace BeautySalonBooking.Infrastructure.Persistence.Migrations
 
                     b.HasKey("Id");
 
+                    b.HasIndex("CountryId");
+
+                    b.HasIndex("CountyId");
+
+                    b.HasIndex("DistrictId");
+
+                    b.HasIndex("ProvinceId");
+
                     b.HasIndex("RegionId");
 
                     b.HasIndex("RequestId")
                         .IsUnique();
+
+                    b.HasIndex("RuralDistrictId");
+
+                    b.HasIndex("VillageId");
 
                     b.ToTable("ORGANIZATION_REQUEST_DETAILS", "REQ");
                 });
@@ -2023,8 +2059,8 @@ namespace BeautySalonBooking.Infrastructure.Persistence.Migrations
                     b.Property<long?>("ReviewedBy")
                         .HasColumnType("bigint");
 
-                    b.Property<byte>("Status")
-                        .HasColumnType("tinyint");
+                    b.Property<int>("Status")
+                        .HasColumnType("int");
 
                     b.Property<DateTime>("SubmittedAt")
                         .HasColumnType("datetime2");
@@ -2055,6 +2091,62 @@ namespace BeautySalonBooking.Infrastructure.Persistence.Migrations
                     b.HasIndex("UserId");
 
                     b.ToTable("REQUESTS", "REQ");
+                });
+
+            modelBuilder.Entity("BeautySalonBooking.Domain.RequestAggregate.Entities.RequestAttachment", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<long>("Id"));
+
+                    b.Property<byte[]>("Content")
+                        .IsRequired()
+                        .HasColumnType("varbinary(max)");
+
+                    b.Property<string>("ContentType")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<long?>("CreatedBy")
+                        .HasColumnType("bigint");
+
+                    b.Property<string>("FileName")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.Property<long>("FileSize")
+                        .HasColumnType("bigint");
+
+                    b.Property<bool>("IsActive")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bit")
+                        .HasDefaultValue(true);
+
+                    b.Property<long>("RequestId")
+                        .HasColumnType("bigint");
+
+                    b.Property<byte>("Type")
+                        .HasColumnType("tinyint");
+
+                    b.Property<DateTime?>("UpdatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<long?>("UpdatedBy")
+                        .HasColumnType("bigint");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("RequestId", "Type")
+                        .IsUnique();
+
+                    b.ToTable("REQUEST_ATTACHMENTS", "REQ");
                 });
 
             modelBuilder.Entity("BeautySalonBooking.Domain.RequestAggregate.Entities.RequestDetail", b =>
@@ -2143,6 +2235,9 @@ namespace BeautySalonBooking.Infrastructure.Persistence.Migrations
                     b.Property<long>("RequestId")
                         .HasColumnType("bigint");
 
+                    b.Property<int>("RequiredDocumentId")
+                        .HasColumnType("int");
+
                     b.Property<string>("ReviewDescription")
                         .HasMaxLength(1000)
                         .HasColumnType("nvarchar(1000)");
@@ -2167,6 +2262,8 @@ namespace BeautySalonBooking.Infrastructure.Persistence.Migrations
                     b.HasIndex("DocumentTypeId");
 
                     b.HasIndex("RequestId");
+
+                    b.HasIndex("RequiredDocumentId");
 
                     b.HasIndex("ReviewedByUserId");
 
@@ -2344,8 +2441,8 @@ namespace BeautySalonBooking.Infrastructure.Persistence.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<long>("Id"));
 
-                    b.Property<byte>("Action")
-                        .HasColumnType("tinyint");
+                    b.Property<int>("Action")
+                        .HasColumnType("int");
 
                     b.Property<long?>("ChangedByUserId")
                         .HasColumnType("bigint");
@@ -2368,8 +2465,8 @@ namespace BeautySalonBooking.Infrastructure.Persistence.Migrations
                     b.Property<long>("RequestId")
                         .HasColumnType("bigint");
 
-                    b.Property<byte>("Status")
-                        .HasColumnType("tinyint");
+                    b.Property<int>("Status")
+                        .HasColumnType("int");
 
                     b.Property<DateTime?>("UpdatedAt")
                         .HasColumnType("datetime2");
@@ -3404,16 +3501,50 @@ namespace BeautySalonBooking.Infrastructure.Persistence.Migrations
 
             modelBuilder.Entity("BeautySalonBooking.Domain.RequestAggregate.Entities.OrganizationRequestDetail", b =>
                 {
+                    b.HasOne("BeautySalonBooking.Domain.GeographyAggregate.Entities.Region", null)
+                        .WithMany()
+                        .HasForeignKey("CountryId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("BeautySalonBooking.Domain.GeographyAggregate.Entities.Region", null)
+                        .WithMany()
+                        .HasForeignKey("CountyId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("BeautySalonBooking.Domain.GeographyAggregate.Entities.Region", null)
+                        .WithMany()
+                        .HasForeignKey("DistrictId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.HasOne("BeautySalonBooking.Domain.GeographyAggregate.Entities.Region", null)
+                        .WithMany()
+                        .HasForeignKey("ProvinceId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
                     b.HasOne("BeautySalonBooking.Domain.GeographyAggregate.Entities.Region", "Region")
                         .WithMany()
                         .HasForeignKey("RegionId")
-                        .OnDelete(DeleteBehavior.Restrict);
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
 
                     b.HasOne("BeautySalonBooking.Domain.RequestAggregate.Entities.Request", "Request")
                         .WithOne("OrganizationRequestData")
                         .HasForeignKey("BeautySalonBooking.Domain.RequestAggregate.Entities.OrganizationRequestDetail", "RequestId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+
+                    b.HasOne("BeautySalonBooking.Domain.GeographyAggregate.Entities.Region", null)
+                        .WithMany()
+                        .HasForeignKey("RuralDistrictId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.HasOne("BeautySalonBooking.Domain.GeographyAggregate.Entities.Region", null)
+                        .WithMany()
+                        .HasForeignKey("VillageId")
+                        .OnDelete(DeleteBehavior.Restrict);
 
                     b.Navigation("Region");
 
@@ -3457,6 +3588,17 @@ namespace BeautySalonBooking.Infrastructure.Persistence.Migrations
                     b.Navigation("User");
                 });
 
+            modelBuilder.Entity("BeautySalonBooking.Domain.RequestAggregate.Entities.RequestAttachment", b =>
+                {
+                    b.HasOne("BeautySalonBooking.Domain.RequestAggregate.Entities.Request", "Request")
+                        .WithMany("Attachments")
+                        .HasForeignKey("RequestId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Request");
+                });
+
             modelBuilder.Entity("BeautySalonBooking.Domain.RequestAggregate.Entities.RequestDetail", b =>
                 {
                     b.HasOne("BeautySalonBooking.Domain.RequestAggregate.Entities.RequestField", "RequestField")
@@ -3490,6 +3632,12 @@ namespace BeautySalonBooking.Infrastructure.Persistence.Migrations
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
+                    b.HasOne("BeautySalonBooking.Domain.RequestAggregate.Entities.RequestRequiredDocument", "RequiredDocument")
+                        .WithMany()
+                        .HasForeignKey("RequiredDocumentId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
                     b.HasOne("BeautySalonBooking.Domain.Identity.UserAggregate.Entities.User", "ReviewedByUser")
                         .WithMany()
                         .HasForeignKey("ReviewedByUserId")
@@ -3498,6 +3646,8 @@ namespace BeautySalonBooking.Infrastructure.Persistence.Migrations
                     b.Navigation("DocumentType");
 
                     b.Navigation("Request");
+
+                    b.Navigation("RequiredDocument");
 
                     b.Navigation("ReviewedByUser");
                 });
@@ -3751,6 +3901,8 @@ namespace BeautySalonBooking.Infrastructure.Persistence.Migrations
 
             modelBuilder.Entity("BeautySalonBooking.Domain.RequestAggregate.Entities.Request", b =>
                 {
+                    b.Navigation("Attachments");
+
                     b.Navigation("Documents");
 
                     b.Navigation("Histories");

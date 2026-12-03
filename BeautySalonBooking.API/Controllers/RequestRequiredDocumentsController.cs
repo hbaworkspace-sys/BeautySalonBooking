@@ -1,7 +1,7 @@
-﻿using BeautySalonBooking.Application.Request.DTOs;
-using BeautySalonBooking.Application.Request.Interfaces;
-using BeautySalonBooking.Application.Requests.Services;
+﻿using BeautySalonBooking.Application.Request.Interfaces;
 using BeautySalonBooking.Contracts.Common;
+using BeautySalonBooking.Contracts.Request.Dtos;
+using BeautySalonBooking.Contracts.Request.Requests;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
@@ -19,11 +19,11 @@ public class RequestRequiredDocumentsController : ControllerBase
     public async Task<IActionResult> GetByRequestType(int requestTypeId, CancellationToken ct)
     {
         var data = await _service.GetByRequestTypeIdAsync(requestTypeId, ct);
-        return Ok(ApiResponse_New<List<RequestRequiredDocumentResponseDto>>.SuccessResponse(data, "لیست مدارک مورد نیاز دریافت شد."));
+        return Ok(ApiResponse_New<List<RequestRequiredDocumentDto>>.SuccessResponse(data, "لیست مدارک مورد نیاز دریافت شد."));
     }
 
     [HttpPost]
-    public async Task<IActionResult> Create([FromBody] CreateRequestRequiredDocumentDto dto, CancellationToken ct)
+    public async Task<IActionResult> Create([FromBody] CreateRequestRequiredDocumentRequest dto, CancellationToken ct)
     {
         try
         {
@@ -37,7 +37,7 @@ public class RequestRequiredDocumentsController : ControllerBase
     }
 
     [HttpPut]
-    public async Task<IActionResult> Update([FromBody] UpdateRequestRequiredDocumentDto dto, CancellationToken ct)
+    public async Task<IActionResult> Update([FromBody] UpdateRequestRequiredDocumentRequest dto, CancellationToken ct)
     {
         try
         {

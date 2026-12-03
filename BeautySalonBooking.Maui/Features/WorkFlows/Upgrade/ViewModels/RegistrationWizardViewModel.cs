@@ -376,6 +376,8 @@ public partial class RegistrationWizardViewModel : ObservableObject, IQueryAttri
             PersonalInformation.NationalCode = user.NationalCode;
             PersonalInformation.Email = user.Email;
             PersonalInformation.MobileNumber = user.PhoneNumber;
+            PersonalInformation.Gender = user.Gender;
+            PersonalInformation.BirthRegionId = user.BirthRegionId;
 
             // اطلاعات تکمیلی Person که به UserDto اضافه کرده‌ایم
             PersonalInformation.FatherName = user.FatherName;

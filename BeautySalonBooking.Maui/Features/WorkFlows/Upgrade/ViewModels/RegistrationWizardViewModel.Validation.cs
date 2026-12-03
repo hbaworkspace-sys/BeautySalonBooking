@@ -1,4 +1,8 @@
-﻿
+﻿using System.Collections.ObjectModel;
+using System.Net.Mail;
+using System.Text;
+using BeautySalonBooking.Maui.Features.WorkFlows.Upgrade.Models;
+
 namespace BeautySalonBooking.Maui.Features.WorkFlows.Upgrade.ViewModels;
 
 public partial class RegistrationWizardViewModel
@@ -52,7 +56,65 @@ public partial class RegistrationWizardViewModel
 
     private bool ValidatePersonalInformation()
     {
-        // TODO: Validate personal information
+        ValidationMessage = null;
+
+        var info = PersonalInformation;
+
+        if (string.IsNullOrWhiteSpace(info.FirstName))
+        {
+            ValidationMessage = "لطفاً نام خود را وارد کنید.";
+            return false;
+        }
+
+        if (string.IsNullOrWhiteSpace(info.LastName))
+        {
+            ValidationMessage = "لطفاً نام خانوادگی خود را وارد کنید.";
+            return false;
+        }
+
+        if (string.IsNullOrWhiteSpace(info.FatherName))
+        {
+            ValidationMessage = "لطفاً نام پدر خود را وارد کنید.";
+            return false;
+        }
+
+        //var nationalCode = NormalizeDigits(info.NationalCode);
+
+        //if (nationalCode.Length != 10)
+        //{
+        //    ValidationMessage = "کد ملی باید ۱۰ رقم باشد.";
+        //    return false;
+        //}
+
+        //var mobileNumber = NormalizeDigits(info.MobileNumber);
+
+        //if (mobileNumber.Length != 11 ||
+        //    !mobileNumber.StartsWith("9"))
+        //{
+        //    ValidationMessage = "شماره موبایل معتبر نیست.";
+        //    return false;
+        //}
+
+        var birthCertificateNumber = NormalizeDigits(info.BirthCertificateNumber);
+
+        if (birthCertificateNumber.Length == 0)
+        {
+            ValidationMessage = "لطفاً شماره شناسنامه خود را وارد کنید.";
+            return false;
+        }
+        if (string.IsNullOrWhiteSpace(info.BirthCertificateSerial))
+        {
+            ValidationMessage = "لطفاً شماره سریال خود را وارد کنید.";
+            return false;
+        }
+        // ایمیل اختیاری است؛ اما در صورت ورود باید معتبر باشد.
+        if (!string.IsNullOrWhiteSpace(info.Email) &&
+            !MailAddress.TryCreate(info.Email.Trim(), out _))
+        {
+            ValidationMessage = "آدرس ایمیل واردشده معتبر نیست.";
+            return false;
+        }
+
         return true;
     }
 
@@ -68,15 +130,224 @@ public partial class RegistrationWizardViewModel
             return false;
         }
 
-        if (RequiredDocuments.Count == 0)
+        if (IdentityDocuments.Count == 0)
         {
             ValidationMessage =
-                "مدارک موردنیاز دریافت نشده‌اند. لطفاً دوباره تلاش کنید.";
+                "مدارک احراز هویت دریافت نشده‌اند. لطفاً دوباره تلاش کنید.";
 
             return false;
         }
 
-        foreach (var document in RequiredDocuments)
+        return ValidateRequiredDocuments(
+            IdentityDocuments,
+            "احراز هویت");
+    }
+
+    private bool ValidateOrganizationRegistration()
+    {
+        ValidationMessage = null;
+
+        var info = OrganizationInformation;
+
+        if (string.IsNullOrWhiteSpace(info.Title))
+        {
+            ValidationMessage = "لطفاً نام سازمان را وارد کنید.";
+            return false;
+        }
+
+        if (info.SelectedTypeOption is null)
+        {
+            ValidationMessage = "لطفاً نوع سازمان را انتخاب کنید.";
+            return false;
+        }
+
+        if (string.IsNullOrWhiteSpace(info.LicenseNumber))
+        {
+            ValidationMessage = "لطفاً شماره مجوز کسب‌وکار را وارد کنید.";
+            return false;
+        }
+
+        // اعتبارسنجی مدارک الزامی سازمان
+        return ValidateRequiredDocuments(
+            OrganizationDocuments,
+            "سازمان");
+    }
+
+    private bool ValidateSalonLocation()
+    {
+        ValidationMessage = null;
+
+        var location = OrganizationLocation;
+
+        if (location.Country is null)
+        {
+            ValidationMessage = "لطفاً کشور را انتخاب کنید.";
+            return false;
+        }
+
+        if (location.Province is null)
+        {
+            ValidationMessage = "لطفاً استان را انتخاب کنید.";
+            return false;
+        }
+
+        if (location.County is null)
+        {
+            ValidationMessage = "لطفاً شهرستان را انتخاب کنید.";
+            return false;
+        }
+
+        if (string.IsNullOrWhiteSpace(location.FullAddress))
+        {
+            ValidationMessage = "لطفاً نشانی کامل سازمان را وارد کنید.";
+            return false;
+        }
+
+        var postalCode = NormalizeDigits(location.PostalCode);
+
+        if (postalCode.Length != 10)
+        {
+            ValidationMessage = "کد پستی باید ۱۰ رقم باشد.";
+            return false;
+        }
+
+        return true;
+    }
+
+    private bool ValidateMainBranch()
+    {
+        ValidationMessage = null;
+
+        var branch = MainBranchInformation;
+
+        if (string.IsNullOrWhiteSpace(branch.BranchName))
+        {
+            ValidationMessage = "لطفاً نام شعبه اصلی را وارد کنید.";
+            return false;
+        }
+
+        if (string.IsNullOrWhiteSpace(branch.PhoneNumber))
+        {
+            ValidationMessage = "لطفاً شماره تماس شعبه را وارد کنید.";
+            return false;
+        }
+
+        if (string.IsNullOrWhiteSpace(branch.Address))
+        {
+            ValidationMessage = "لطفاً نشانی شعبه را وارد کنید.";
+            return false;
+        }
+
+        //if (!branch.WorkingDays.Any(x => x.IsSelected))
+        //{
+        //    ValidationMessage = "لطفاً حداقل یک روز کاری انتخاب کنید.";
+        //    return false;
+        //}
+
+        //if (branch.OpeningTime >= branch.ClosingTime)
+        //{
+        //    ValidationMessage =
+        //        "ساعت پایان فعالیت باید بعد از ساعت شروع باشد.";
+
+        //    return false;
+        //}
+
+        // اعتبارسنجی مدارک الزامی شعبه
+        return ValidateRequiredDocuments(
+            BranchDocuments,
+            "شعبه");
+    }
+
+    private bool ValidateProfessionalInformation()
+    {
+        ValidationMessage = null;
+
+        var info = ProfessionalInformation;
+
+        if (string.IsNullOrWhiteSpace(info.DisplayName))
+        {
+            ValidationMessage =
+                "لطفاً نام نمایشی خود را وارد کنید.";
+
+            return false;
+        }
+
+        if (string.IsNullOrWhiteSpace(info.YearsOfExperience))
+        {
+            ValidationMessage =
+                "لطفاً میزان سابقه فعالیت خود را انتخاب کنید.";
+
+            return false;
+        }
+
+        // بیوگرافی، تصویر پروفایل و گواهینامه‌ها اختیاری هستند.
+
+        // مدارک تخصصی که از API دریافت شده‌اند
+        return ValidateRequiredDocuments(
+            ProfessionalDocuments,
+            "تخصصی");
+    }
+
+    private bool ValidateServicesExpertise()
+    {
+        //ValidationMessage = null;
+
+        //if (ServicesExpertise.SelectedExpertiseIds.Count == 0)
+        //{
+        //    ValidationMessage =
+        //        "لطفاً حداقل یک تخصص یا مهارت را انتخاب کنید.";
+
+        //    return false;
+        //}
+
+        return true;
+    }
+
+    private bool ValidateWorkLocations()
+    {
+        ValidationMessage = null;
+
+        if (WorkLocations.SelectedOrganizations.Count == 0)
+        {
+            ValidationMessage =
+                "لطفاً حداقل یک سازمان برای همکاری انتخاب کنید.";
+
+            return false;
+        }
+
+        if (WorkLocations.SelectedBranches.Count == 0)
+        {
+            ValidationMessage =
+                "لطفاً حداقل یک شعبه برای فعالیت انتخاب کنید.";
+
+            return false;
+        }
+
+        // هر شعبه انتخاب‌شده باید حداقل یک تخصص داشته باشد.
+        var branchWithoutExpertise =
+            WorkLocations.SelectedBranches.FirstOrDefault(
+                x => x.ExpertiseSelection.ExpertiseIds.Count == 0);
+
+        if (branchWithoutExpertise is not null)
+        {
+            ValidationMessage =
+                $"لطفاً تخصص‌های قابل ارائه در شعبه «{branchWithoutExpertise.Title}» را مشخص کنید.";
+
+            return false;
+        }
+
+        return true;
+    }
+
+    #endregion
+
+    #region Document Validation
+
+    private bool ValidateRequiredDocuments(
+        IEnumerable<RequiredDocumentModel> documents,
+        string sectionTitle)
+    {
+        foreach (var document in documents)
         {
             document.ErrorMessage = null;
 
@@ -95,44 +366,34 @@ public partial class RegistrationWizardViewModel
         return true;
     }
 
-    private bool ValidateOrganizationRegistration()
-    {
-        // TODO: Validate organization information
-        return true;
-    }
+    #endregion
 
-    private bool ValidateSalonLocation()
-    {
-        // TODO: Validate salon location
-        return true;
-    }
+    #region Validation Helpers
 
-    private bool ValidateMainBranch()
+    private static string NormalizeDigits(string? value)
     {
-        // TODO: Validate main branch
-        return true;
-    }
+        if (string.IsNullOrWhiteSpace(value))
+            return string.Empty;
 
-    private bool ValidateProfessionalInformation()
-    {
-        // TODO: Validate professional information
-        return true;
-    }
+        var builder = new StringBuilder(value.Length);
 
-    private bool ValidateServicesExpertise()
-    {
-        //if (ServicesExpertise.SelectedExpertiseIds.Count == 0)
-        //{
-        //    ValidationMessage = "حداقل یک تخصص را انتخاب کنید.";
-        //    return false;
-        //}
+        foreach (var character in value)
+        {
+            if (character >= '0' && character <= '9')
+            {
+                builder.Append(character);
+            }
+            else if (character >= '۰' && character <= '۹')
+            {
+                builder.Append((char)('0' + character - '۰'));
+            }
+            else if (character >= '٠' && character <= '٩')
+            {
+                builder.Append((char)('0' + character - '٠'));
+            }
+        }
 
-        return true;
-    }
-    private bool ValidateWorkLocations()
-    {
-        // TODO: Validate WorkLocations
-        return true;
+        return builder.ToString();
     }
 
     #endregion

@@ -69,7 +69,7 @@ public static class ApiDependencyInjection
         //var response = await client.GetAsync("http://94.183.31.34:4545/swagger/index.html");
         //await Shell.Current.DisplayAlert("نتیجه تست", $"HTTP Status: {(int)response.StatusCode}", "OK");
 
-        client.BaseAddress = new Uri("https://192.168.1.101:7036/");
+        client.BaseAddress = new Uri("https://192.168.1.102:7036/");
         //client.BaseAddress = new Uri("http://94.183.31.34:4545/");
         // client.BaseAddress = new Uri("http://192.168.1.117:4545/");
         //client.Timeout = TimeSpan.FromSeconds(30);

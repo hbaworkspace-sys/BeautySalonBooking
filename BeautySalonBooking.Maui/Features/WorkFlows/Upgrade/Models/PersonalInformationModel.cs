@@ -1,4 +1,5 @@
-﻿using CommunityToolkit.Mvvm.ComponentModel;
+﻿using BeautySalonBooking.Contracts.Authentication.Enums;
+using CommunityToolkit.Mvvm.ComponentModel;
 
 namespace BeautySalonBooking.Maui.Features.WorkFlows.Upgrade.ViewModels;
 
@@ -30,4 +31,10 @@ public partial class PersonalInformationModel : ObservableObject
 
     [ObservableProperty]
     private string? mobileNumber;
+
+    [ObservableProperty]
+    private Gender gender = Gender.Female;
+
+    [ObservableProperty]
+    private int? birthRegionId;
 }

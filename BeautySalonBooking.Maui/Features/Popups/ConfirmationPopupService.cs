@@ -14,8 +14,13 @@ public sealed class ConfirmationPopupService : IConfirmationPopupService
 
         var popup = new ConfirmationPopup(options);
 
-        var result = await page.ShowPopupAsync(popup);
+        // نمایش Popup تا زمان بسته شدن آن
+        await page.ShowPopupAsync(popup);
 
-        return result is true;
+        // اگر Popup با لمس بیرون بسته شده باشد،
+        // نتیجه false ثبت می‌شود.
+        popup.SetCancelledIfNoResult();
+
+        return await popup.ResultTask;
     }
 }

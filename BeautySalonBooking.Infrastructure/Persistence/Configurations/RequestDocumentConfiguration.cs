@@ -47,5 +47,10 @@ public sealed class RequestDocumentConfiguration : IEntityTypeConfiguration<Requ
             .WithMany()
             .HasForeignKey(x => x.ReviewedByUserId)
             .OnDelete(DeleteBehavior.Restrict);
+
+        builder.HasOne(x => x.RequiredDocument)
+            .WithMany()
+            .HasForeignKey(x => x.RequiredDocumentId)
+            .OnDelete(DeleteBehavior.Restrict);
     }
 }

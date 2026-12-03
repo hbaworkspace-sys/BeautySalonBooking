@@ -12,6 +12,9 @@ public class RequestDocument : AuditableEntity<long>
     public int DocumentTypeId { get; private set; }
     public DocumentType DocumentType { get; private set; } = null!;
 
+    public int RequiredDocumentId { get; private set; }
+    public RequestRequiredDocument RequiredDocument { get; private set; } = null!;
+
     public string FileName { get; private set; } = null!;
     public string ContentType { get; private set; } = null!;
     public long FileSize { get; private set; }
@@ -26,8 +29,14 @@ public class RequestDocument : AuditableEntity<long>
     private RequestDocument() { }
 
     // سازنده برای استفاده در کد
-    public RequestDocument(int documentTypeId, string fileName, string contentType, byte[] content)
+    public RequestDocument(
+        int requiredDocumentId,
+        int documentTypeId,
+        string fileName,
+        string contentType,
+        byte[] content)
     {
+        RequiredDocumentId = requiredDocumentId;
         DocumentTypeId = documentTypeId;
         FileName = fileName;
         ContentType = contentType;

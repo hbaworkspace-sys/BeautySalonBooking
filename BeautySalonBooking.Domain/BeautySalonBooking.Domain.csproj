@@ -8,13 +8,15 @@
 
 	<ItemGroup>
 		<Compile Remove="ContactAggregate\**" />
+		<Compile Remove="RequestAggregate\NewFolder\**" />
 		<EmbeddedResource Remove="ContactAggregate\**" />
+		<EmbeddedResource Remove="RequestAggregate\NewFolder\**" />
 		<None Remove="ContactAggregate\**" />
+		<None Remove="RequestAggregate\NewFolder\**" />
 	</ItemGroup>
 
 	<ItemGroup>
 	  <Folder Include="FollowAggregate\Repositories\" />
-	  <Folder Include="RequestAggregate\NewFolder\" />
 	</ItemGroup>
 
 </Project>

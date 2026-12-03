@@ -1,20 +1,14 @@
-﻿using BeautySalonBooking.Application.Request.DTOs;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using BeautySalonBooking.Contracts.Request.Dtos;
+using BeautySalonBooking.Contracts.Request.OrganizationUpgrade;
+using BeautySalonBooking.Contracts.Request.Requests;
 
-namespace BeautySalonBooking.Application.Request.Interfaces
+namespace BeautySalonBooking.Application.Request.Interfaces;
+
+public interface IRequestService
 {
-    public interface IRequestService
-    {
-        Task<long> CreateFullRequestAsync(CreateFullRequestDto dto, CancellationToken ct = default);
-        Task ChangeStatusAsync(ChangeRequestStatusDto dto, CancellationToken ct = default);
-        Task<List<RequestListDto>> GetAllAsync(CancellationToken ct = default);
-
-        Task<long> CreateOrganizationUpgradeRequestAsync(CreateOrganizationUpgradeRequestDto dto, CancellationToken ct = default);
-        Task ApproveOrganizationUpgradeRequestAsync(ApproveOrganizationUpgradeRequestDto dto, CancellationToken ct = default);
-
-    }
+    Task<long> CreateFullRequestAsync(CreateFullRequest dto, CancellationToken ct = default);
+    Task ChangeStatusAsync(ChangeRequestStatusDto dto, CancellationToken ct = default);
+    Task<List<RequestListDto>> GetAllAsync(CancellationToken ct = default);
+    Task<long> CreateOrganizationUpgradeRequestAsync(CreateOrganizationUpgradeRequest dto, CancellationToken ct = default);
+    Task ApproveOrganizationUpgradeRequestAsync(ApproveOrganizationUpgradeRequest dto, CancellationToken ct = default);
 }

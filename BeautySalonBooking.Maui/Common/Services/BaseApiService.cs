@@ -73,16 +73,17 @@ public class BaseApiService
                 };
             }
 
-            var result =
-                await response.Content.ReadFromJsonAsync<ApiResponse_New<TResponse>>(
-                    JsonOptions,
-                    cancellationToken);
+            var json = await response.Content.ReadAsStringAsync(cancellationToken);
+
+            Logger.LogInformation("API Response JSON: {Json}", json);
+
+            var result = JsonSerializer.Deserialize<ApiResponse_New<TResponse>>(
+                json,
+                JsonOptions);
 
             if (result == null)
             {
-                Logger.LogError(
-                    "Deserialize failed. Url:{Url}",
-                    url);
+                Logger.LogError("Deserialize failed. Url:{Url}", url);
 
                 return new ApiResponse_New<TResponse>
                 {
@@ -118,7 +119,6 @@ public class BaseApiService
                 Message = "ارتباط با سرور برقرار نشد."
             };
         }
-
         catch (Exception ex)
         {
             Logger.LogError(ex,
@@ -128,7 +128,7 @@ public class BaseApiService
             return new ApiResponse_New<TResponse>
             {
                 IsSuccess = false,
-                Message = "خطای غیرمنتظره رخ داده است."
+                Message = ex.ToString()
             };
         }
     }

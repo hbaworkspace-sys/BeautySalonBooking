@@ -1,5 +1,6 @@
 ﻿using BeautySalonBooking.Contracts.Common;
 using BeautySalonBooking.Contracts.Request.Dtos;
+using BeautySalonBooking.Contracts.Request.OrganizationUpgrade;
 using BeautySalonBooking.Maui.Common.Services;
 using BeautySalonBooking.Maui.Features.Request.Constants;
 using Microsoft.Extensions.Logging;
@@ -15,6 +16,17 @@ public sealed class RequestApiService
         ILogger<RequestApiService> logger)
         : base(httpClient, logger)
     {
+    }
+
+    public Task<ApiResponse_New<long>>
+        CreateOrganizationUpgradeAsync(
+            CreateOrganizationUpgradeRequest request,
+            CancellationToken cancellationToken = default)
+    {
+        return PostAsync<CreateOrganizationUpgradeRequest, long>(
+            RequestRoutes.CreateOrganizationUpgrade,
+            request,
+            cancellationToken);
     }
 
     public Task<ApiResponse_New<List<RequestRequiredDocumentDto>>>

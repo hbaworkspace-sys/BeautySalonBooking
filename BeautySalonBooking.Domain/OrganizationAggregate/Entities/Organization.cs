@@ -58,4 +58,3 @@ namespace BeautySalonBooking.Domain.OrganizationAggregate.Entities
 
     }
 }
-

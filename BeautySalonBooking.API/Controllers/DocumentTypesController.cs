@@ -1,7 +1,7 @@
-﻿using BeautySalonBooking.Application.Request.DTOs;
-using BeautySalonBooking.Application.Request.Interfaces;
-using BeautySalonBooking.Application.Requests.Services;
+﻿using BeautySalonBooking.Application.Request.Interfaces;
 using BeautySalonBooking.Contracts.Common;
+using BeautySalonBooking.Contracts.Request.Dtos;
+using BeautySalonBooking.Contracts.Request.Requests;
 using Microsoft.AspNetCore.Mvc;
 
 namespace BeautySalonBooking.API.Controllers;
@@ -21,7 +21,7 @@ public class DocumentTypesController : ControllerBase
     }
 
     [HttpPost]
-    public async Task<IActionResult> Create([FromBody] CreateDocumentTypeDto dto, CancellationToken ct)
+    public async Task<IActionResult> Create([FromBody] CreateDocumentTypeRequest dto, CancellationToken ct)
     {
         try
         {
@@ -35,7 +35,7 @@ public class DocumentTypesController : ControllerBase
     }
 
     [HttpPut]
-    public async Task<IActionResult> Update([FromBody] UpdateDocumentTypeDto dto, CancellationToken ct)
+    public async Task<IActionResult> Update([FromBody] UpdateDocumentTypeRequest dto, CancellationToken ct)
     {
         try
         {

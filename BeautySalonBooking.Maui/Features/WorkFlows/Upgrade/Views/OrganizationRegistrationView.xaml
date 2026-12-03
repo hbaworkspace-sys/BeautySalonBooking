@@ -62,6 +62,7 @@
                     <Button
                         BackgroundColor="{StaticResource PrimarySoft}"
                         Command="{Binding AddOrganizationLogoCommand}"
+                        FontFamily="Sans"
                         FontSize="10"
                         HeightRequest="28"
                         HorizontalOptions="Start"
@@ -87,15 +88,16 @@
 
                     <combo:AppComboBox
                         Title="نوع سازمان"
-                        DisplayMemberPath="{Binding Title}"
+                        DisplayMemberPath="Title"
                         IsSearchEnabled="True"
                         ItemsSource="{Binding OrganizationTypes}"
                         Placeholder="انتخاب نوع"
                         SelectedItem="{Binding OrganizationInformation.SelectedTypeOption, Mode=TwoWay}"
                         ValueMemberPath="Id" />
 
-                    <input:TextEntryWithTitle
+                    <input:NumericEntryWithTitle
                         Title="شماره مجوز کسب‌وکار"
+                        NumericType="None"
                         Placeholder="شماره مجوز را وارد کنید"
                         Text="{Binding OrganizationInformation.LicenseNumber, Mode=TwoWay}" />
 

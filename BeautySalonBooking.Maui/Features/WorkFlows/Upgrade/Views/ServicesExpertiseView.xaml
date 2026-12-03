@@ -3,7 +3,9 @@
     x:Class="BeautySalonBooking.Maui.Features.WorkFlows.Upgrade.Views.ServicesExpertiseView"
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-    xmlns:category="clr-namespace:BeautySalonBooking.Maui.Components.CategoryPicker">
+    xmlns:category="clr-namespace:BeautySalonBooking.Maui.Components.CategoryPicker"
+    xmlns:vm="clr-namespace:BeautySalonBooking.Maui.Features.WorkFlows.Upgrade.ViewModels"
+    x:DataType="vm:RegistrationWizardViewModel">
 
     <VerticalStackLayout Margin="5,0" Spacing="17">
 

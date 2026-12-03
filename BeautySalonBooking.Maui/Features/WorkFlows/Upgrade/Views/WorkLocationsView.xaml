@@ -5,7 +5,9 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
     xmlns:card="clr-namespace:BeautySalonBooking.Maui.Components.Card"
     xmlns:model="clr-namespace:BeautySalonBooking.Maui.Features.WorkFlows.Upgrade.Models"
-    x:Name="Root">
+    xmlns:vm="clr-namespace:BeautySalonBooking.Maui.Features.WorkFlows.Upgrade.ViewModels"
+    x:Name="Root"
+    x:DataType="vm:RegistrationWizardViewModel">
 
     <VerticalStackLayout Margin="5,0" Spacing="17">
 

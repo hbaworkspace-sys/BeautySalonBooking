@@ -3,7 +3,9 @@
     x:Class="BeautySalonBooking.Maui.Features.WorkFlows.Upgrade.Views.MainBranchView"
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-    xmlns:input="clr-namespace:BeautySalonBooking.Maui.Components.Input">
+    xmlns:input="clr-namespace:BeautySalonBooking.Maui.Components.Input"
+    xmlns:vm="clr-namespace:BeautySalonBooking.Maui.Features.WorkFlows.Upgrade.ViewModels"
+    x:DataType="vm:RegistrationWizardViewModel">
 
     <VerticalStackLayout Margin="5,0" Spacing="17">
 
@@ -85,8 +87,8 @@
             Text="{Binding MainBranchInformation.Address}" />
 
         <!--  Working Days  -->
-        <!--
-        <VerticalStackLayout Spacing="15">
+
+        <!--<VerticalStackLayout Spacing="15">
 
             <Label
                 FontAttributes="Bold"
@@ -167,9 +169,9 @@
                         ColumnSpacing="10"
                         VerticalOptions="Center">
 
-        -->
-        <!--  Clock Icon  -->
-        <!--
+
+          Clock Icon
+
                         <Label
                             Grid.Column="0"
                             FontSize="19"
@@ -178,9 +180,9 @@
                             TextColor="{StaticResource Primary}"
                             VerticalOptions="Center" />
 
-        -->
-        <!--  Time Picker  -->
-        <!--
+
+          Time Picker
+
                         <TimePicker
                             Grid.Column="1"
                             FontFamily="Sans"

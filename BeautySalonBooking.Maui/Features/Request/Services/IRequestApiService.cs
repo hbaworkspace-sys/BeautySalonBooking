@@ -1,11 +1,18 @@
 ﻿using BeautySalonBooking.Contracts.Common;
 using BeautySalonBooking.Contracts.Request.Dtos;
+using BeautySalonBooking.Contracts.Request.OrganizationUpgrade;
 
 namespace BeautySalonBooking.Maui.Features.Request.Services;
+
 public interface IRequestApiService
 {
     Task<ApiResponse_New<List<RequestRequiredDocumentDto>>>
         GetByRequestTypeAsync(
             int requestTypeId,
             CancellationToken cancellationToken = default);
+
+    Task<ApiResponse_New<long>>
+    CreateOrganizationUpgradeAsync(
+        CreateOrganizationUpgradeRequest request,
+        CancellationToken cancellationToken = default);
 }

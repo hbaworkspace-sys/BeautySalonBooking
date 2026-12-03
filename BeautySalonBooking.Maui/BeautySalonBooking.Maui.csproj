@@ -257,7 +257,7 @@
 			<Generator>MSBuild:Compile</Generator>
 		</MauiXaml>
 		<MauiXaml Update="Features\Popups\ConfirmationPopup.xaml">
-		  <Generator>MSBuild:Compile</Generator>
+			<Generator>MSBuild:Compile</Generator>
 		</MauiXaml>
 		<MauiXaml Update="Features\Popups\FileSourcePickerPopup.xaml">
 			<Generator>MSBuild:Compile</Generator>
@@ -314,21 +314,18 @@
 			<Generator>MSBuild:Compile</Generator>
 		</MauiXaml>
 		<MauiXaml Update="Features\WorkFlows\Upgrade\Views\ServicesExpertiseView.xaml">
-		  <Generator>MSBuild:Compile</Generator>
+			<Generator>MSBuild:Compile</Generator>
 		</MauiXaml>
 		<MauiXaml Update="Features\WorkFlows\Upgrade\Views\UpgradeAccountPage.xaml">
 			<Generator>MSBuild:Compile</Generator>
 		</MauiXaml>
 		<MauiXaml Update="Features\WorkFlows\Upgrade\Views\UpgradeResultPage.xaml">
-		  <Generator>MSBuild:Compile</Generator>
-		</MauiXaml>
-		<MauiXaml Update="Features\WorkFlows\Upgrade\Views\WorkLocationsView.xaml">
-		  <Generator>MSBuild:Compile</Generator>
-		</MauiXaml>
-		<MauiXaml Update="Resources\Styles\ComboBoxStyles.xaml">
 			<Generator>MSBuild:Compile</Generator>
 		</MauiXaml>
-		<MauiXaml Update="TextEntryTestPage.xaml">
+		<MauiXaml Update="Features\WorkFlows\Upgrade\Views\WorkLocationsView.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</MauiXaml>
+		<MauiXaml Update="Resources\Styles\ComboBoxStyles.xaml">
 			<Generator>MSBuild:Compile</Generator>
 		</MauiXaml>
 		<MauiXaml Update="UserControls\CountdownView.xaml">
@@ -351,9 +348,6 @@
 		</Compile>
 		<Compile Update="Features\Popups\FileSourcePickerPopup.xaml.cs">
 			<DependentUpon>FileSourcePickerPopup.xaml</DependentUpon>
-		</Compile>
-		<Compile Update="TextEntryTestPage.xaml.cs">
-			<DependentUpon>TextEntryTestPage.xaml</DependentUpon>
 		</Compile>
 	</ItemGroup>
 

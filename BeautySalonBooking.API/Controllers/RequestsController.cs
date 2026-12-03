@@ -1,7 +1,8 @@
-﻿using BeautySalonBooking.Application.Request.DTOs;
-using BeautySalonBooking.Application.Request.Interfaces;
-using BeautySalonBooking.Application.Requests.Services;
+﻿using BeautySalonBooking.Application.Request.Interfaces;
 using BeautySalonBooking.Contracts.Common;
+using BeautySalonBooking.Contracts.Request.Dtos;
+using BeautySalonBooking.Contracts.Request.OrganizationUpgrade;
+using BeautySalonBooking.Contracts.Request.Requests;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
@@ -23,7 +24,7 @@ public class RequestsController : ControllerBase
     }
 
     [HttpPost("full")]
-    public async Task<IActionResult> CreateFullRequest([FromBody] CreateFullRequestDto dto, CancellationToken ct)
+    public async Task<IActionResult> CreateFullRequest([FromBody] CreateFullRequest dto, CancellationToken ct)
     {
         try
         {
@@ -62,7 +63,7 @@ public class RequestsController : ControllerBase
 
     [HttpPost("organization-upgrade")]
     public async Task<IActionResult> CreateOrganizationUpgrade(
-    [FromBody] CreateOrganizationUpgradeRequestDto dto, CancellationToken ct)
+    [FromBody] CreateOrganizationUpgradeRequest dto, CancellationToken ct)
     {
         try
         {
@@ -81,7 +82,7 @@ public class RequestsController : ControllerBase
 
     [HttpPost("organization-upgrade/approve")]
     public async Task<IActionResult> ApproveOrganizationUpgrade(
-        [FromBody] ApproveOrganizationUpgradeRequestDto dto, CancellationToken ct)
+        [FromBody] ApproveOrganizationUpgradeRequest dto, CancellationToken ct)
     {
         try
         {

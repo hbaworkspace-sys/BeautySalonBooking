@@ -120,6 +120,7 @@
                         Command="{Binding Source={x:Reference root}, Path=SelectCategoryCommand}"
                         CommandParameter="{Binding .}"
                         CornerRadius="10"
+                        FontFamily="Sans"
                         FontSize="12"
                         HorizontalOptions="Fill"
                         Text="{Binding Title}"
