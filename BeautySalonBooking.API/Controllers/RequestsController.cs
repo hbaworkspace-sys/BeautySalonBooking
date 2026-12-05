@@ -67,16 +67,22 @@ public class RequestsController : ControllerBase
     {
         try
         {
-            var id = await _service.CreateOrganizationUpgradeRequestAsync(dto, ct);
-            return Ok(ApiResponse_New<long>.CreatedResponse(id, "درخواست ارتقا به سالن ثبت شد."));
+            var result = await _service.CreateOrganizationUpgradeRequestAsync(dto, ct);
+
+            return Ok(ApiResponse_New<RequestSubmissionResponseDto>
+                .CreatedResponse(result, "درخواست ارتقا به سالن ثبت شد."));
         }
         catch (UnauthorizedAccessException ex)
         {
-            return Unauthorized(ApiResponse_New<long>.FailureResponse(ex.Message, 401));
+            return Unauthorized(
+                ApiResponse_New<RequestSubmissionResponseDto>
+                    .FailureResponse(ex.Message, 401));
         }
         catch (Exception ex)
         {
-            return BadRequest(ApiResponse_New<long>.FailureResponse(ex.Message));
+            return BadRequest(
+                ApiResponse_New<RequestSubmissionResponseDto>
+                    .FailureResponse(ex.Message));
         }
     }
 
@@ -99,6 +105,36 @@ public class RequestsController : ControllerBase
                           ?? ex.InnerException?.Message
                           ?? ex.Message;
             return BadRequest(ApiResponse.FailureResponse(deepest));
+        }
+    }
+
+
+    [HttpGet("organization-upgrade/status")]
+    public async Task<IActionResult> GetOrganizationUpgradeStatus(
+    CancellationToken ct)
+    {
+        try
+        {
+            var result =
+                await _service.GetOrganizationUpgradeStatusAsync(ct);
+
+            return Ok(
+                ApiResponse_New<OrganizationUpgradeStatusDto>
+                    .SuccessResponse(
+                        result,
+                        "وضعیت ارتقای حساب دریافت شد."));
+        }
+        catch (UnauthorizedAccessException ex)
+        {
+            return Unauthorized(
+                ApiResponse_New<OrganizationUpgradeStatusDto>
+                    .FailureResponse(ex.Message, 401));
+        }
+        catch (Exception ex)
+        {
+            return BadRequest(
+                ApiResponse_New<OrganizationUpgradeStatusDto>
+                    .FailureResponse(ex.Message));
         }
     }
 }

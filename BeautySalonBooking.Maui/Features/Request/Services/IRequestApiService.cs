@@ -11,8 +11,12 @@ public interface IRequestApiService
             int requestTypeId,
             CancellationToken cancellationToken = default);
 
-    Task<ApiResponse_New<long>>
+    Task<ApiResponse_New<RequestSubmissionResponseDto>>
     CreateOrganizationUpgradeAsync(
         CreateOrganizationUpgradeRequest request,
+        CancellationToken cancellationToken = default);
+
+    Task<ApiResponse_New<OrganizationUpgradeStatusDto>>
+    GetOrganizationUpgradeStatusAsync(
         CancellationToken cancellationToken = default);
 }

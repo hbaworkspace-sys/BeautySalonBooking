@@ -10,4 +10,13 @@ public partial class UpgradeAccountPage : ContentPage
         InitializeComponent();
         BindingContext = viewModel;
     }
+    protected override async void OnAppearing()
+    {
+        base.OnAppearing();
+
+        if (BindingContext is UpgradeAccountViewModel viewModel)
+        {
+            await viewModel.InitializeAsync();
+        }
+    }
 }

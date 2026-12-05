@@ -102,79 +102,6 @@ public partial class RegistrationWizardViewModel
         };
     }
 
-    //private async Task SubmitAsync()
-    //{
-    //    if (IsBusy || !IsLastStep)
-    //        return;
-
-    //    if (!HasAcceptedTerms)
-    //    {
-    //        ValidationMessage =
-    //            "برای ثبت درخواست، ابتدا باید قوانین را تأیید کنید.";
-
-    //        return;
-    //    }
-
-    //    try
-    //    {
-    //        IsBusy = true;
-    //        ValidationMessage = null;
-
-    //        var confirmed =
-    //            await ShowFinalSubmissionConfirmationAsync();
-
-    //        if (!confirmed)
-    //            return;
-
-    //        var request = BuildSubmissionRequest();
-
-    //        var response = await _requestApiService
-    //            .CreateOrganizationUpgradeAsync(request);
-
-    //        if (!response.IsSuccess || response.Payload is null)
-    //        {
-    //            ValidationMessage =
-    //                response.Errors.Count > 0
-    //                    ? string.Join(Environment.NewLine, response.Errors)
-    //                    : response.Message;
-
-    //            return;
-    //        }
-
-    //        var submittedRequest = response.Payload;
-
-    //        var status = Enum.TryParse<RegistrationStatus>(
-    //            submittedRequest.Status,
-    //            true,
-    //            out var parsedStatus)
-    //                ? parsedStatus
-    //                : RegistrationStatus.Submitted;
-
-    //        var result = new RegistrationResultModel
-    //        {
-    //            Status = status,
-    //            UpgradeType = SelectedUpgradeType!.Value,
-    //            SubmittedAt = submittedRequest.SubmittedAt,
-    //            TrackingCode = submittedRequest.TrackingCode,
-    //            Title = "درخواست ثبت شد",
-    //            Description = "درخواست شما با موفقیت ثبت شده است."
-    //        };
-
-    //        await _navigationService
-    //            .GoToRegistrationResultAsync(result);
-    //    }
-    //    catch (Exception ex)
-    //    {
-    //        ValidationMessage =
-    //            $"در ثبت درخواست مشکلی رخ داد: {ex.Message}";
-    //    }
-    //    finally
-    //    {
-    //        IsBusy = false;
-    //    }
-    //}
-
-
     private async Task SubmitAsync()
     {
         if (IsBusy || !IsLastStep)
@@ -210,35 +137,46 @@ public partial class RegistrationWizardViewModel
                         ? string.Join(Environment.NewLine, response.Errors)
                         : response.Message;
 
-                System.Diagnostics.Debug.WriteLine(
-                    $"API ERROR: {ValidationMessage}");
+                return;
+            }
+            if (!response.IsSuccess || response.Payload is null)
+            {
+                ValidationMessage =
+                    response.Errors.Count > 0
+                        ? string.Join(Environment.NewLine, response.Errors)
+                        : response.Message;
 
                 return;
             }
+            var submittedRequest = response.Payload;
 
-            // شناسه درخواست ثبت‌شده
-            long requestId = response.Payload;
-
-            System.Diagnostics.Debug.WriteLine(
-                $"Request submitted successfully. RequestId: {requestId}");
+            if (submittedRequest is null)
+            {
+                ValidationMessage = "اطلاعات درخواست ثبت‌شده از سرور دریافت نشد.";
+                return;
+            }
+            var status = Enum.TryParse<RegistrationStatus>(
+                submittedRequest.Status,
+                true,
+                out var parsedStatus)
+                    ? parsedStatus
+                    : RegistrationStatus.Submitted;
 
             var result = new RegistrationResultModel
             {
-                Status = RegistrationStatus.Submitted,
+                Status = status,
                 UpgradeType = SelectedUpgradeType!.Value,
-                SubmittedAt = DateTime.Now,
-                TrackingCode = requestId.ToString(),
+                SubmittedAt = submittedRequest.SubmittedAt,
+                TrackingCode = submittedRequest.TrackingCode,
                 Title = "درخواست ثبت شد",
-                Description =
-                    $"درخواست شما با موفقیت ثبت شد. شماره درخواست: {requestId}"
+                Description = "درخواست شما با موفقیت ثبت شده است."
             };
 
-            await _navigationService
-                .GoToRegistrationResultAsync(result);
+            await _navigationService.GoToRegistrationResultAsync(result);
         }
         catch (Exception ex)
         {
-            System.Diagnostics.Debug.WriteLine($"EXCEPTION: {ex}");
+            //System.Diagnostics.Debug.WriteLine($"EXCEPTION: {ex}");
 
             ValidationMessage =
                 $"در ثبت درخواست مشکلی رخ داد: {ex.Message}";

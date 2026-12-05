@@ -111,37 +111,45 @@ public partial class OtpViewModel : ObservableObject, IQueryAttributable
             }
             if (NavigationModel.Purpose == OtpPurpose.Login)
             {
-                var payloads = response.ListPayload;
-
                 TokenResponse? tokens = null;
                 UserDto? user = null;
 
-                if (payloads.Count == 1)
+                if (response.ListPayload.Count() == 0)
                 {
-                    tokens = payloads[0]?.Tokens;
-                    user = payloads[0]?.User;
+                    tokens = response.Payload?.Tokens;
+                    user = response.Payload?.User;
                 }
                 else
                 {
-                    var roles = payloads.Select(p => p.User).Select(u => u.ListRoles[0]).Select(r => r.Code).ToList();
+                    var payloads = response.ListPayload;
 
-                    if (roles.Contains("OrganizationManager"))
+                    if (payloads.Count == 1)
                     {
-                        var organizationManager = payloads.Where(p => p.User?.ListRoles[0].Code == "OrganizationManager").FirstOrDefault();
-                        tokens = organizationManager?.Tokens;
-                        user = organizationManager?.User;
+                        tokens = payloads[0]?.Tokens;
+                        user = payloads[0]?.User;
                     }
-                    else if (roles.Contains("ServiceProvider"))
+                    else
                     {
-                        var serviceProvider = payloads.Where(p => p.User?.ListRoles[0].Code == "ServiceProvider").FirstOrDefault();
-                        tokens = serviceProvider?.Tokens;
-                        user = serviceProvider?.User;
-                    }
-                    else if (roles.Contains("Customer"))
-                    {
-                        var customer = payloads.Where(p => p.User?.ListRoles[0].Code == "Customer").FirstOrDefault();
-                        tokens = customer?.Tokens;
-                        user = customer?.User;
+                        var roles = payloads.Select(p => p.User).Select(u => u.ListRoles[0]).Select(r => r.Code).ToList();
+
+                        if (roles.Contains("OrganizationManager"))
+                        {
+                            var organizationManager = payloads.Where(p => p.User?.ListRoles[0].Code == "OrganizationManager").FirstOrDefault();
+                            tokens = organizationManager?.Tokens;
+                            user = organizationManager?.User;
+                        }
+                        else if (roles.Contains("ServiceProvider"))
+                        {
+                            var serviceProvider = payloads.Where(p => p.User?.ListRoles[0].Code == "ServiceProvider").FirstOrDefault();
+                            tokens = serviceProvider?.Tokens;
+                            user = serviceProvider?.User;
+                        }
+                        else if (roles.Contains("Customer"))
+                        {
+                            var customer = payloads.Where(p => p.User?.ListRoles[0].Code == "Customer").FirstOrDefault();
+                            tokens = customer?.Tokens;
+                            user = customer?.User;
+                        }
                     }
                 }
 

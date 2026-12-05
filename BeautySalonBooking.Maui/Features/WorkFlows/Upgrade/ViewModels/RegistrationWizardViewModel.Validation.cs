@@ -1,7 +1,6 @@
-﻿using System.Collections.ObjectModel;
+﻿using BeautySalonBooking.Maui.Features.WorkFlows.Upgrade.Models;
 using System.Net.Mail;
 using System.Text;
-using BeautySalonBooking.Maui.Features.WorkFlows.Upgrade.Models;
 
 namespace BeautySalonBooking.Maui.Features.WorkFlows.Upgrade.ViewModels;
 

@@ -6,7 +6,9 @@
     xmlns:btn="clr-namespace:BeautySalonBooking.Maui.Components.Button"
     xmlns:models="clr-namespace:BeautySalonBooking.Maui.Features.WorkFlows.Upgrade.Models"
     xmlns:nav="clr-namespace:BeautySalonBooking.Maui.Components.Navigation"
+    xmlns:vm="clr-namespace:BeautySalonBooking.Maui.Features.WorkFlows.Upgrade.ViewModels"
     Title="وضعیت درخواست"
+    x:DataType="vm:UpgradeResultViewModel"
     BackgroundColor="{StaticResource PageBackground}"
     FlowDirection="RightToLeft">
 
@@ -425,6 +427,7 @@
                             <Button
                                 Grid.Column="2"
                                 Padding="2,0"
+                                Command="{Binding PreviewStatusCommand}"
                                 CommandParameter="{x:Static models:RegistrationStatus.Approved}"
                                 FontSize="8"
                                 HeightRequest="32"
@@ -433,6 +436,7 @@
                             <Button
                                 Grid.Column="3"
                                 Padding="2,0"
+                                Command="{Binding PreviewStatusCommand}"
                                 CommandParameter="{x:Static models:RegistrationStatus.Rejected}"
                                 FontSize="8"
                                 HeightRequest="32"

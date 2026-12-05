@@ -20,7 +20,9 @@ using BeautySalonBooking.Domain.Repositories;
 using BeautySalonBooking.Domain.RequestAggregate.Entities;
 using BeautySalonBooking.Domain.RequestAggregate.Enums;
 using BeautySalonBooking.Domain.RequestAggregate.Repositories;
+using Microsoft.EntityFrameworkCore;
 using System.Globalization;
+using BranchEntity = BeautySalonBooking.Domain.BranchAggregate.Entities.Branch;
 using ContractGender = BeautySalonBooking.Contracts.Authentication.Enums.Gender;
 using ContractOrganizationType = BeautySalonBooking.Contracts.Branch.BranchService.Enums.OrganizationType;
 using ContractRequestHistoryAction = BeautySalonBooking.Contracts.Common.Enums.RequestHistoryAction;
@@ -29,13 +31,11 @@ using DomainGender = BeautySalonBooking.Domain.PersonAggregate.Eunms.Gender;
 using DomainOrganizationType = BeautySalonBooking.Domain.OrganizationAggregate.Enums.OrganizationType;
 using DomainRequestHistoryAction = BeautySalonBooking.Domain.RequestAggregate.Enums.RequestHistoryAction;
 using DomainRequestStatus = BeautySalonBooking.Domain.RequestAggregate.Enums.RequestStatus;
+using OrganizationEntity = BeautySalonBooking.Domain.OrganizationAggregate.Entities.Organization;
 using PersonRequestDetailEntity = BeautySalonBooking.Domain.RequestAggregate.Entities.PersonRequestDetail;
 using RequestDocumentEntity = BeautySalonBooking.Domain.RequestAggregate.Entities.RequestDocument;
 using RequestEntity = BeautySalonBooking.Domain.RequestAggregate.Entities.Request;
-using OrganizationEntity = BeautySalonBooking.Domain.OrganizationAggregate.Entities.Organization;
 
-using BranchEntity =
-    BeautySalonBooking.Domain.BranchAggregate.Entities.Branch;
 namespace BeautySalonBooking.Application.Requests.Services;
 
 public sealed class RequestService : IRequestService
@@ -191,7 +191,7 @@ public sealed class RequestService : IRequestService
             .ToList();
     }
 
-    public async Task<long> CreateOrganizationUpgradeRequestAsync(
+    public async Task<RequestSubmissionResponseDto> CreateOrganizationUpgradeRequestAsync(
         CreateOrganizationUpgradeRequest dto,
         CancellationToken ct = default)
     {
@@ -211,6 +211,40 @@ public sealed class RequestService : IRequestService
 
             var person = requester.Person
                 ?? throw new InvalidOperationException("اطلاعات شخصی حساب کاربری یافت نشد.");
+
+            var hasOrganization = await _organizationRepository
+                .Query()
+                .AnyAsync(x =>
+                !x.IsDeleted &&
+                x.Owners.Any(owner =>
+                owner.OwnerUser.PersonId == person.Id),
+                ct);
+
+            if (hasOrganization)
+            {
+                throw new InvalidOperationException(
+                    "شما قبلاً مالک یک سازمان ثبت‌شده هستید.");
+            }
+
+            var hasActiveRequest = await _requestRepository
+                .Query()
+                .AnyAsync(x =>
+                    x.User.PersonId == person.Id &&
+                    x.RequestType.Code == OrganizationUpgradeRequestTypeCode &&
+                    (
+                        x.Status == DomainRequestStatus.Submitted ||
+                        x.Status == DomainRequestStatus.PendingReview ||
+                        x.Status == DomainRequestStatus.UnderReview ||
+                        x.Status == DomainRequestStatus.NeedsCorrection
+                    ),
+                    ct);
+
+            if (hasActiveRequest)
+            {
+                throw new InvalidOperationException(
+                    "شما یک درخواست ارتقای فعال دارید.");
+            }
+
 
             var requestType = await _requestTypeRepository
                 .GetByCodeAsync(OrganizationUpgradeRequestTypeCode, ct)
@@ -307,7 +341,13 @@ public sealed class RequestService : IRequestService
             await _unitOfWork.SaveChangesAsync(ct);
             await _unitOfWork.CommitAsync(ct);
 
-            return request.Id;
+            return new RequestSubmissionResponseDto
+            {
+                RequestId = request.Id,
+                TrackingCode = request.TrackingCode,
+                SubmittedAt = request.SubmittedAt,
+                Status = request.Status.ToString()
+            };
         }
         catch
         {
@@ -653,5 +693,76 @@ public sealed class RequestService : IRequestService
             .Replace('٠', '0').Replace('١', '1').Replace('٢', '2').Replace('٣', '3')
             .Replace('٤', '4').Replace('٥', '5').Replace('٦', '6').Replace('٧', '7')
             .Replace('٨', '8').Replace('٩', '9');
+    }
+
+
+    public async Task<OrganizationUpgradeStatusDto>
+    GetOrganizationUpgradeStatusAsync(
+        CancellationToken ct = default)
+    {
+        var currentUserId = GetCurrentUserId();
+
+        var currentUser = await _userRepository
+            .GetUserWithFullDetailsAsync(currentUserId, ct)
+            ?? throw new InvalidOperationException(
+                "حساب کاربری یافت نشد.");
+
+        var personId = currentUser.PersonId;
+
+        // آیا این شخص قبلاً مالک سازمانی شده است؟
+        var hasOrganization = await _organizationRepository
+            .Query()
+            .AnyAsync(x =>
+                !x.IsDeleted &&
+                x.Owners.Any(owner =>
+                    owner.OwnerUser.PersonId == personId),
+                ct);
+
+        if (hasOrganization)
+        {
+            return new OrganizationUpgradeStatusDto
+            {
+                HasOrganization = true
+            };
+        }
+
+        // آخرین درخواست ارتقای سالن این شخص
+        var latestRequest = await _requestRepository
+            .Query()
+            .Where(x =>
+                x.User.PersonId == personId &&
+                x.RequestType.Code == OrganizationUpgradeRequestTypeCode)
+            .OrderByDescending(x => x.SubmittedAt)
+            .Select(x => new
+            {
+                x.Id,
+                x.TrackingCode,
+                Status = x.Status.ToString(),
+                x.SubmittedAt,
+                x.ReviewDescription
+            })
+            .FirstOrDefaultAsync(ct);
+
+        if (latestRequest is null ||
+            latestRequest.Status == "Draft" ||
+            latestRequest.Status == "Cancelled")
+        {
+            return new OrganizationUpgradeStatusDto
+            {
+                HasOrganization = false,
+                HasRequest = false
+            };
+        }
+
+        return new OrganizationUpgradeStatusDto
+        {
+            HasOrganization = false,
+            HasRequest = true,
+            RequestId = latestRequest.Id,
+            TrackingCode = latestRequest.TrackingCode,
+            Status = latestRequest.Status,
+            SubmittedAt = latestRequest.SubmittedAt,
+            ReviewDescription = latestRequest.ReviewDescription
+        };
     }
 }

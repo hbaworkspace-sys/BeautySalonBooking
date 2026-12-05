@@ -18,12 +18,12 @@ public sealed class RequestApiService
     {
     }
 
-    public Task<ApiResponse_New<long>>
+    public Task<ApiResponse_New<RequestSubmissionResponseDto>>
         CreateOrganizationUpgradeAsync(
             CreateOrganizationUpgradeRequest request,
             CancellationToken cancellationToken = default)
     {
-        return PostAsync<CreateOrganizationUpgradeRequest, long>(
+        return PostAsync<CreateOrganizationUpgradeRequest, RequestSubmissionResponseDto>(
             RequestRoutes.CreateOrganizationUpgrade,
             request,
             cancellationToken);
@@ -39,6 +39,15 @@ public sealed class RequestApiService
 
         return GetAsync<List<RequestRequiredDocumentDto>>(
             url,
+            cancellationToken);
+    }
+
+    public Task<ApiResponse_New<OrganizationUpgradeStatusDto>>
+    GetOrganizationUpgradeStatusAsync(
+        CancellationToken cancellationToken = default)
+    {
+        return GetAsync<OrganizationUpgradeStatusDto>(
+            RequestRoutes.GetOrganizationUpgradeStatus,
             cancellationToken);
     }
 }

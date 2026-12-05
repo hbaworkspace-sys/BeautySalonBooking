@@ -50,7 +50,7 @@
         <!--  کد ملی  -->
         <input:NumericEntryWithTitle
             Title="کد ملی"
-            IsEnabled="False"
+            IsEnabled="True"
             MaxLength="10"
             NumericType="None"
             Placeholder="کد ملی"

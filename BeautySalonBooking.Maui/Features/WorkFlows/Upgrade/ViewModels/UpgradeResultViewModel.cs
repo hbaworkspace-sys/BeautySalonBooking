@@ -1,9 +1,8 @@
-﻿using BeautySalonBooking.Maui.Common.Interfaces;
-using BeautySalonBooking.Maui.Common.Enums;
+﻿using BeautySalonBooking.Maui.Common.Enums;
+using BeautySalonBooking.Maui.Common.Interfaces;
 using BeautySalonBooking.Maui.Features.WorkFlows.Upgrade.Models;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
-using Microsoft.Maui.Graphics;
 
 namespace BeautySalonBooking.Maui.Features.WorkFlows.Upgrade.ViewModels;
 
@@ -38,8 +37,8 @@ public partial class UpgradeResultViewModel : ObservableObject, IQueryAttributab
     public string StatusLabel =>
         Result?.Status switch
         {
-            RegistrationStatus.Submitted => "ارسال‌شده",
-            RegistrationStatus.Pending => "در انتظار بررسی",
+            RegistrationStatus.Submitted => "ثبت‌شده",
+            RegistrationStatus.Pending => "در حال بررسی",
             RegistrationStatus.Approved => "تأییدشده",
             RegistrationStatus.Rejected => "ردشده",
             _ => "نامشخص"
@@ -186,7 +185,7 @@ public partial class UpgradeResultViewModel : ObservableObject, IQueryAttributab
         Result?.Status switch
         {
             RegistrationStatus.Submitted =>
-                "درخواست شما در صف بررسی قرار گرفته است.",
+                "درخواست شما ثبت شده و در صف بررسی کارشناسان قرار دارد.",
 
             RegistrationStatus.Pending =>
                 "کارشناسان در حال بررسی اطلاعات و مدارک شما هستند.",
@@ -206,7 +205,7 @@ public partial class UpgradeResultViewModel : ObservableObject, IQueryAttributab
         Result?.Status switch
         {
             RegistrationStatus.Submitted =>
-                Color.FromArgb("#827770"),
+                Color.FromArgb("#D69A35"),
 
             RegistrationStatus.Pending =>
                 Color.FromArgb("#D69A35"),
@@ -218,7 +217,7 @@ public partial class UpgradeResultViewModel : ObservableObject, IQueryAttributab
         Result?.Status switch
         {
             RegistrationStatus.Submitted =>
-                Color.FromArgb("#F3F0ED"),
+                Color.FromArgb("#FFF3DF"),
 
             RegistrationStatus.Pending =>
                 Color.FromArgb("#FFF3DF"),
@@ -322,7 +321,7 @@ public partial class UpgradeResultViewModel : ObservableObject, IQueryAttributab
     public void ApplyQueryAttributes(
         IDictionary<string, object> query)
     {
-        if (query.TryGetValue("RegistrationResult", out var value)
+        if (query.TryGetValue("UpgradeResult", out var value)
             && value is RegistrationResultModel model)
         {
             Result = model;

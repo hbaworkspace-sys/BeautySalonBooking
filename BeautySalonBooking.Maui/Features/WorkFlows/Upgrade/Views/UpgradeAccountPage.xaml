@@ -80,13 +80,15 @@
                     <card:RoleSelectionCardView
                         Title="مالک سالن زیبایی شوید"
                         AccentColor="{StaticResource Primary}"
-                        ButtonText="ثبت سالن من"
+                        ButtonText="{Binding OrganizationButtonText}"
                         CardColor="{StaticResource Surface}"
                         Command="{Binding SelectRoleCommand}"
                         CommandParameter="{x:Static enums:UpgradeType.UpgradeToOrganizationManager}"
                         Description="با ایجاد پروفایل اختصاصی سالن، کسب‌وکار خود را حرفه‌ای مدیریت کنید."
                         FeatureOne="مدیریت شعبه‌ها و برنامه کاری"
                         FeatureTwo="توسعه تیم حرفه‌ای سالن"
+                        IsEnabled="{Binding CanSelectOrganization}"
+                        Opacity="{Binding OrganizationCardOpacity}"
                         SoftColor="{StaticResource PrimarySoft}"
                         Symbol="storefront"
                         Tag="ویژه کسب‌وکارها" />
