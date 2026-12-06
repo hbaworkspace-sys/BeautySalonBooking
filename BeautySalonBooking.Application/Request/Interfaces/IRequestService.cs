@@ -13,4 +13,5 @@ public interface IRequestService
     Task ApproveOrganizationUpgradeRequestAsync(ApproveOrganizationUpgradeRequest dto, CancellationToken ct = default);
     Task<OrganizationUpgradeStatusDto> GetOrganizationUpgradeStatusAsync(CancellationToken ct = default);
     Task<RequestSubmissionResponseDto> CreateServiceProviderUpgradeRequestAsync(CreateServiceProviderUpgradeRequest dto, CancellationToken ct = default);
+    Task<ServiceProviderUpgradeStatusDto> GetServiceProviderUpgradeStatusAsync(CancellationToken ct = default);
 }

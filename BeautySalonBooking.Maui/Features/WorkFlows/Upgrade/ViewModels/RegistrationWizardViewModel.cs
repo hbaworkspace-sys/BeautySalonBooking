@@ -492,4 +492,5 @@ public partial class RegistrationWizardViewModel : ObservableObject, IQueryAttri
             _ => null
         };
     }
+
 }

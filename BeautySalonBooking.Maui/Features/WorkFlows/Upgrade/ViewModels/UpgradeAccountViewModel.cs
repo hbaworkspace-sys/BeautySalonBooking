@@ -1,9 +1,9 @@
-﻿
+﻿using BeautySalonBooking.Contracts.Request.Dtos;
+using BeautySalonBooking.Contracts.Request.ServiceProviderUpgrade;
 using BeautySalonBooking.Maui.Common.Enums;
 using BeautySalonBooking.Maui.Common.Interfaces;
 using BeautySalonBooking.Maui.Features.Request.Services;
 using BeautySalonBooking.Maui.Features.WorkFlows.Upgrade.Models;
-using BeautySalonBooking.Contracts.Request.Dtos;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 
@@ -39,6 +39,21 @@ public partial class UpgradeAccountViewModel : ObservableObject
 
     private OrganizationUpgradeStatusDto? _status;
 
+    [ObservableProperty]
+    private bool hasServiceProviderProfile;
+
+    [ObservableProperty]
+    private bool hasServiceProviderRequest;
+
+    [ObservableProperty]
+    private string serviceProviderButtonText =
+        "ساخت پروفایل حرفه‌ای";
+
+    public bool CanSelectServiceProvider =>
+    !IsLoading;
+
+    private ServiceProviderUpgradeStatusDto?
+        _serviceProviderStatus;
     public bool CanSelectOrganization =>
         !IsLoading && !HasOrganization;
 
@@ -48,6 +63,7 @@ public partial class UpgradeAccountViewModel : ObservableObject
     partial void OnIsLoadingChanged(bool value)
     {
         OnPropertyChanged(nameof(CanSelectOrganization));
+        OnPropertyChanged(nameof(CanSelectServiceProvider));
     }
 
     partial void OnHasOrganizationChanged(bool value)
@@ -105,9 +121,35 @@ public partial class UpgradeAccountViewModel : ObservableObject
     [RelayCommand]
     private async Task SelectRoleAsync(UpgradeType type)
     {
-        // مسیر متخصص زیبایی فعلاً مانند قبل باقی می‌ماند.
-        if (type != UpgradeType.UpgradeToOrganizationManager)
+        if (type == UpgradeType.UpgradeToServiceProvider)
         {
+            await LoadServiceProviderStatusAsync();
+
+            if (!string.IsNullOrWhiteSpace(ErrorMessage) ||
+                _serviceProviderStatus is null)
+                return;
+
+            if (HasServiceProviderProfile ||
+                HasServiceProviderRequest)
+            {
+                var result = new RegistrationResultModel
+                {
+                    UpgradeType = UpgradeType.UpgradeToServiceProvider,
+                    TrackingCode =
+                        _serviceProviderStatus.TrackingCode ?? string.Empty,
+                    SubmittedAt =
+                        _serviceProviderStatus.SubmittedAt ?? DateTime.Now,
+                    RejectionReason =
+                        _serviceProviderStatus.ReviewDescription,
+                    Status = MapStatus(_serviceProviderStatus.Status)
+                };
+
+                await _navigationService
+                    .GoToRegistrationResultAsync(result);
+
+                return;
+            }
+
             await _navigationService.GoToRegistrationWizardAsync(type);
             return;
         }
@@ -161,4 +203,46 @@ public partial class UpgradeAccountViewModel : ObservableObject
                 RegistrationStatus.Submitted
         };
     }
+
+    private async Task LoadServiceProviderStatusAsync()
+    {
+        try
+        {
+            IsLoading = true;
+            ErrorMessage = null;
+
+            var response = await _requestApiService
+                .GetServiceProviderUpgradeStatusAsync();
+
+            if (!response.IsSuccess || response.Payload is null)
+            {
+                ErrorMessage = response.Message;
+                return;
+            }
+
+            _serviceProviderStatus = response.Payload;
+
+            HasServiceProviderProfile =
+                _serviceProviderStatus.HasProfile;
+
+            HasServiceProviderRequest =
+                _serviceProviderStatus.HasRequest;
+
+            ServiceProviderButtonText =
+                HasServiceProviderProfile
+                    ? "مشاهده وضعیت حساب"
+                    : HasServiceProviderRequest
+                        ? "مشاهده وضعیت درخواست"
+                        : "ساخت پروفایل حرفه‌ای";
+        }
+        catch (Exception ex)
+        {
+            ErrorMessage = ex.Message;
+        }
+        finally
+        {
+            IsLoading = false;
+        }
+    }
+
 }

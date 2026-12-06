@@ -5,6 +5,7 @@ using BeautySalonBooking.Contracts.Request.OrganizationUpgrade;
 using BeautySalonBooking.Contracts.Request.Requests;
 using BeautySalonBooking.Contracts.Request.ServiceProviderUpgrade;
 using BeautySalonBooking.Domain.Base.Enums;
+using BeautySalonBooking.Domain.Base.Repositories;
 using BeautySalonBooking.Domain.Base.UnitOfWork;
 using BeautySalonBooking.Domain.BranchAggregate.Entities;
 using BeautySalonBooking.Domain.BranchAggregate.Repositories;
@@ -18,11 +19,13 @@ using BeautySalonBooking.Domain.Identity.UserAggregate.Entities;
 using BeautySalonBooking.Domain.Identity.UserAggregate.Enums;
 using BeautySalonBooking.Domain.OrganizationAggregate.Entities;
 using BeautySalonBooking.Domain.OrganizationAggregate.Repositories;
+using BeautySalonBooking.Domain.PersonAggregate.Entities;
 using BeautySalonBooking.Domain.PersonAggregate.Repositories;
 using BeautySalonBooking.Domain.Repositories;
 using BeautySalonBooking.Domain.RequestAggregate.Entities;
 using BeautySalonBooking.Domain.RequestAggregate.Enums;
 using BeautySalonBooking.Domain.RequestAggregate.Repositories;
+using BeautySalonBooking.Domain.ServiceProviderAggregate.Entities;
 using Microsoft.EntityFrameworkCore;
 using System.Globalization;
 using BranchEntity = BeautySalonBooking.Domain.BranchAggregate.Entities.Branch;
@@ -62,6 +65,8 @@ public sealed class RequestService : IRequestService
     private readonly IUnitOfWork _unitOfWork;
     private readonly ICategoryRepository _categoryRepository;
     private readonly IBranchServiceRepository _branchServiceRepository;
+    private readonly IRepository<ServiceProviderProfile, long>
+    _serviceProviderProfileRepository;
     public RequestService(
         IRequestRepository requestRepository,
         IRequestTypeRepository requestTypeRepository,
@@ -79,7 +84,8 @@ public sealed class RequestService : IRequestService
         IUserRoleRepository userRoleRepository,
         IUnitOfWork unitOfWork,
         ICategoryRepository categoryRepository,
-        IBranchServiceRepository branchServiceRepository)
+        IBranchServiceRepository branchServiceRepository,
+        IRepository<ServiceProviderProfile, long> serviceProviderProfileRepository)
     {
         _requestRepository = requestRepository;
         _requestTypeRepository = requestTypeRepository;
@@ -98,6 +104,7 @@ public sealed class RequestService : IRequestService
         _unitOfWork = unitOfWork;
         _categoryRepository = categoryRepository;
         _branchServiceRepository = branchServiceRepository;
+        _serviceProviderProfileRepository = serviceProviderProfileRepository;
     }
 
     public async Task ChangeStatusAsync(ChangeRequestStatusDto dto, CancellationToken ct = default)
@@ -923,6 +930,86 @@ public sealed class RequestService : IRequestService
             await _unitOfWork.RollbackAsync(ct);
             throw;
         }
+    }
+
+    public async Task<ServiceProviderUpgradeStatusDto>
+    GetServiceProviderUpgradeStatusAsync(
+        CancellationToken ct = default)
+    {
+        var currentUserId = GetCurrentUserId();
+
+        var currentUser = await _userRepository
+            .GetUserWithFullDetailsAsync(currentUserId, ct)
+            ?? throw new InvalidOperationException(
+                "حساب کاربری یافت نشد.");
+
+        var personId = currentUser.PersonId;
+
+        // آیا این شخص قبلاً پروفایل دائمی متخصص دارد؟
+        var hasProfile = await _serviceProviderProfileRepository
+            .Query()
+            .AnyAsync(
+                x => x.User.PersonId == personId,
+                ct);
+
+        // آخرین درخواست ارتقای متخصص
+        var latestRequest = await _requestRepository
+            .Query()
+            .Where(x =>
+                x.User.PersonId == personId &&
+                x.RequestType.Code == ServiceProviderUpgradeRequestTypeCode)
+            .OrderByDescending(x => x.SubmittedAt)
+            .Select(x => new
+            {
+                x.Id,
+                x.TrackingCode,
+                Status = x.Status.ToString(),
+                x.SubmittedAt,
+                x.ReviewDescription
+            })
+            .FirstOrDefaultAsync(ct);
+
+        var hasRequest = latestRequest is not null &&
+                         latestRequest.Status != "Draft" &&
+                         latestRequest.Status != "Cancelled";
+
+        var hasExistingProfile = await _serviceProviderProfileRepository
+    .Query()
+    .AnyAsync(
+        x => x.User.PersonId == personId,
+        ct);
+
+        if (hasExistingProfile)
+        {
+            throw new InvalidOperationException(
+                "حساب شما قبلاً به متخصص زیبایی ارتقا یافته است.");
+        }
+        return new ServiceProviderUpgradeStatusDto
+        {
+            HasProfile = hasProfile,
+
+            HasRequest = hasRequest,
+
+            RequestId = hasRequest ? latestRequest!.Id : null,
+
+            TrackingCode = hasRequest
+                ? latestRequest!.TrackingCode
+                : null,
+
+            Status = hasProfile
+                ? "Approved"
+                : hasRequest
+                    ? latestRequest!.Status
+                    : null,
+
+            SubmittedAt = hasRequest
+                ? latestRequest!.SubmittedAt
+                : null,
+
+            ReviewDescription = hasRequest
+                ? latestRequest!.ReviewDescription
+                : null
+        };
     }
 
 

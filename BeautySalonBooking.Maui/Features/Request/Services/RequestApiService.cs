@@ -62,5 +62,13 @@ public sealed class RequestApiService
             request,
             cancellationToken);
     }
-    
+
+    public Task<ApiResponse_New<ServiceProviderUpgradeStatusDto>>
+    GetServiceProviderUpgradeStatusAsync(
+        CancellationToken cancellationToken = default)
+    {
+        return GetAsync<ServiceProviderUpgradeStatusDto>(
+            RequestRoutes.GetServiceProviderUpgradeStatus,
+            cancellationToken);
+    }
 }

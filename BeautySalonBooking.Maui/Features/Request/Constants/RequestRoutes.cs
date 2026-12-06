@@ -12,4 +12,7 @@ public static class RequestRoutes
 
     public const string CreateServiceProviderUpgrade =
     "api/Requests/service-provider-upgrade";
+
+    public const string GetServiceProviderUpgradeStatus =
+    "api/Requests/service-provider-upgrade/status";
 }

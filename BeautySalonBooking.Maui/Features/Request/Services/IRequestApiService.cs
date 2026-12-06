@@ -26,4 +26,8 @@ public interface IRequestApiService
         CreateServiceProviderUpgradeRequest request,
         CancellationToken cancellationToken = default);
 
+
+    Task<ApiResponse_New<ServiceProviderUpgradeStatusDto>>
+    GetServiceProviderUpgradeStatusAsync(
+        CancellationToken cancellationToken = default);
 }

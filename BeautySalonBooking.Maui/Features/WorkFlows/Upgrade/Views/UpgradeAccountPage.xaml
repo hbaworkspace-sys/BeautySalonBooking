@@ -96,13 +96,14 @@
                     <card:RoleSelectionCardView
                         Title="متخصص زیبایی شوید"
                         AccentColor="{StaticResource Primary}"
-                        ButtonText="ساخت پروفایل حرفه‌ای"
+                        ButtonText="{Binding ServiceProviderButtonText}"
                         CardColor="{StaticResource SurfaceSoft}"
                         Command="{Binding SelectRoleCommand}"
                         CommandParameter="{x:Static enums:UpgradeType.UpgradeToServiceProvider}"
                         Description="مهارت‌ها و نمونه‌کارهای خود را به نمایش بگذارید و مشتریان جدید جذب کنید."
                         FeatureOne="نمایش حرفه‌ای نمونه‌کارها"
                         FeatureTwo="ارتباط با مشتریان جدید"
+                        IsEnabled="{Binding CanSelectServiceProvider}"
                         SoftColor="{StaticResource PlumSoft}"
                         Symbol="auto_awesome"
                         Tag="ویژه متخصصان" />

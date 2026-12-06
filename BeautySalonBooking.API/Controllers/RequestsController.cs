@@ -169,4 +169,33 @@ public class RequestsController : ControllerBase
                     .FailureResponse(deepestError));
         }
     }
+
+    [HttpGet("service-provider-upgrade/status")]
+    public async Task<IActionResult> GetServiceProviderUpgradeStatus(
+    CancellationToken ct)
+    {
+        try
+        {
+            var result =
+                await _service.GetServiceProviderUpgradeStatusAsync(ct);
+
+            return Ok(
+                ApiResponse_New<ServiceProviderUpgradeStatusDto>
+                    .SuccessResponse(
+                        result,
+                        "وضعیت ارتقای تخصصی دریافت شد."));
+        }
+        catch (UnauthorizedAccessException ex)
+        {
+            return Unauthorized(
+                ApiResponse_New<ServiceProviderUpgradeStatusDto>
+                    .FailureResponse(ex.Message, 401));
+        }
+        catch (Exception ex)
+        {
+            return BadRequest(
+                ApiResponse_New<ServiceProviderUpgradeStatusDto>
+                    .FailureResponse(ex.Message));
+        }
+    }
 }
