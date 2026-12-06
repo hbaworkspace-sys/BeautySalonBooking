@@ -61,7 +61,10 @@ public static class ApiDependencyInjection
             .AddHttpMessageHandler<AuthTokenHandler>()
             .ConfigurePrimaryHttpMessageHandler(CreateHttpClientHandler);
 
-        services.AddSingleton<IWorkLocationService, MockWorkLocationService>();
+        services.AddHttpClient<IWorkLocationService, WorkLocationApiService>(Configure)
+            .AddHttpMessageHandler<AuthTokenHandler>()
+            .ConfigurePrimaryHttpMessageHandler(CreateHttpClientHandler);
+
         return services;
     }
     private async static void Configure(HttpClient client)

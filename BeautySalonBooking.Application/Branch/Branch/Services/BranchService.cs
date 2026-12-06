@@ -21,7 +21,7 @@ public sealed class BranchService : IBranchService
             CancellationToken cancellationToken)
     {
         var branches =
-            await _branchRepository.GetAllAsync(
+            await _branchRepository.GetAllWithMediaAsync(
                 cancellationToken);
 
         var response = new GetBranchesResponse
@@ -30,6 +30,7 @@ public sealed class BranchService : IBranchService
                 .Select(branch => new BranchDto
                 {
                     Id = branch.Id,
+                    OrganizationId = branch.OrganizationId,
                     Title = branch.Title,
                     Description = branch.Description,
                     Glyph = branch.Glyph,

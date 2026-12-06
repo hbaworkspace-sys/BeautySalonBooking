@@ -246,4 +246,50 @@ public sealed class BranchServiceService : IBranchServiceService
             };
         }
     }
+
+
+    public async Task<ApiResponse_New<GetBranchServicesResponse>>
+        GetAvailableByBranchIdAsync(
+            long branchId,
+            CancellationToken cancellationToken = default)
+    {
+        var date = DateOnly.FromDateTime(DateTime.Today);
+
+        var services = await _branchServiceRepository
+            .GetAvailableByBranchIdAsync(
+                branchId,
+                date,
+                cancellationToken);
+
+        var response = new GetBranchServicesResponse
+        {
+            Items = services.Select(x => new BranchServiceDto
+            {
+                Id = x.Id,
+                BranchId = x.BranchId,
+                BranchTitle = x.Branch.Title,
+                ServiceId = x.ServiceId,
+                ServiceTitle = x.Service.Title,
+                Price = x.Price,
+                Duration = x.Duration,
+                Description = x.Description,
+                DisplayOrder = x.DisplayOrder,
+                FromDate = x.FromDate,
+                ToDate = x.ToDate,
+                IsActive = x.IsActive,
+                CreatedAt = x.CreatedAt
+            }).ToList(),
+
+            TotalCount = services.Count,
+            PageNumber = 1,
+            PageSize = services.Count
+        };
+
+        return new ApiResponse_New<GetBranchServicesResponse>
+        {
+            IsSuccess = true,
+            Code = 200,
+            Payload = response
+        };
+    }
 }

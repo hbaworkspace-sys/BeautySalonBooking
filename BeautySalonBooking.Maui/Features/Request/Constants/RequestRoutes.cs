@@ -9,4 +9,7 @@ public static class RequestRoutes
 
     public const string GetOrganizationUpgradeStatus =
     "api/Requests/organization-upgrade/status";
+
+    public const string CreateServiceProviderUpgrade =
+    "api/Requests/service-provider-upgrade";
 }

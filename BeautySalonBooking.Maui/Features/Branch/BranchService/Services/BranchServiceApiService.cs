@@ -1,4 +1,5 @@
-﻿using BeautySalonBooking.Contracts.Branch.BranchService.Responses;
+﻿using BeautySalonBooking.Contracts.Branch.BranchService.Dtos;
+using BeautySalonBooking.Contracts.Branch.BranchService.Responses;
 using BeautySalonBooking.Contracts.Common;
 using BeautySalonBooking.Maui.Common.Services;
 using BeautySalonBooking.Maui.Features.Branch.BranchService.Constants;
@@ -24,4 +25,13 @@ public sealed class BranchServiceApiService
         => GetAsync<GetBranchesByServiceResponse>(
             $"{BranchServiceRoutes.BranchesByService}?serviceId={serviceId}",
             cancellationToken);
+
+
+    public Task<ApiResponse_New<GetBranchServicesResponse>>
+    GetServicesByBranchAsync(
+        long branchId,
+        CancellationToken cancellationToken = default)
+    => GetAsync<GetBranchServicesResponse>(
+        $"{BranchServiceRoutes.ServicesByBranch}/{branchId}",
+        cancellationToken);
 }

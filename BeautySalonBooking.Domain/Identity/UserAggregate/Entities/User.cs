@@ -4,6 +4,7 @@ using BeautySalonBooking.Domain.ContactAggregate.Entities;
 using BeautySalonBooking.Domain.Identity.UserAggregate.Enums;
 using BeautySalonBooking.Domain.OrganizationAggregate.Entities;
 using BeautySalonBooking.Domain.PersonAggregate.Entities;
+using BeautySalonBooking.Domain.ServiceProviderAggregate.Entities;
 
 namespace BeautySalonBooking.Domain.Identity.UserAggregate.Entities;
 
@@ -33,6 +34,8 @@ public class User : AuditableSoftDeleteEntity<long>
 
     private readonly List<OrganizationOwner> _organizationOwners = new();
     public IReadOnlyCollection<OrganizationOwner> OrganizationOwners => _organizationOwners;
+
+    public ServiceProviderProfile? ServiceProviderProfile { get; private set; }
 
     public ICollection<UserMedia> Media { get; private set; }
     = new List<UserMedia>();

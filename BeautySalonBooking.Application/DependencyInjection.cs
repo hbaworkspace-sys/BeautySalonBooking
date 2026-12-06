@@ -33,7 +33,6 @@ using BeautySalonBooking.Domain.RequestAggregate.Repositories;
 using BeautySalonBooking.Domain.SchedulingAggregate.Services;
 using BeautySalonBooking.Infrastructure.Persistence.Repositories;
 using FluentValidation;
-using Microsoft.EntityFrameworkCore.Internal;
 using Microsoft.Extensions.DependencyInjection;
 
 namespace BeautySalonBooking.Application;
@@ -77,6 +76,7 @@ public static class DependencyInjection
         services.AddScoped<IServiceService, ServiceService>();
 
         //Branch
+        services.AddScoped<IBranchService, BranchService>();
         services.AddScoped<IBranchServiceService, BranchServiceService>();
         services.AddScoped<IBranchMemberServiceService, BranchMemberServiceService>();
 

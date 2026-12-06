@@ -19,6 +19,40 @@ public class RequestAttachment : AuditableEntity<long>
 
     public byte[] Content { get; private set; } = null!;
 
+
+    public RequestItemReviewStatus ReviewStatus { get; private set; }
+        = RequestItemReviewStatus.Pending;
+
+    public long? ReviewedByUserId { get; private set; }
+
+    public DateTime? ReviewedAt { get; private set; }
+
+    public string? ReviewDescription { get; private set; }
+
+    public void Approve(long reviewerUserId, string? description = null)
+    {
+        if (reviewerUserId <= 0)
+            throw new ArgumentOutOfRangeException(nameof(reviewerUserId));
+
+        ReviewStatus = RequestItemReviewStatus.Approved;
+        ReviewedByUserId = reviewerUserId;
+        ReviewedAt = DateTime.UtcNow;
+        ReviewDescription = description;
+    }
+
+    public void Reject(long reviewerUserId, string? description = null)
+    {
+        if (reviewerUserId <= 0)
+            throw new ArgumentOutOfRangeException(nameof(reviewerUserId));
+
+        ReviewStatus = RequestItemReviewStatus.Rejected;
+        ReviewedByUserId = reviewerUserId;
+        ReviewedAt = DateTime.UtcNow;
+        ReviewDescription = description;
+    }
+
+
+
     private RequestAttachment() { }
 
     public RequestAttachment(

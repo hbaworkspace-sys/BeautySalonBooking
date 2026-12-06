@@ -165,10 +165,7 @@
 
                     <BindableLayout.ItemTemplate>
                         <DataTemplate>
-                            <card:BranchCardView
-                                AvailableCategories="{Binding Source={x:Reference root}, Path=AvailableCategories}"
-                                Branch="{Binding .}"
-                                SelectionOnly="True" />
+                            <card:BranchCardView Branch="{Binding .}" SelectionOnly="True" />
                         </DataTemplate>
                     </BindableLayout.ItemTemplate>
 

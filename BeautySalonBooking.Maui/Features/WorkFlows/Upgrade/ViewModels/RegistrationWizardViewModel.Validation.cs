@@ -271,7 +271,7 @@ public partial class RegistrationWizardViewModel
             return false;
         }
 
-        if (string.IsNullOrWhiteSpace(info.YearsOfExperience))
+        if (string.IsNullOrEmpty(info.YearsOfExperience))
         {
             ValidationMessage =
                 "لطفاً میزان سابقه فعالیت خود را انتخاب کنید.";
@@ -289,55 +289,48 @@ public partial class RegistrationWizardViewModel
 
     private bool ValidateServicesExpertise()
     {
-        //ValidationMessage = null;
+        ValidationMessage = null;
 
-        //if (ServicesExpertise.SelectedExpertiseIds.Count == 0)
-        //{
-        //    ValidationMessage =
-        //        "لطفاً حداقل یک تخصص یا مهارت را انتخاب کنید.";
+        if (ServicesExpertise.SelectedExpertiseIds.Count == 0)
+        {
+            ValidationMessage =
+                "لطفاً حداقل یک تخصص یا مهارت را انتخاب کنید.";
 
-        //    return false;
-        //}
+            return false;
+        }
 
         return true;
     }
-
     private bool ValidateWorkLocations()
     {
         ValidationMessage = null;
 
         if (WorkLocations.SelectedOrganizations.Count == 0)
         {
-            ValidationMessage =
-                "لطفاً حداقل یک سازمان برای همکاری انتخاب کنید.";
-
+            ValidationMessage = "لطفاً حداقل یک سازمان برای فعالیت انتخاب کنید.";
             return false;
         }
 
         if (WorkLocations.SelectedBranches.Count == 0)
         {
-            ValidationMessage =
-                "لطفاً حداقل یک شعبه برای فعالیت انتخاب کنید.";
-
+            ValidationMessage = "لطفاً حداقل یک شعبه برای فعالیت انتخاب کنید.";
             return false;
         }
 
-        // هر شعبه انتخاب‌شده باید حداقل یک تخصص داشته باشد.
-        var branchWithoutExpertise =
+        var branchWithoutServices =
             WorkLocations.SelectedBranches.FirstOrDefault(
-                x => x.ExpertiseSelection.ExpertiseIds.Count == 0);
+                x => x.ServiceSelection.SelectedBranchServiceIds.Count == 0);
 
-        if (branchWithoutExpertise is not null)
+        if (branchWithoutServices is not null)
         {
             ValidationMessage =
-                $"لطفاً تخصص‌های قابل ارائه در شعبه «{branchWithoutExpertise.Title}» را مشخص کنید.";
+                $"لطفاً خدمات خود را در شعبه «{branchWithoutServices.Title}» انتخاب کنید.";
 
             return false;
         }
 
         return true;
     }
-
     #endregion
 
     #region Document Validation

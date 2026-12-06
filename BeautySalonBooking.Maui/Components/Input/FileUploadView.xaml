@@ -11,9 +11,9 @@
         StrokeShape="RoundRectangle 15"
         StrokeThickness="1">
 
-        <Border.GestureRecognizers>
+        <!--<Border.GestureRecognizers>
             <TapGestureRecognizer Tapped="Upload_Tapped" />
-        </Border.GestureRecognizers>
+        </Border.GestureRecognizers>-->
 
         <Grid Padding="13" RowDefinitions="Auto,Auto,Auto">
 
@@ -48,7 +48,9 @@
                     HeightRequest="40"
                     StrokeThickness="0"
                     WidthRequest="40">
-
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="Upload_Tapped" />
+                    </Border.GestureRecognizers>
                     <Border.StrokeShape>
                         <RoundRectangle CornerRadius="11" />
                     </Border.StrokeShape>
@@ -134,6 +136,7 @@
                         Padding="8,0"
                         BackgroundColor="{StaticResource PrimarySoft}"
                         Clicked="PreviewButton_Clicked"
+                        FontFamily="Sans"
                         FontSize="9"
                         HeightRequest="28"
                         Text="مشاهده"
@@ -144,6 +147,7 @@
                         Padding="8,0"
                         BackgroundColor="{StaticResource PrimarySoft}"
                         Clicked="RemoveButton_Clicked"
+                        FontFamily="Sans"
                         FontSize="9"
                         HeightRequest="28"
                         Text="حذف"

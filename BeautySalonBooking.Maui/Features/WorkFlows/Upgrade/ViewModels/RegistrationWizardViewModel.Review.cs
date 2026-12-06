@@ -337,8 +337,7 @@ public partial class RegistrationWizardViewModel
         AddReviewRow(
             ProfessionalReviewSection,
             "سابقه فعالیت",
-            string.IsNullOrWhiteSpace(
-                ProfessionalInformation.YearsOfExperience)
+                string.IsNullOrEmpty(ProfessionalInformation.YearsOfExperience)
                 ? null
                 : $"{ProfessionalInformation.YearsOfExperience} سال");
 
@@ -430,17 +429,19 @@ public partial class RegistrationWizardViewModel
                     "آدرس شعبه",
                     branch.Address);
 
-                var expertiseTitles = branch
-                    .ExpertiseSelection
-                    .ExpertiseIds
-                    .Select(GetCategoryTitle)
+                var selectedServiceIds =
+                    branch.ServiceSelection.SelectedBranchServiceIds;
+
+                var selectedServiceTitles = branch.AvailableServices
+                    .Where(x => selectedServiceIds.Contains(x.Id))
+                    .Select(x => x.ServiceTitle)
                     .Where(x => !string.IsNullOrWhiteSpace(x))
                     .ToList();
 
                 AddReviewRow(
                     WorkLocationsReviewSection,
-                    "خدمات این شعبه",
-                    string.Join("، ", expertiseTitles));
+                    "خدمات انتخاب‌شده این شعبه",
+                    string.Join("، ", selectedServiceTitles));
             }
         }
     }

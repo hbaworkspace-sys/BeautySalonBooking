@@ -3,7 +3,7 @@
     x:Class="BeautySalonBooking.Maui.Components.Card.BranchCardView"
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-    xmlns:category="clr-namespace:BeautySalonBooking.Maui.Components.CategoryPicker"
+    xmlns:model="clr-namespace:BeautySalonBooking.Maui.Features.WorkFlows.Upgrade.Models"
     x:Name="root">
 
     <Border
@@ -16,6 +16,179 @@
         <VerticalStackLayout Spacing="12">
 
             <!--  Branch Information  -->
+
+            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="10">
+
+                <Grid.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnBranchHeaderTapped" />
+                </Grid.GestureRecognizers>
+
+                <VerticalStackLayout Spacing="5">
+
+                    <Label
+                        x:Name="BranchTitleLabel"
+                        FontAttributes="Bold"
+                        FontSize="12"
+                        TextColor="{StaticResource TextPrimary}" />
+
+                    <Label
+                        x:Name="BranchAddressLabel"
+                        FontSize="10"
+                        TextColor="{StaticResource TextSecondary}" />
+
+                </VerticalStackLayout>
+
+                <CheckBox
+                    x:Name="BranchCheckBox"
+                    Grid.Column="1"
+                    CheckedChanged="OnBranchSelectionChanged"
+                    VerticalOptions="Center"
+                    Color="{StaticResource Primary}" />
+
+            </Grid>
+
+            <!--  Selected Branch Information  -->
+
+            <Label
+                x:Name="SelectedInfoLabel"
+                FontSize="10"
+                IsVisible="False"
+                Text="برای مشاهده و انتخاب خدمات، شعبه را باز کنید."
+                TextColor="{StaticResource TextSecondary}" />
+
+            <!--  Services Editor  -->
+
+            <VerticalStackLayout
+                x:Name="ServicesSection"
+                IsVisible="False"
+                Spacing="10">
+
+                <Grid ColumnDefinitions="*,Auto">
+
+                    <Label
+                        FontAttributes="Bold"
+                        FontSize="11"
+                        Text="خدمات قابل ارائه در این شعبه"
+                        TextColor="{StaticResource TextPrimary}"
+                        VerticalOptions="Center" />
+
+                    <Button
+                        x:Name="EditServicesButton"
+                        Grid.Column="1"
+                        Padding="10,5"
+                        BackgroundColor="{StaticResource PrimarySoft}"
+                        Clicked="OnToggleServicesClicked"
+                        CornerRadius="9"
+                        FontSize="10"
+                        Text="بستن"
+                        TextColor="{StaticResource Primary}" />
+
+                </Grid>
+
+                <Label
+                    FontSize="10"
+                    Text="خدمات مورد نظر خود را از فهرست خدمات همین شعبه انتخاب کنید."
+                    TextColor="{StaticResource TextSecondary}" />
+
+                <!--  Loading  -->
+
+                <ActivityIndicator
+                    x:Name="ServicesLoadingIndicator"
+                    IsVisible="False"
+                    Color="{StaticResource Primary}" />
+
+                <!--  Services List  -->
+
+                <VerticalStackLayout
+                    x:Name="ServicesListLayout"
+                    BindableLayout.ItemsSource="{Binding Source={x:Reference root}, Path=Branch.AvailableServices}"
+                    Spacing="8">
+
+                    <BindableLayout.ItemTemplate>
+                        <DataTemplate x:DataType="model:BranchServiceItemModel">
+
+                            <Border
+                                Padding="10"
+                                BackgroundColor="{StaticResource Surface}"
+                                Stroke="{StaticResource Border}"
+                                StrokeShape="RoundRectangle 10"
+                                StrokeThickness="1">
+
+                                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="10">
+
+                                    <VerticalStackLayout Spacing="4">
+
+                                        <Label
+                                            FontAttributes="Bold"
+                                            FontSize="11"
+                                            Text="{Binding ServiceTitle}"
+                                            TextColor="{StaticResource TextPrimary}" />
+
+                                        <Label
+                                            FontSize="10"
+                                            Text="{Binding Price, StringFormat='قیمت: {0:N0}'}"
+                                            TextColor="{StaticResource TextSecondary}" />
+
+                                        <Label
+                                            FontSize="10"
+                                            Text="{Binding Duration, StringFormat='مدت: {0}'}"
+                                            TextColor="{StaticResource TextSecondary}" />
+
+                                    </VerticalStackLayout>
+
+                                    <CheckBox
+                                        Grid.Column="1"
+                                        CheckedChanged="OnServiceCheckedChanged"
+                                        IsChecked="{Binding IsSelected, Mode=TwoWay}"
+                                        VerticalOptions="Center"
+                                        Color="{StaticResource Primary}" />
+
+                                </Grid>
+
+                            </Border>
+
+                        </DataTemplate>
+                    </BindableLayout.ItemTemplate>
+
+                </VerticalStackLayout>
+
+                <Label
+                    x:Name="EmptyServicesLabel"
+                    FontSize="11"
+                    HorizontalTextAlignment="Center"
+                    IsVisible="False"
+                    Text="برای این شعبه خدمتی ثبت نشده است."
+                    TextColor="{StaticResource TextSecondary}" />
+
+            </VerticalStackLayout>
+
+        </VerticalStackLayout>
+
+    </Border>
+
+</ContentView>
+
+
+
+
+<!--<?xml version="1.0" encoding="utf-8" ?>
+<ContentView
+    x:Class="BeautySalonBooking.Maui.Components.Card.BranchCardView"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:category="clr-namespace:BeautySalonBooking.Maui.Components.CategoryPicker"
+    x:Name="root">
+
+    <Border
+        Padding="13"
+        BackgroundColor="{StaticResource Surface}"
+        Stroke="{StaticResource Border}"
+        StrokeShape="RoundRectangle 15"
+        StrokeThickness="1">
+
+        <VerticalStackLayout Spacing="12">-->
+<!--  Branch Information  -->
+<!--
 
             <Grid ColumnDefinitions="*,Auto" ColumnSpacing="10">
 
@@ -48,17 +221,17 @@
                     VerticalOptions="Center"
                     Color="{StaticResource Primary}" />
 
-            </Grid>
-
-            <!--  Selection Description  -->
+            </Grid>-->
+<!--  Selection Description  -->
+<!--
 
             <Label
                 x:Name="SelectionDescriptionLabel"
                 FontSize="10"
                 IsVisible="False"
-                TextColor="{StaticResource TextSecondary}" />
-
-            <!--  Expertise Summary  -->
+                TextColor="{StaticResource TextSecondary}" />-->
+<!--  Expertise Summary  -->
+<!--
 
             <VerticalStackLayout
                 x:Name="SelectedExpertiseLayout"
@@ -91,9 +264,9 @@
 
             </VerticalStackLayout>
 
-            <BoxView BackgroundColor="{StaticResource Border}" HeightRequest="1" />
-
-            <!--  Expertise Editor  -->
+            <BoxView BackgroundColor="{StaticResource Border}" HeightRequest="1" />-->
+<!--  Expertise Editor  -->
+<!--
 
             <VerticalStackLayout
                 x:Name="ExpertiseLayout"
@@ -119,4 +292,4 @@
 
     </Border>
 
-</ContentView>
+</ContentView>-->

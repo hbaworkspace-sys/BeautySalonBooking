@@ -1,4 +1,5 @@
 ﻿using BeautySalonBooking.Contracts.Request.OrganizationUpgrade;
+using BeautySalonBooking.Maui.Common.Enums;
 using BeautySalonBooking.Maui.Components.Popups;
 using BeautySalonBooking.Maui.Features.WorkFlows.Upgrade.Models;
 
@@ -125,11 +126,19 @@ public partial class RegistrationWizardViewModel
             if (!confirmed)
                 return;
 
-            var request = BuildSubmissionRequest();
+            var response = SelectedUpgradeType switch
+            {
+                UpgradeType.UpgradeToOrganizationManager =>
+                    await _requestApiService.CreateOrganizationUpgradeAsync(
+                        BuildSubmissionRequest()),
 
-            var response = await _requestApiService
-                .CreateOrganizationUpgradeAsync(request);
+                UpgradeType.UpgradeToServiceProvider =>
+                    await _requestApiService.CreateServiceProviderUpgradeAsync(
+                        BuildServiceProviderSubmissionRequest()),
 
+                _ => throw new InvalidOperationException(
+                    "نوع ارتقای حساب مشخص نیست.")
+            };
             if (!response.IsSuccess)
             {
                 ValidationMessage =

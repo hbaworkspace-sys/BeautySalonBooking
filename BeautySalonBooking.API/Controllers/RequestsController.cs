@@ -3,6 +3,7 @@ using BeautySalonBooking.Contracts.Common;
 using BeautySalonBooking.Contracts.Request.Dtos;
 using BeautySalonBooking.Contracts.Request.OrganizationUpgrade;
 using BeautySalonBooking.Contracts.Request.Requests;
+using BeautySalonBooking.Contracts.Request.ServiceProviderUpgrade;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
@@ -23,24 +24,24 @@ public class RequestsController : ControllerBase
         return Ok(ApiResponse_New<List<RequestListDto>>.SuccessResponse(data, "لیست درخواست‌ها دریافت شد."));
     }
 
-    [HttpPost("full")]
-    public async Task<IActionResult> CreateFullRequest([FromBody] CreateFullRequest dto, CancellationToken ct)
-    {
-        try
-        {
-            var id = await _service.CreateFullRequestAsync(dto, ct);
-            return Ok(ApiResponse_New<long>.CreatedResponse(id, "درخواست با موفقیت ثبت شد."));
-        }
-        catch (UnauthorizedAccessException ex)
-        {
-            return Unauthorized(ApiResponse_New<long>.FailureResponse(ex.Message, 401));
-        }
-        catch (Exception ex)
-        {
-            var deepestError = ex.InnerException?.InnerException?.Message ?? ex.InnerException?.Message ?? ex.Message;
-            return BadRequest(ApiResponse_New<long>.FailureResponse(deepestError));
-        }
-    }
+    //[HttpPost("full")]
+    //public async Task<IActionResult> CreateFullRequest([FromBody] CreateFullRequest dto, CancellationToken ct)
+    //{
+    //    try
+    //    {
+    //        var id = await _service.CreateFullRequestAsync(dto, ct);
+    //        return Ok(ApiResponse_New<long>.CreatedResponse(id, "درخواست با موفقیت ثبت شد."));
+    //    }
+    //    catch (UnauthorizedAccessException ex)
+    //    {
+    //        return Unauthorized(ApiResponse_New<long>.FailureResponse(ex.Message, 401));
+    //    }
+    //    catch (Exception ex)
+    //    {
+    //        var deepestError = ex.InnerException?.InnerException?.Message ?? ex.InnerException?.Message ?? ex.Message;
+    //        return BadRequest(ApiResponse_New<long>.FailureResponse(deepestError));
+    //    }
+    //}
 
     [HttpPut("change-status")]
     public async Task<IActionResult> ChangeStatus([FromBody] ChangeRequestStatusDto dto, CancellationToken ct)
@@ -135,6 +136,37 @@ public class RequestsController : ControllerBase
             return BadRequest(
                 ApiResponse_New<OrganizationUpgradeStatusDto>
                     .FailureResponse(ex.Message));
+        }
+    }
+
+    [HttpPost("service-provider-upgrade")]
+    public async Task<IActionResult> CreateServiceProviderUpgrade(
+    [FromBody] CreateServiceProviderUpgradeRequest dto,
+    CancellationToken ct)
+    {
+        try
+        {
+            var result = await _service.CreateServiceProviderUpgradeRequestAsync(dto, ct);
+
+            return Ok(
+                ApiResponse_New<RequestSubmissionResponseDto>
+                    .CreatedResponse(result, "درخواست ارتقای تخصصی با موفقیت ثبت شد."));
+        }
+        catch (UnauthorizedAccessException ex)
+        {
+            return Unauthorized(
+                ApiResponse_New<RequestSubmissionResponseDto>
+                    .FailureResponse(ex.Message, 401));
+        }
+        catch (Exception ex)
+        {
+            var deepestError = ex.InnerException?.InnerException?.Message
+                               ?? ex.InnerException?.Message
+                               ?? ex.Message;
+
+            return BadRequest(
+                ApiResponse_New<RequestSubmissionResponseDto>
+                    .FailureResponse(deepestError));
         }
     }
 }

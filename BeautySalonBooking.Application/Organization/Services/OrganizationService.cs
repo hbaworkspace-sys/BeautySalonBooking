@@ -27,7 +27,7 @@ public sealed class OrganizationService : IOrganizationService
             CancellationToken cancellationToken)
     {
         var organizations =
-            await _organizationRepository.GetAllAsync(
+            await _organizationRepository.GetAllWithMediaAsync(
                 cancellationToken);
 
         var response = new GetOrganizationsResponse

@@ -52,9 +52,9 @@ public sealed class RequestConfiguration : IEntityTypeConfiguration<Request>
             .HasForeignKey<OrganizationRequestDetail>(x => x.RequestId)
             .OnDelete(DeleteBehavior.Cascade);
 
-        builder.HasOne(x => x.PersonRequestData)
+        builder.HasOne(x => x.ServiceProviderRequestDetail)
             .WithOne(x => x.Request)
-            .HasForeignKey<PersonRequestDetail>(x => x.RequestId)
+            .HasForeignKey<ServiceProviderRequestDetail>(x => x.RequestId)
             .OnDelete(DeleteBehavior.Cascade);
 
         builder.Metadata

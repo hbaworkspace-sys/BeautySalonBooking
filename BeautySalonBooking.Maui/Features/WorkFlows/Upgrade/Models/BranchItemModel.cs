@@ -1,4 +1,5 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
+using System.Collections.ObjectModel;
 
 namespace BeautySalonBooking.Maui.Features.WorkFlows.Upgrade.Models;
 
@@ -21,5 +22,15 @@ public partial class BranchItemModel : ObservableObject
     private bool isExpanded;
 
     [ObservableProperty]
+    private bool areServicesLoaded;
+
+    [ObservableProperty]
+    private bool isLoadingServices;
+
+    [ObservableProperty]
+    private BranchServiceSelectionModel serviceSelection = new();
+
+    [ObservableProperty]
     private BranchExpertiseSelectionModel expertiseSelection = new();
+    public ObservableCollection<BranchServiceItemModel> AvailableServices { get; } = new();
 }

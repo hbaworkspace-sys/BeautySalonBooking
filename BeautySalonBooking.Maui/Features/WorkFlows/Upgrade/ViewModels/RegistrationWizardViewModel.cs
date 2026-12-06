@@ -1,11 +1,14 @@
 ﻿using BeautySalonBooking.Contracts.Branch.BranchService.Enums;
 using BeautySalonBooking.Contracts.Geography.Dtos;
+using BeautySalonBooking.Contracts.Request.ServiceProviderUpgrade;
 using BeautySalonBooking.Maui.Common.Enums;
 using BeautySalonBooking.Maui.Common.Extensions;
 using BeautySalonBooking.Maui.Common.Interfaces;
 using BeautySalonBooking.Maui.Common.Models;
 using BeautySalonBooking.Maui.Components.Popups;
 using BeautySalonBooking.Maui.Features.Auth.Services;
+using BeautySalonBooking.Maui.Features.Branch.BranchService.Services;
+using BeautySalonBooking.Maui.Features.Category.Services;
 using BeautySalonBooking.Maui.Features.Geography.Services;
 using BeautySalonBooking.Maui.Features.Request.Services;
 using BeautySalonBooking.Maui.Features.WorkFlows.Upgrade.Models;
@@ -25,6 +28,9 @@ public partial class RegistrationWizardViewModel : ObservableObject, IQueryAttri
     private readonly IRegionApiService _regionApiService;
     private readonly IAuthApiService _authApiService;
     private readonly IRequestApiService _requestApiService;
+    private readonly ICategoryApiService _categoryApiService;
+    private readonly IBranchServiceApiService _branchServiceApiService;
+
     private bool _isGeographyInitialized;
     private int _geographyRequestVersion;
     private bool _isResettingLocation;
@@ -34,7 +40,9 @@ public partial class RegistrationWizardViewModel : ObservableObject, IQueryAttri
         IConfirmationPopupService confirmationPopupService,
         IRegionApiService regionApiService,
         IAuthApiService authApiService,
-        IRequestApiService requestApiService)
+        IRequestApiService requestApiService,
+        ICategoryApiService categoryApiService,
+        IBranchServiceApiService branchServiceApiService)
     {
         _navigationService = navigationService;
         _workLocationService = workLocationService;
@@ -42,8 +50,8 @@ public partial class RegistrationWizardViewModel : ObservableObject, IQueryAttri
         _regionApiService = regionApiService;
         _authApiService = authApiService;
         _requestApiService = requestApiService;
-
-        LoadAvailableCategories();
+        _categoryApiService = categoryApiService;
+        _branchServiceApiService = branchServiceApiService;
 
         WorkLocations.PropertyChanged += OnWorkLocationsPropertyChanged;
         OrganizationLocation.PropertyChanged += OnOrganizationLocationPropertyChanged;
@@ -106,6 +114,7 @@ public partial class RegistrationWizardViewModel : ObservableObject, IQueryAttri
             IsBusy = false;
         }
     }
+
     #region Form Models
     public PersonalInformationModel PersonalInformation { get; } = new();
     public IdentityVerificationModel IdentityVerification { get; } = new();
@@ -151,86 +160,86 @@ public partial class RegistrationWizardViewModel : ObservableObject, IQueryAttri
     #endregion
 
 
-    /// <summary>
-    /// این دسته بندی های تستی هست 
-    /// </summary>
-    private void LoadAvailableCategories()
+    private bool _areSpecialtiesLoaded;
+
+    public async Task InitializeSpecialtiesAsync()
     {
-        AvailableCategories.Clear();
+        if (_areSpecialtiesLoaded)
+            return;
 
-        // سطح اول
-        var beauty = new CategoryItemModel
+        try
         {
-            Id = 1,
-            Title = "زیبایی و آرایش",
-            Level = 1
-        };
+            IsBusy = true;
+            ValidationMessage = null;
 
-        // سطح دوم
-        var hair = new CategoryItemModel
+            AvailableCategories.Clear();
+
+            // دریافت گروه‌های اصلی تخصص
+            var rootResponse = await _categoryApiService.GetChildrenAsync(
+                "SPECIALTY");
+
+            if (!rootResponse.IsSuccess ||
+                rootResponse.Payload is null)
+            {
+                ValidationMessage =
+                    rootResponse.Message ?? "دریافت گروه‌های تخصص با خطا مواجه شد.";
+
+                return;
+            }
+
+            foreach (var group in rootResponse.Payload.Categories
+                         .OrderBy(x => x.DisplayOrder))
+            {
+                var groupModel = new CategoryItemModel
+                {
+                    Id = group.Id,
+                    Title = group.Title,
+                    Level = 2
+                };
+
+                // دریافت تخصص‌های زیرمجموعه هر گروه
+                var childrenResponse =
+                    await _categoryApiService.GetChildrenAsync(group.Code);
+
+                if (!childrenResponse.IsSuccess ||
+                    childrenResponse.Payload is null)
+                {
+                    ValidationMessage =
+                        $"دریافت تخصص‌های گروه {group.Title} با خطا مواجه شد.";
+
+                    AvailableCategories.Clear();
+                    return;
+                }
+
+                foreach (var specialty in childrenResponse.Payload.Categories
+                             .OrderBy(x => x.DisplayOrder))
+                {
+                    groupModel.Children.Add(new CategoryItemModel
+                    {
+                        Id = specialty.Id,
+                        ParentId = group.Id,
+                        Title = specialty.Title,
+                        Level = 3
+                    });
+                }
+
+                AvailableCategories.Add(groupModel);
+            }
+
+            _areSpecialtiesLoaded = true;
+        }
+        catch (Exception ex)
         {
-            Id = 2,
-            ParentId = 1,
-            Title = "خدمات مو",
-            Level = 2
-        };
+            AvailableCategories.Clear();
 
-        var makeup = new CategoryItemModel
+            ValidationMessage =
+                $"خطا در دریافت تخصص‌ها: {ex.Message}";
+        }
+        finally
         {
-            Id = 3,
-            ParentId = 1,
-            Title = "آرایش و میکاپ",
-            Level = 2
-        };
-
-        // سطح سوم
-        hair.Children.Add(new CategoryItemModel
-        {
-            Id = 4,
-            ParentId = 2,
-            Title = "رنگ و مش",
-            Level = 3
-        });
-
-        hair.Children.Add(new CategoryItemModel
-        {
-            Id = 5,
-            ParentId = 2,
-            Title = "کراتین مو",
-            Level = 3
-        });
-
-        hair.Children.Add(new CategoryItemModel
-        {
-            Id = 6,
-            ParentId = 2,
-            Title = "کوتاهی مو",
-            Level = 3
-        });
-
-        makeup.Children.Add(new CategoryItemModel
-        {
-            Id = 7,
-            ParentId = 3,
-            Title = "میکاپ عروس",
-            Level = 3
-        });
-
-        makeup.Children.Add(new CategoryItemModel
-        {
-            Id = 8,
-            ParentId = 3,
-            Title = "میکاپ مجلسی",
-            Level = 3
-        });
-
-        beauty.Children.Add(hair);
-        beauty.Children.Add(makeup);
-
-        // اضافه کردن به منبع اصلی
-        AvailableCategories.Add(beauty);
+            IsBusy = false;
+        }
     }
-
     private async Task LoadRegionsAsync(
         int parentId,
         ObservableCollection<RegionDto> target,
@@ -402,5 +411,85 @@ public partial class RegistrationWizardViewModel : ObservableObject, IQueryAttri
             IsBusy = false;
             _isLoadingPersonalInformation = false;
         }
+    }
+
+    private CreateServiceProviderUpgradeRequest BuildServiceProviderSubmissionRequest()
+    {
+        ServiceProviderFileUploadRequest? profilePhoto = null;
+
+        if (ProfessionalInformation.ProfilePhotoContent is { Length: > 0 })
+        {
+            profilePhoto = new ServiceProviderFileUploadRequest
+            {
+                FileName = ProfessionalInformation.ProfilePhotoFileName!,
+                ContentType = GetFileContentType(
+                    ProfessionalInformation.ProfilePhotoFileName!),
+                Base64Content = Convert.ToBase64String(
+                    ProfessionalInformation.ProfilePhotoContent)
+            };
+        }
+
+        var certificates = ProfessionalInformation.Certificates
+            .Where(x => x.HasFile && x.Content is { Length: > 0 })
+            .Select(x => new ServiceProviderFileUploadRequest
+            {
+                FileName = x.FileName!,
+                ContentType = GetFileContentType(x.FileName!),
+                Base64Content = Convert.ToBase64String(x.Content!)
+            })
+            .ToList();
+
+        var branches = WorkLocations.SelectedBranches
+            .Select(x => new ServiceProviderBranchSelectionRequest
+            {
+                BranchId = x.Id,
+
+                BranchServiceIds =
+                    x.ServiceSelection.SelectedBranchServiceIds.ToList()
+            })
+            .ToList();
+
+        return new CreateServiceProviderUpgradeRequest
+        {
+            DisplayName = ProfessionalInformation.DisplayName!,
+            Biography = ProfessionalInformation.Biography,
+            ExperienceYears = GetExperienceYears(
+                ProfessionalInformation.YearsOfExperience),
+
+            // در مدل فعلی ZIP این سه فیلد وجود ندارند.
+            Instagram = null,
+            Website = null,
+            AdditionalInfo = null,
+
+            SkillCategoryIds = ServicesExpertise.SelectedExpertiseIds.ToList(),
+
+            ProfilePhoto = profilePhoto,
+            Certificates = certificates,
+            Branches = branches
+        };
+    }
+
+    private static string GetFileContentType(string fileName)
+    {
+        return Path.GetExtension(fileName).ToLowerInvariant() switch
+        {
+            ".jpg" or ".jpeg" => "image/jpeg",
+            ".png" => "image/png",
+            ".pdf" => "application/pdf",
+            _ => "application/octet-stream"
+        };
+    }
+
+    private static int? GetExperienceYears(string? experience)
+    {
+        return experience switch
+        {
+            "کمتر از یک سال" => 0,
+            "۱ تا ۳ سال" => 1,
+            "۳ تا ۵ سال" => 3,
+            "۵ تا ۱۰ سال" => 5,
+            "بیشتر از ۱۰ سال" => 10,
+            _ => null
+        };
     }
 }

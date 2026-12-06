@@ -1,7 +1,6 @@
 ﻿using BeautySalonBooking.Application.Branch.BranchService.Interfaces;
 using BeautySalonBooking.Contracts.Branch.BranchService.Dtos;
 using BeautySalonBooking.Contracts.Branch.BranchService.Requests;
-using BeautySalonBooking.Domain.ServiceAggregate.Entities;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
@@ -64,4 +63,18 @@ public sealed class BranchServiceController : ControllerBase
         var result = await _branchServiceService.DeleteAsync(id, ct);
         return result.IsSuccess ? Ok(result) : BadRequest(result);
     }
+
+    [HttpGet("by-branch/{branchId:long}")]
+    public async Task<IActionResult> GetByBranch(
+        long branchId,
+        CancellationToken cancellationToken)
+    {
+        var result =
+            await _branchServiceService.GetAvailableByBranchIdAsync(
+                branchId,
+                cancellationToken);
+
+        return Ok(result);
+    }
+
 }

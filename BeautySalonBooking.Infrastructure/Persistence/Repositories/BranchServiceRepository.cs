@@ -152,5 +152,30 @@ public sealed class BranchServiceRepository
             .FirstOrDefaultAsync(x => x.Id == id && !x.IsDeleted, ct);
     }
 
-
+    public async Task<IReadOnlyList<BranchService>> GetAvailableByBranchIdAsync(
+    long branchId,
+    DateOnly date,
+    CancellationToken cancellationToken = default)
+    {
+        return await _context.BranchServices
+            .AsNoTracking()
+            .Include(x => x.Branch)
+                .ThenInclude(x => x.Organization)
+            .Include(x => x.Service)
+            .Where(x =>
+                x.BranchId == branchId &&
+                x.IsActive &&
+                !x.IsDeleted &&
+                x.FromDate <= date &&
+                x.ToDate >= date &&
+                x.Branch.IsActive &&
+                !x.Branch.IsDeleted &&
+                x.Branch.Organization.IsActive &&
+                !x.Branch.Organization.IsDeleted &&
+                x.Service.IsActive &&
+                !x.Service.IsDeleted)
+            .OrderBy(x => x.DisplayOrder)
+            .ThenBy(x => x.Service.Title)
+            .ToListAsync(cancellationToken);
+    }
 }

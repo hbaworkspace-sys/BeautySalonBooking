@@ -13,6 +13,7 @@ using BeautySalonBooking.Domain.PersonAggregate.Entities;
 using BeautySalonBooking.Domain.RequestAggregate.Entities;
 using BeautySalonBooking.Domain.SchedulingAggregate.Entities;
 using BeautySalonBooking.Domain.ServiceAggregate.Entities;
+using BeautySalonBooking.Domain.ServiceProviderAggregate.Entities;
 using Microsoft.EntityFrameworkCore;
 
 namespace BeautySalonBooking.Infrastructure;
@@ -88,7 +89,7 @@ public class BeautyDbContext : DbContext
     //Request Aggregate
     public DbSet<DocumentType> DocumentTypes => Set<DocumentType>();
     public DbSet<OrganizationRequestDetail> OrganizationRequestDetails => Set<OrganizationRequestDetail>();
-    public DbSet<PersonRequestDetail> PersonRequestDetails => Set<PersonRequestDetail>();
+    public DbSet<ServiceProviderRequestDetail> ServiceProviderRequestDetails => Set<ServiceProviderRequestDetail>();
     public DbSet<Request> Requests => Set<Request>();
     public DbSet<RequestDetail> RequestDetails => Set<RequestDetail>();
     public DbSet<RequestDocument> RequestDocuments => Set<RequestDocument>();
@@ -97,8 +98,11 @@ public class BeautyDbContext : DbContext
     public DbSet<RequestHistory> RequestHistories => Set<RequestHistory>();
     public DbSet<RequestRequiredDocument> RequestRequiredDocuments => Set<RequestRequiredDocument>();
     public DbSet<RequestType> RequestTypes => Set<RequestType>();
+    public DbSet<ServiceProviderRequestSkill> ServiceProviderRequestSkills => Set<ServiceProviderRequestSkill>();
 
+    public DbSet<ServiceProviderBranchRequest> ServiceProviderBranchRequests => Set<ServiceProviderBranchRequest>();
 
+    public DbSet<ServiceProviderBranchRequestService> ServiceProviderBranchRequestServices => Set<ServiceProviderBranchRequestService>();
     //Scheduling Aggregate
     public DbSet<BranchHoliday> BranchHolidays => Set<BranchHoliday>();
     public DbSet<BranchMemberSchedule> BranchMemberSchedules => Set<BranchMemberSchedule>();
@@ -111,6 +115,17 @@ public class BeautyDbContext : DbContext
 
     // Service Aggregate
     public DbSet<Service> Services => Set<Service>();
+
+
+    // ServiceProvider Aggregate
+    public DbSet<ServiceProviderProfile> ServiceProviderProfiles
+        => Set<ServiceProviderProfile>();
+
+    public DbSet<ServiceProviderSkill> ServiceProviderSkills
+        => Set<ServiceProviderSkill>();
+
+    public DbSet<ServiceProviderCertificate> ServiceProviderCertificates
+        => Set<ServiceProviderCertificate>();
 
     public DbSet<RefreshToken> RefreshTokens => Set<RefreshToken>();
     public override async Task<int> SaveChangesAsync(

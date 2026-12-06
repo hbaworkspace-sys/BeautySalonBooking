@@ -3,10 +3,13 @@ using BeautySalonBooking.Application.Request.Interfaces;
 using BeautySalonBooking.Contracts.Request.Dtos;
 using BeautySalonBooking.Contracts.Request.OrganizationUpgrade;
 using BeautySalonBooking.Contracts.Request.Requests;
+using BeautySalonBooking.Contracts.Request.ServiceProviderUpgrade;
 using BeautySalonBooking.Domain.Base.Enums;
 using BeautySalonBooking.Domain.Base.UnitOfWork;
 using BeautySalonBooking.Domain.BranchAggregate.Entities;
 using BeautySalonBooking.Domain.BranchAggregate.Repositories;
+using BeautySalonBooking.Domain.CategoryAggregate.Enums;
+using BeautySalonBooking.Domain.CategoryAggregate.Repositories;
 using BeautySalonBooking.Domain.GeographyAggregate.Entities;
 using BeautySalonBooking.Domain.GeographyAggregate.Enums;
 using BeautySalonBooking.Domain.GeographyAggregate.Repositories;
@@ -23,7 +26,6 @@ using BeautySalonBooking.Domain.RequestAggregate.Repositories;
 using Microsoft.EntityFrameworkCore;
 using System.Globalization;
 using BranchEntity = BeautySalonBooking.Domain.BranchAggregate.Entities.Branch;
-using ContractGender = BeautySalonBooking.Contracts.Authentication.Enums.Gender;
 using ContractOrganizationType = BeautySalonBooking.Contracts.Branch.BranchService.Enums.OrganizationType;
 using ContractRequestHistoryAction = BeautySalonBooking.Contracts.Common.Enums.RequestHistoryAction;
 using ContractRequestStatus = BeautySalonBooking.Contracts.Common.Enums.RequestStatus;
@@ -32,15 +34,16 @@ using DomainOrganizationType = BeautySalonBooking.Domain.OrganizationAggregate.E
 using DomainRequestHistoryAction = BeautySalonBooking.Domain.RequestAggregate.Enums.RequestHistoryAction;
 using DomainRequestStatus = BeautySalonBooking.Domain.RequestAggregate.Enums.RequestStatus;
 using OrganizationEntity = BeautySalonBooking.Domain.OrganizationAggregate.Entities.Organization;
-using PersonRequestDetailEntity = BeautySalonBooking.Domain.RequestAggregate.Entities.PersonRequestDetail;
 using RequestDocumentEntity = BeautySalonBooking.Domain.RequestAggregate.Entities.RequestDocument;
 using RequestEntity = BeautySalonBooking.Domain.RequestAggregate.Entities.Request;
+using ServiceProviderRequestDetail = BeautySalonBooking.Domain.RequestAggregate.Entities.ServiceProviderRequestDetail;
 
 namespace BeautySalonBooking.Application.Requests.Services;
 
 public sealed class RequestService : IRequestService
 {
     private const string OrganizationUpgradeRequestTypeCode = "ORG_UPGRADE";
+    private const string ServiceProviderUpgradeRequestTypeCode = "PER_UPGRADE";
 
     private readonly IRequestRepository _requestRepository;
     private readonly IRequestTypeRepository _requestTypeRepository;
@@ -57,7 +60,8 @@ public sealed class RequestService : IRequestService
     private readonly IUserRepository _userRepository;
     private readonly IUserRoleRepository _userRoleRepository;
     private readonly IUnitOfWork _unitOfWork;
-
+    private readonly ICategoryRepository _categoryRepository;
+    private readonly IBranchServiceRepository _branchServiceRepository;
     public RequestService(
         IRequestRepository requestRepository,
         IRequestTypeRepository requestTypeRepository,
@@ -73,7 +77,9 @@ public sealed class RequestService : IRequestService
         IRoleRepository roleRepository,
         IUserRepository userRepository,
         IUserRoleRepository userRoleRepository,
-        IUnitOfWork unitOfWork)
+        IUnitOfWork unitOfWork,
+        ICategoryRepository categoryRepository,
+        IBranchServiceRepository branchServiceRepository)
     {
         _requestRepository = requestRepository;
         _requestTypeRepository = requestTypeRepository;
@@ -90,56 +96,8 @@ public sealed class RequestService : IRequestService
         _userRepository = userRepository;
         _userRoleRepository = userRoleRepository;
         _unitOfWork = unitOfWork;
-    }
-
-    public async Task<long> CreateFullRequestAsync(CreateFullRequest dto, CancellationToken ct = default)
-    {
-        ArgumentNullException.ThrowIfNull(dto);
-
-        var currentUserId = GetCurrentUserId();
-        var requestType = await _requestTypeRepository.GetByIdAsync(dto.RequestTypeId, ct)
-            ?? throw new InvalidOperationException("نوع درخواست یافت نشد.");
-
-        var requiredDocuments = await _requiredDocumentRepository
-            .GetByRequestTypeIdAsync(requestType.Id, ct);
-
-        ValidateDocumentUploads(dto.Documents, requiredDocuments);
-
-        // وضعیت اولیه را کلاینت تعیین نمی‌کند؛ درخواست جدید همیشه Submitted است.
-        var request = new RequestEntity(
-            currentUserId,
-            requestType.Id,
-            CreateTrackingCode("REQ"),
-            DomainRequestStatus.Submitted,
-            DateTime.UtcNow);
-
-        if (!string.IsNullOrWhiteSpace(dto.Address) ||
-            !string.IsNullOrWhiteSpace(dto.LicenseNo) ||
-            !string.IsNullOrWhiteSpace(dto.Biography) ||
-            dto.ExperienceYears.HasValue)
-        {
-            var detail = new PersonRequestDetailEntity(
-                dto.Address,
-                dto.CodePosti,
-                dto.LicenseNo,
-                dto.Biography,
-                dto.ExperienceYears,
-                null,
-                null,
-                null,
-                null,
-                null);
-
-            request.SetPersonRequestData(detail);
-        }
-
-        AddDocuments(request, dto.Documents);
-        request.AddInitialHistory(currentUserId, dto.Description);
-
-        await _requestRepository.AddAsync(request, ct);
-        await _unitOfWork.SaveChangesAsync(ct);
-
-        return request.Id;
+        _categoryRepository = categoryRepository;
+        _branchServiceRepository = branchServiceRepository;
     }
 
     public async Task ChangeStatusAsync(ChangeRequestStatusDto dto, CancellationToken ct = default)
@@ -694,11 +652,7 @@ public sealed class RequestService : IRequestService
             .Replace('٤', '4').Replace('٥', '5').Replace('٦', '6').Replace('٧', '7')
             .Replace('٨', '8').Replace('٩', '9');
     }
-
-
-    public async Task<OrganizationUpgradeStatusDto>
-    GetOrganizationUpgradeStatusAsync(
-        CancellationToken ct = default)
+    public async Task<OrganizationUpgradeStatusDto> GetOrganizationUpgradeStatusAsync(CancellationToken ct = default)
     {
         var currentUserId = GetCurrentUserId();
 
@@ -765,4 +719,211 @@ public sealed class RequestService : IRequestService
             ReviewDescription = latestRequest.ReviewDescription
         };
     }
+
+    public async Task<RequestSubmissionResponseDto>
+        CreateServiceProviderUpgradeRequestAsync(
+            CreateServiceProviderUpgradeRequest dto,
+            CancellationToken ct = default)
+    {
+        ArgumentNullException.ThrowIfNull(dto);
+
+        if (string.IsNullOrWhiteSpace(dto.DisplayName))
+            throw new InvalidOperationException("نام نمایشی متخصص الزامی است.");
+
+        if (dto.Branches.Count == 0)
+            throw new InvalidOperationException("حداقل یک شعبه باید انتخاب شود.");
+
+        if (dto.SkillCategoryIds.Count == 0)
+            throw new InvalidOperationException("حداقل یک تخصص باید انتخاب شود.");
+
+        var currentUserId = GetCurrentUserId();
+
+        await _unitOfWork.BeginTransactionAsync(ct);
+
+        try
+        {
+            var requester = await _userRepository
+                .GetUserWithFullDetailsAsync(currentUserId, ct)
+                ?? throw new InvalidOperationException("حساب کاربری یافت نشد.");
+
+            var person = requester.Person
+                ?? throw new InvalidOperationException("اطلاعات شخص یافت نشد.");
+
+            var requestType = await _requestTypeRepository
+                .GetByCodeAsync(ServiceProviderUpgradeRequestTypeCode, ct)
+                ?? throw new InvalidOperationException(
+                    "نوع درخواست ارتقا به متخصص تعریف نشده است.");
+
+            // جلوگیری از ثبت درخواست فعال تکراری برای همین شخص
+            var existingRequests = await _requestRepository
+                .GetAllWithIncludesAsync(ct, x => x.RequestType);
+
+            var hasActiveRequest = await _requestRepository
+                .Query()
+                .AnyAsync(x =>
+                    x.User.PersonId == person.Id &&
+                    x.RequestType.Code == ServiceProviderUpgradeRequestTypeCode &&
+                    (
+                        x.Status == DomainRequestStatus.Submitted ||
+                        x.Status == DomainRequestStatus.PendingReview ||
+                        x.Status == DomainRequestStatus.UnderReview ||
+                        x.Status == DomainRequestStatus.NeedsCorrection
+                    ),
+                    ct);
+
+            if (hasActiveRequest)
+                throw new InvalidOperationException(
+                    "برای این شخص درخواست فعال متخصص وجود دارد.");
+
+            // اعتبارسنجی تخصص‌ها
+            var skillIds = dto.SkillCategoryIds
+                .Distinct()
+                .ToList();
+
+            var categories = await _categoryRepository
+                .FindAsync(
+                    x => skillIds.Contains(x.Id) &&
+                         !x.IsDeleted &&
+                         x.Type == CategoryType.Specialty,
+                    ct);
+
+            if (categories.Count() != skillIds.Count)
+                throw new InvalidOperationException(
+                    "یک یا چند تخصص انتخاب‌شده معتبر نیستند.");
+
+            // اعتبارسنجی شعب و خدمات
+            var branchIds = dto.Branches
+                .Select(x => x.BranchId)
+                .Distinct()
+                .ToList();
+
+            if (branchIds.Count != dto.Branches.Count)
+                throw new InvalidOperationException(
+                    "یک شعبه بیش از یک بار انتخاب شده است.");
+
+            foreach (var branchSelection in dto.Branches)
+            {
+                var branch = await _branchRepository
+                    .GetByIdAsync(branchSelection.BranchId, ct);
+
+                if (branch is null || branch.IsDeleted)
+                    throw new InvalidOperationException(
+                        "یکی از شعب انتخاب‌شده معتبر نیست.");
+
+                var serviceIds = branchSelection.BranchServiceIds
+                    .Distinct()
+                    .ToList();
+
+                if (serviceIds.Count != branchSelection.BranchServiceIds.Count)
+                    throw new InvalidOperationException(
+                        "خدمت تکراری در انتخاب‌های شعبه وجود دارد.");
+
+                var branchServices = await _branchServiceRepository
+                    .FindAsync(
+                        x => x.BranchId == branchSelection.BranchId &&
+                             serviceIds.Contains(x.Id) &&
+                             !x.IsDeleted,
+                        ct);
+
+                if (branchServices.Count() != serviceIds.Count)
+                    throw new InvalidOperationException(
+                        "یک یا چند خدمت انتخاب‌شده متعلق به این شعبه نیست.");
+
+                if (serviceIds.Count == 0)
+                    throw new InvalidOperationException(
+                        "برای هر شعبه حداقل یک خدمت انتخاب کنید.");
+            }
+
+            var request = new RequestEntity(
+                currentUserId,
+                requestType.Id,
+                CreateTrackingCode("SP"),
+                DomainRequestStatus.Submitted,
+                DateTime.UtcNow);
+
+            var detail = new ServiceProviderRequestDetail(
+                dto.DisplayName,
+                dto.Biography,
+                dto.ExperienceYears,
+                dto.Instagram,
+                dto.Website,
+                dto.AdditionalInfo);
+
+            // افزودن مهارت‌های انتخاب‌شده
+            foreach (var categoryId in skillIds)
+            {
+                detail.AddSkill(
+                    new ServiceProviderRequestSkill(detail, categoryId));
+            }
+
+            request.SetServiceProviderRequestDetail(detail);
+
+            // ایجاد درخواست همکاری مستقل برای هر شعبه
+            foreach (var branchSelection in dto.Branches)
+            {
+                var branchRequest = new ServiceProviderBranchRequest(
+                    branchSelection.BranchId);
+
+                foreach (var serviceId in branchSelection.BranchServiceIds.Distinct())
+                {
+                    branchRequest.AddService(
+                        new ServiceProviderBranchRequestService(serviceId));
+                }
+
+                request.AddServiceProviderBranchRequest(branchRequest);
+            }
+
+            // ذخیره تصویر پروفایل
+            if (dto.ProfilePhoto is not null)
+            {
+                var content = DecodeBase64(
+                    dto.ProfilePhoto.Base64Content,
+                    dto.ProfilePhoto.FileName);
+
+                request.AddAttachment(new RequestAttachment(
+                    RequestAttachmentType.ServiceProviderProfilePhoto,
+                    dto.ProfilePhoto.FileName,
+                    dto.ProfilePhoto.ContentType,
+                    content));
+            }
+
+            // ذخیره گواهینامه‌ها
+            foreach (var certificate in dto.Certificates)
+            {
+                var content = DecodeBase64(
+                    certificate.Base64Content,
+                    certificate.FileName);
+
+                request.AddAttachment(new RequestAttachment(
+                    RequestAttachmentType.ServiceProviderCertificate,
+                    certificate.FileName,
+                    certificate.ContentType,
+                    content));
+            }
+
+            request.AddInitialHistory(
+                currentUserId,
+                "درخواست تبدیل به متخصص زیبایی ثبت شد.");
+
+            await _requestRepository.AddAsync(request, ct);
+
+            await _unitOfWork.SaveChangesAsync(ct);
+            await _unitOfWork.CommitAsync(ct);
+
+            return new RequestSubmissionResponseDto
+            {
+                RequestId = request.Id,
+                TrackingCode = request.TrackingCode,
+                SubmittedAt = request.SubmittedAt,
+                Status = request.Status.ToString()
+            };
+        }
+        catch
+        {
+            await _unitOfWork.RollbackAsync(ct);
+            throw;
+        }
+    }
+
+
 }

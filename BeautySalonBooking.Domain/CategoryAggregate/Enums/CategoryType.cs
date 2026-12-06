@@ -3,6 +3,7 @@
 public enum CategoryType : byte
 {
     Service = 1,
-    Specialty = 2,
-    Product = 3
+    Product = 2,
+    Education = 3,
+    Specialty = 4
 }

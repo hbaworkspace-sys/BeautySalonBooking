@@ -1,6 +1,7 @@
 ﻿using BeautySalonBooking.Contracts.Common;
 using BeautySalonBooking.Contracts.Request.Dtos;
 using BeautySalonBooking.Contracts.Request.OrganizationUpgrade;
+using BeautySalonBooking.Contracts.Request.ServiceProviderUpgrade;
 using BeautySalonBooking.Maui.Common.Services;
 using BeautySalonBooking.Maui.Features.Request.Constants;
 using Microsoft.Extensions.Logging;
@@ -50,4 +51,16 @@ public sealed class RequestApiService
             RequestRoutes.GetOrganizationUpgradeStatus,
             cancellationToken);
     }
+
+    public Task<ApiResponse_New<RequestSubmissionResponseDto>>
+    CreateServiceProviderUpgradeAsync(
+        CreateServiceProviderUpgradeRequest request,
+        CancellationToken cancellationToken = default)
+    {
+        return PostAsync<CreateServiceProviderUpgradeRequest, RequestSubmissionResponseDto>(
+            RequestRoutes.CreateServiceProviderUpgrade,
+            request,
+            cancellationToken);
+    }
+    
 }

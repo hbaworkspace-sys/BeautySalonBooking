@@ -20,7 +20,7 @@ public class Request : AuditableEntity<long>
     public string? ReviewDescription { get; private set; }
 
     public OrganizationRequestDetail? OrganizationRequestData { get; private set; }
-    public PersonRequestDetail? PersonRequestData { get; private set; }
+    public ServiceProviderRequestDetail? ServiceProviderRequestDetail { get; private set; }
 
     private readonly List<RequestDocument> _documents = new();
     public IReadOnlyCollection<RequestDocument> Documents => _documents;
@@ -28,9 +28,31 @@ public class Request : AuditableEntity<long>
     private readonly List<RequestHistory> _histories = new();
     public IReadOnlyCollection<RequestHistory> Histories => _histories;
 
-
     private readonly List<RequestAttachment> _attachments = new();
     public IReadOnlyCollection<RequestAttachment> Attachments => _attachments;
+
+    private readonly List<ServiceProviderBranchRequest>
+    _serviceProviderBranchRequests = new();
+
+    public IReadOnlyCollection<ServiceProviderBranchRequest>
+        ServiceProviderBranchRequests => _serviceProviderBranchRequests;
+
+
+    public void AddServiceProviderBranchRequest(
+        ServiceProviderBranchRequest branchRequest)
+    {
+        ArgumentNullException.ThrowIfNull(branchRequest);
+
+        if (_serviceProviderBranchRequests.Any(
+            x => x.BranchId == branchRequest.BranchId))
+        {
+            throw new InvalidOperationException(
+                "برای این شعبه قبلاً درخواست همکاری ثبت شده است.");
+        }
+
+        branchRequest.SetRequest(this);
+        _serviceProviderBranchRequests.Add(branchRequest);
+    }
 
     public void AddAttachment(RequestAttachment attachment)
     {
@@ -50,10 +72,17 @@ public class Request : AuditableEntity<long>
         CurrentStep = 1;
     }
 
-    public void SetPersonRequestData(PersonRequestDetail detail)
+    public void SetServiceProviderRequestDetail(
+        ServiceProviderRequestDetail detail)
     {
         ArgumentNullException.ThrowIfNull(detail);
-        PersonRequestData = detail;
+
+        if (ServiceProviderRequestDetail != null)
+            throw new InvalidOperationException(
+                "اطلاعات متخصص قبلاً برای این درخواست ثبت شده است.");
+
+        detail.SetRequest(this);
+        ServiceProviderRequestDetail = detail;
     }
 
     public void SetOrganizationRequestData(OrganizationRequestDetail detail)

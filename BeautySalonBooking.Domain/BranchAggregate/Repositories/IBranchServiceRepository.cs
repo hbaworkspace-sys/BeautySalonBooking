@@ -29,4 +29,10 @@ public interface IBranchServiceRepository
 
     // 👇 متد جدید برای گرفتن با Include (برای DTO)
     Task<BranchService?> GetWithDetailsAsync(long id, CancellationToken ct = default);
+
+
+    Task<IReadOnlyList<BranchService>> GetAvailableByBranchIdAsync(
+        long branchId,
+        DateOnly date,
+        CancellationToken cancellationToken = default);
 }

@@ -93,6 +93,11 @@ public partial class RegistrationWizardViewModel
 
             foreach (var organization in result.Items)
             {
+                // جلوگیری از اضافه‌شدن سازمان تکراری
+                if (WorkLocations.Organizations.Any(
+                    x => x.Id == organization.Id))
+                    continue;
+
                 organization.IsSelected =
                     WorkLocations.SelectedOrganizations.Any(
                         x => x.Id == organization.Id);
@@ -255,17 +260,82 @@ public partial class RegistrationWizardViewModel
         branch.PropertyChanged += OnBranchPropertyChanged;
     }
 
-    private void OnBranchPropertyChanged(
+    private async void OnBranchPropertyChanged(
         object? sender,
         PropertyChangedEventArgs e)
     {
-        if (e.PropertyName != nameof(BranchItemModel.IsSelected))
+        if (sender is not BranchItemModel branch)
             return;
 
-        if (sender is BranchItemModel branch)
+        if (e.PropertyName == nameof(BranchItemModel.IsSelected))
+        {
             SyncSelectedBranch(branch);
-    }
+            return;
+        }
 
+        if (e.PropertyName == nameof(BranchItemModel.IsExpanded))
+        {
+            if (branch.IsExpanded &&
+                branch.IsSelected &&
+                !branch.AreServicesLoaded &&
+                !branch.IsLoadingServices)
+            {
+                await LoadBranchServicesAsync(branch);
+            }
+        }
+    }
+    private async Task LoadBranchServicesAsync(
+    BranchItemModel branch)
+    {
+        try
+        {
+            branch.IsLoadingServices = true;
+
+            var response =
+                await _branchServiceApiService.GetServicesByBranchAsync(
+                    branch.Id);
+
+            if (!response.IsSuccess || response.Payload is null)
+            {
+                ValidationMessage =
+                    response.Message ?? "دریافت خدمات شعبه با خطا مواجه شد.";
+
+                return;
+            }
+
+            branch.AvailableServices.Clear();
+
+            foreach (var item in response.Payload.Items)
+            {
+                var service = new BranchServiceItemModel
+                {
+                    Id = item.Id,
+                    BranchId = item.BranchId,
+                    ServiceTitle = item.ServiceTitle,
+                    Price = item.Price,
+                    Duration = item.Duration,
+                    Description = item.Description,
+
+                    IsSelected =
+                        branch.ServiceSelection.SelectedBranchServiceIds
+                            .Contains(item.Id)
+                };
+
+                branch.AvailableServices.Add(service);
+            }
+
+            branch.AreServicesLoaded = true;
+        }
+        catch (Exception ex)
+        {
+            ValidationMessage =
+                $"خطا در دریافت خدمات شعبه: {ex.Message}";
+        }
+        finally
+        {
+            branch.IsLoadingServices = false;
+        }
+    }
     private void SyncSelectedBranch(BranchItemModel branch)
     {
         var selected = WorkLocations.SelectedBranches.FirstOrDefault(

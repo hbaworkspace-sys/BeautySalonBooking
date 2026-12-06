@@ -22,4 +22,9 @@ public interface IBranchServiceService
         UpdateBranchServiceRequest request, CancellationToken ct = default);
 
     Task<ApiResponse_New<bool>> DeleteAsync(long id, CancellationToken ct = default);
+
+
+    Task<ApiResponse_New<GetBranchServicesResponse>> GetAvailableByBranchIdAsync(
+    long branchId,
+    CancellationToken cancellationToken = default);
 }

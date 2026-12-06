@@ -1955,78 +1955,6 @@ namespace BeautySalonBooking.Infrastructure.Persistence.Migrations
                     b.ToTable("ORGANIZATION_REQUEST_DETAILS", "REQ");
                 });
 
-            modelBuilder.Entity("BeautySalonBooking.Domain.RequestAggregate.Entities.PersonRequestDetail", b =>
-                {
-                    b.Property<long>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("bigint");
-
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<long>("Id"));
-
-                    b.Property<string>("AdditionalInfo")
-                        .HasMaxLength(2000)
-                        .HasColumnType("nvarchar(2000)");
-
-                    b.Property<string>("Address")
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<string>("Biography")
-                        .HasMaxLength(2000)
-                        .HasColumnType("nvarchar(2000)");
-
-                    b.Property<string>("Certifications")
-                        .HasMaxLength(1000)
-                        .HasColumnType("nvarchar(1000)");
-
-                    b.Property<string>("CodePosti")
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<DateTime>("CreatedAt")
-                        .HasColumnType("datetime2");
-
-                    b.Property<long?>("CreatedBy")
-                        .HasColumnType("bigint");
-
-                    b.Property<int?>("ExperienceYears")
-                        .HasColumnType("int");
-
-                    b.Property<string>("Instagram")
-                        .HasMaxLength(100)
-                        .HasColumnType("nvarchar(100)");
-
-                    b.Property<bool>("IsActive")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("bit")
-                        .HasDefaultValue(true);
-
-                    b.Property<string>("LicenseNo")
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<long>("RequestId")
-                        .HasColumnType("bigint");
-
-                    b.Property<string>("Skills")
-                        .HasMaxLength(1000)
-                        .HasColumnType("nvarchar(1000)");
-
-                    b.Property<DateTime?>("UpdatedAt")
-                        .HasColumnType("datetime2");
-
-                    b.Property<long?>("UpdatedBy")
-                        .HasColumnType("bigint");
-
-                    b.Property<string>("Website")
-                        .HasMaxLength(100)
-                        .HasColumnType("nvarchar(100)");
-
-                    b.HasKey("Id");
-
-                    b.HasIndex("RequestId")
-                        .IsUnique();
-
-                    b.ToTable("PERSON_REQUEST_DETAILS", "REQ");
-                });
-
             modelBuilder.Entity("BeautySalonBooking.Domain.RequestAggregate.Entities.Request", b =>
                 {
                     b.Property<long>("Id")
@@ -2132,6 +2060,18 @@ namespace BeautySalonBooking.Infrastructure.Persistence.Migrations
                     b.Property<long>("RequestId")
                         .HasColumnType("bigint");
 
+                    b.Property<string>("ReviewDescription")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<byte>("ReviewStatus")
+                        .HasColumnType("tinyint");
+
+                    b.Property<DateTime?>("ReviewedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<long?>("ReviewedByUserId")
+                        .HasColumnType("bigint");
+
                     b.Property<byte>("Type")
                         .HasColumnType("tinyint");
 
@@ -2143,8 +2083,7 @@ namespace BeautySalonBooking.Infrastructure.Persistence.Migrations
 
                     b.HasKey("Id");
 
-                    b.HasIndex("RequestId", "Type")
-                        .IsUnique();
+                    b.HasIndex("RequestId", "Type");
 
                     b.ToTable("REQUEST_ATTACHMENTS", "REQ");
                 });
@@ -2603,6 +2542,216 @@ namespace BeautySalonBooking.Infrastructure.Persistence.Migrations
                         .IsUnique();
 
                     b.ToTable("REQUEST_TYPES", "REQ");
+                });
+
+            modelBuilder.Entity("BeautySalonBooking.Domain.RequestAggregate.Entities.ServiceProviderBranchRequest", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<long>("Id"));
+
+                    b.Property<long>("BranchId")
+                        .HasColumnType("bigint");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<long?>("CreatedBy")
+                        .HasColumnType("bigint");
+
+                    b.Property<bool>("IsActive")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bit")
+                        .HasDefaultValue(true);
+
+                    b.Property<long>("RequestId")
+                        .HasColumnType("bigint");
+
+                    b.Property<string>("ReviewDescription")
+                        .HasMaxLength(1000)
+                        .HasColumnType("nvarchar(1000)");
+
+                    b.Property<DateTime?>("ReviewedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<long?>("ReviewedByUserId")
+                        .HasColumnType("bigint");
+
+                    b.Property<int>("Status")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime?>("UpdatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<long?>("UpdatedBy")
+                        .HasColumnType("bigint");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("BranchId");
+
+                    b.HasIndex("ReviewedByUserId");
+
+                    b.HasIndex("RequestId", "BranchId")
+                        .IsUnique();
+
+                    b.ToTable("SERVICE_PROVIDER_BRANCH_REQUESTS", "REQ");
+                });
+
+            modelBuilder.Entity("BeautySalonBooking.Domain.RequestAggregate.Entities.ServiceProviderBranchRequestService", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<long>("Id"));
+
+                    b.Property<long>("BranchRequestId")
+                        .HasColumnType("bigint");
+
+                    b.Property<long>("BranchServiceId")
+                        .HasColumnType("bigint");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<long?>("CreatedBy")
+                        .HasColumnType("bigint");
+
+                    b.Property<bool>("IsActive")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bit")
+                        .HasDefaultValue(true);
+
+                    b.Property<DateTime?>("UpdatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<long?>("UpdatedBy")
+                        .HasColumnType("bigint");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("BranchServiceId");
+
+                    b.HasIndex("BranchRequestId", "BranchServiceId")
+                        .IsUnique();
+
+                    b.ToTable("SERVICE_PROVIDER_BRANCH_REQUEST_SERVICES", "REQ");
+                });
+
+            modelBuilder.Entity("BeautySalonBooking.Domain.RequestAggregate.Entities.ServiceProviderRequestDetail", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<long>("Id"));
+
+                    b.Property<string>("AdditionalInfo")
+                        .HasMaxLength(2000)
+                        .HasColumnType("nvarchar(2000)");
+
+                    b.Property<string>("Biography")
+                        .HasMaxLength(2000)
+                        .HasColumnType("nvarchar(2000)");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<long?>("CreatedBy")
+                        .HasColumnType("bigint");
+
+                    b.Property<string>("DisplayName")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.Property<int?>("ExperienceYears")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Instagram")
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.Property<bool>("IsActive")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bit")
+                        .HasDefaultValue(true);
+
+                    b.Property<long>("RequestId")
+                        .HasColumnType("bigint");
+
+                    b.Property<DateTime?>("UpdatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<long?>("UpdatedBy")
+                        .HasColumnType("bigint");
+
+                    b.Property<string>("Website")
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("RequestId")
+                        .IsUnique();
+
+                    b.ToTable("SERVICE_PROVIDER_REQUEST_DETAILS", "REQ");
+                });
+
+            modelBuilder.Entity("BeautySalonBooking.Domain.RequestAggregate.Entities.ServiceProviderRequestSkill", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<long>("Id"));
+
+                    b.Property<int>("CategoryId")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<long?>("CreatedBy")
+                        .HasColumnType("bigint");
+
+                    b.Property<bool>("IsActive")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bit")
+                        .HasDefaultValue(true);
+
+                    b.Property<string>("ReviewDescription")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<byte>("ReviewStatus")
+                        .HasColumnType("tinyint");
+
+                    b.Property<DateTime?>("ReviewedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<long?>("ReviewedByUserId")
+                        .HasColumnType("bigint");
+
+                    b.Property<long>("ServiceProviderRequestDetailId")
+                        .HasColumnType("bigint");
+
+                    b.Property<DateTime?>("UpdatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<long?>("UpdatedBy")
+                        .HasColumnType("bigint");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("CategoryId");
+
+                    b.HasIndex("ServiceProviderRequestDetailId", "CategoryId")
+                        .IsUnique();
+
+                    b.ToTable("SERVICE_PROVIDER_REQUEST_SKILLS", "REQ");
                 });
 
             modelBuilder.Entity("BeautySalonBooking.Domain.SchedulingAggregate.Entities.BranchHoliday", b =>
@@ -3130,6 +3279,177 @@ namespace BeautySalonBooking.Infrastructure.Persistence.Migrations
                     b.ToTable("SERVICE_MEDIAS", "GT");
                 });
 
+            modelBuilder.Entity("BeautySalonBooking.Domain.ServiceProviderAggregate.Entities.ServiceProviderCertificate", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<long>("Id"));
+
+                    b.Property<byte[]>("Content")
+                        .IsRequired()
+                        .HasColumnType("varbinary(max)");
+
+                    b.Property<string>("ContentType")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<long?>("CreatedBy")
+                        .HasColumnType("bigint");
+
+                    b.Property<string>("FileName")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.Property<long>("FileSize")
+                        .HasColumnType("bigint");
+
+                    b.Property<bool>("IsActive")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bit")
+                        .HasDefaultValue(true);
+
+                    b.Property<long>("ServiceProviderProfileId")
+                        .HasColumnType("bigint");
+
+                    b.Property<long>("SourceRequestAttachmentId")
+                        .HasColumnType("bigint");
+
+                    b.Property<DateTime?>("UpdatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<long?>("UpdatedBy")
+                        .HasColumnType("bigint");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ServiceProviderProfileId");
+
+                    b.HasIndex("SourceRequestAttachmentId")
+                        .IsUnique();
+
+                    b.ToTable("SERVICE_PROVIDER_CERTIFICATES", "GT");
+                });
+
+            modelBuilder.Entity("BeautySalonBooking.Domain.ServiceProviderAggregate.Entities.ServiceProviderProfile", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<long>("Id"));
+
+                    b.Property<string>("AdditionalInfo")
+                        .HasMaxLength(2000)
+                        .HasColumnType("nvarchar(2000)");
+
+                    b.Property<string>("Biography")
+                        .HasMaxLength(2000)
+                        .HasColumnType("nvarchar(2000)");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<long?>("CreatedBy")
+                        .HasColumnType("bigint");
+
+                    b.Property<string>("DisplayName")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.Property<int?>("ExperienceYears")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Instagram")
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.Property<bool>("IsActive")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bit")
+                        .HasDefaultValue(true);
+
+                    b.Property<long>("SourceRequestId")
+                        .HasColumnType("bigint");
+
+                    b.Property<DateTime?>("UpdatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<long?>("UpdatedBy")
+                        .HasColumnType("bigint");
+
+                    b.Property<long>("UserId")
+                        .HasColumnType("bigint");
+
+                    b.Property<string>("Website")
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("SourceRequestId")
+                        .IsUnique();
+
+                    b.HasIndex("UserId")
+                        .IsUnique();
+
+                    b.ToTable("SERVICE_PROVIDER_PROFILES", "GT");
+                });
+
+            modelBuilder.Entity("BeautySalonBooking.Domain.ServiceProviderAggregate.Entities.ServiceProviderSkill", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<long>("Id"));
+
+                    b.Property<int>("CategoryId")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<long?>("CreatedBy")
+                        .HasColumnType("bigint");
+
+                    b.Property<bool>("IsActive")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bit")
+                        .HasDefaultValue(true);
+
+                    b.Property<long>("ServiceProviderProfileId")
+                        .HasColumnType("bigint");
+
+                    b.Property<long>("SourceRequestSkillId")
+                        .HasColumnType("bigint");
+
+                    b.Property<DateTime?>("UpdatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<long?>("UpdatedBy")
+                        .HasColumnType("bigint");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("CategoryId");
+
+                    b.HasIndex("SourceRequestSkillId")
+                        .IsUnique();
+
+                    b.HasIndex("ServiceProviderProfileId", "CategoryId")
+                        .IsUnique();
+
+                    b.ToTable("SERVICE_PROVIDER_SKILLS", "GT");
+                });
+
             modelBuilder.Entity("BeautySalonBooking.Domain.AppointmentAggregate.Entities.Appointment", b =>
                 {
                     b.HasOne("BeautySalonBooking.Domain.BranchAggregate.Entities.BranchMemberService", "BranchMemberService")
@@ -3551,17 +3871,6 @@ namespace BeautySalonBooking.Infrastructure.Persistence.Migrations
                     b.Navigation("Request");
                 });
 
-            modelBuilder.Entity("BeautySalonBooking.Domain.RequestAggregate.Entities.PersonRequestDetail", b =>
-                {
-                    b.HasOne("BeautySalonBooking.Domain.RequestAggregate.Entities.Request", "Request")
-                        .WithOne("PersonRequestData")
-                        .HasForeignKey("BeautySalonBooking.Domain.RequestAggregate.Entities.PersonRequestDetail", "RequestId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.Navigation("Request");
-                });
-
             modelBuilder.Entity("BeautySalonBooking.Domain.RequestAggregate.Entities.Request", b =>
                 {
                     b.HasOne("BeautySalonBooking.Domain.RequestAggregate.Entities.RequestType", "RequestType")
@@ -3707,6 +4016,81 @@ namespace BeautySalonBooking.Infrastructure.Persistence.Migrations
                     b.Navigation("RequestType");
                 });
 
+            modelBuilder.Entity("BeautySalonBooking.Domain.RequestAggregate.Entities.ServiceProviderBranchRequest", b =>
+                {
+                    b.HasOne("BeautySalonBooking.Domain.BranchAggregate.Entities.Branch", "Branch")
+                        .WithMany()
+                        .HasForeignKey("BranchId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("BeautySalonBooking.Domain.RequestAggregate.Entities.Request", "Request")
+                        .WithMany("ServiceProviderBranchRequests")
+                        .HasForeignKey("RequestId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("BeautySalonBooking.Domain.Identity.UserAggregate.Entities.User", "Reviewer")
+                        .WithMany()
+                        .HasForeignKey("ReviewedByUserId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.Navigation("Branch");
+
+                    b.Navigation("Request");
+
+                    b.Navigation("Reviewer");
+                });
+
+            modelBuilder.Entity("BeautySalonBooking.Domain.RequestAggregate.Entities.ServiceProviderBranchRequestService", b =>
+                {
+                    b.HasOne("BeautySalonBooking.Domain.RequestAggregate.Entities.ServiceProviderBranchRequest", "BranchRequest")
+                        .WithMany("Services")
+                        .HasForeignKey("BranchRequestId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("BeautySalonBooking.Domain.BranchAggregate.Entities.BranchService", "BranchService")
+                        .WithMany()
+                        .HasForeignKey("BranchServiceId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("BranchRequest");
+
+                    b.Navigation("BranchService");
+                });
+
+            modelBuilder.Entity("BeautySalonBooking.Domain.RequestAggregate.Entities.ServiceProviderRequestDetail", b =>
+                {
+                    b.HasOne("BeautySalonBooking.Domain.RequestAggregate.Entities.Request", "Request")
+                        .WithOne("ServiceProviderRequestDetail")
+                        .HasForeignKey("BeautySalonBooking.Domain.RequestAggregate.Entities.ServiceProviderRequestDetail", "RequestId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Request");
+                });
+
+            modelBuilder.Entity("BeautySalonBooking.Domain.RequestAggregate.Entities.ServiceProviderRequestSkill", b =>
+                {
+                    b.HasOne("BeautySalonBooking.Domain.CategoryAggregate.Entities.Category", "Category")
+                        .WithMany()
+                        .HasForeignKey("CategoryId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("BeautySalonBooking.Domain.RequestAggregate.Entities.ServiceProviderRequestDetail", "RequestDetail")
+                        .WithMany("Skills")
+                        .HasForeignKey("ServiceProviderRequestDetailId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Category");
+
+                    b.Navigation("RequestDetail");
+                });
+
             modelBuilder.Entity("BeautySalonBooking.Domain.SchedulingAggregate.Entities.BranchHoliday", b =>
                 {
                     b.HasOne("BeautySalonBooking.Domain.BranchAggregate.Entities.Branch", "Branch")
@@ -3806,6 +4190,47 @@ namespace BeautySalonBooking.Infrastructure.Persistence.Migrations
                     b.Navigation("Service");
                 });
 
+            modelBuilder.Entity("BeautySalonBooking.Domain.ServiceProviderAggregate.Entities.ServiceProviderCertificate", b =>
+                {
+                    b.HasOne("BeautySalonBooking.Domain.ServiceProviderAggregate.Entities.ServiceProviderProfile", "Profile")
+                        .WithMany("Certificates")
+                        .HasForeignKey("ServiceProviderProfileId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Profile");
+                });
+
+            modelBuilder.Entity("BeautySalonBooking.Domain.ServiceProviderAggregate.Entities.ServiceProviderProfile", b =>
+                {
+                    b.HasOne("BeautySalonBooking.Domain.Identity.UserAggregate.Entities.User", "User")
+                        .WithOne("ServiceProviderProfile")
+                        .HasForeignKey("BeautySalonBooking.Domain.ServiceProviderAggregate.Entities.ServiceProviderProfile", "UserId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("User");
+                });
+
+            modelBuilder.Entity("BeautySalonBooking.Domain.ServiceProviderAggregate.Entities.ServiceProviderSkill", b =>
+                {
+                    b.HasOne("BeautySalonBooking.Domain.CategoryAggregate.Entities.Category", "Category")
+                        .WithMany()
+                        .HasForeignKey("CategoryId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("BeautySalonBooking.Domain.ServiceProviderAggregate.Entities.ServiceProviderProfile", "Profile")
+                        .WithMany("Skills")
+                        .HasForeignKey("ServiceProviderProfileId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Category");
+
+                    b.Navigation("Profile");
+                });
+
             modelBuilder.Entity("BeautySalonBooking.Domain.BranchAggregate.Entities.Branch", b =>
                 {
                     b.Navigation("Contents");
@@ -3869,6 +4294,8 @@ namespace BeautySalonBooking.Infrastructure.Persistence.Migrations
 
                     b.Navigation("OrganizationOwners");
 
+                    b.Navigation("ServiceProviderProfile");
+
                     b.Navigation("UserRole")
                         .IsRequired();
                 });
@@ -3909,7 +4336,9 @@ namespace BeautySalonBooking.Infrastructure.Persistence.Migrations
 
                     b.Navigation("OrganizationRequestData");
 
-                    b.Navigation("PersonRequestData");
+                    b.Navigation("ServiceProviderBranchRequests");
+
+                    b.Navigation("ServiceProviderRequestDetail");
                 });
 
             modelBuilder.Entity("BeautySalonBooking.Domain.RequestAggregate.Entities.RequestField", b =>
@@ -3931,6 +4360,16 @@ namespace BeautySalonBooking.Infrastructure.Persistence.Migrations
                     b.Navigation("RequiredDocuments");
                 });
 
+            modelBuilder.Entity("BeautySalonBooking.Domain.RequestAggregate.Entities.ServiceProviderBranchRequest", b =>
+                {
+                    b.Navigation("Services");
+                });
+
+            modelBuilder.Entity("BeautySalonBooking.Domain.RequestAggregate.Entities.ServiceProviderRequestDetail", b =>
+                {
+                    b.Navigation("Skills");
+                });
+
             modelBuilder.Entity("BeautySalonBooking.Domain.SchedulingAggregate.Entities.BranchMemberSchedule", b =>
                 {
                     b.Navigation("Exceptions");
@@ -3950,6 +4389,13 @@ namespace BeautySalonBooking.Infrastructure.Persistence.Migrations
                     b.Navigation("BranchServices");
 
                     b.Navigation("Media");
+                });
+
+            modelBuilder.Entity("BeautySalonBooking.Domain.ServiceProviderAggregate.Entities.ServiceProviderProfile", b =>
+                {
+                    b.Navigation("Certificates");
+
+                    b.Navigation("Skills");
                 });
 #pragma warning restore 612, 618
         }

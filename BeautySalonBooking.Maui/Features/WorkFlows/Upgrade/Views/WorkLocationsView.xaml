@@ -23,7 +23,10 @@
 
             <Label FontAttributes="Bold" Text="انتخاب سازمان و شعبه" />
 
-            <SearchBar Placeholder="نام سازمان مورد نظر را جستجو کنید..." Text="{Binding WorkLocations.SearchText}" />
+            <SearchBar
+                FontFamily="Sans"
+                Placeholder="نام سازمان مورد نظر را جستجو کنید..."
+                Text="{Binding WorkLocations.SearchText}" />
 
             <CollectionView ItemsSource="{Binding WorkLocations.Organizations}" SelectionMode="None">
 
@@ -147,7 +150,6 @@
 
                         <card:BranchCardView
                             Margin="0,0,0,10"
-                            AvailableCategories="{Binding Source={x:Reference Root}, Path=BindingContext.AvailableCategories}"
                             Branch="{Binding .}"
                             SelectionOnly="False" />
 

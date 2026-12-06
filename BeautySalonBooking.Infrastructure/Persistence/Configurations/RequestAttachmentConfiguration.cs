@@ -40,7 +40,6 @@ public sealed class RequestAttachmentConfiguration
         {
             x.RequestId,
             x.Type
-        })
-            .IsUnique();
+        });
     }
 }
