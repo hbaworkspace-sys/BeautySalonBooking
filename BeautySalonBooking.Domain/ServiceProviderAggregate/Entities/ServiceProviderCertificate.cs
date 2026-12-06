@@ -45,4 +45,6 @@ public class ServiceProviderCertificate : AuditableEntity<long>
         Content = content;
         FileSize = content.LongLength;
     }
+
+    public void SetServiceProviderProfileId(long profileId) => ServiceProviderProfileId = profileId;
 }

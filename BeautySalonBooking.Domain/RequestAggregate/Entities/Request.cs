@@ -25,6 +25,9 @@ public class Request : AuditableEntity<long>
     private readonly List<RequestDocument> _documents = new();
     public IReadOnlyCollection<RequestDocument> Documents => _documents;
 
+    //private readonly List<ServiceProviderRequestDetail> _serviceProviderRequestDetail = new();
+    //public IReadOnlyCollection<ServiceProviderRequestDetail> ServiceProviderRequestDetails => _serviceProviderRequestDetail;
+
     private readonly List<RequestHistory> _histories = new();
     public IReadOnlyCollection<RequestHistory> Histories => _histories;
 

@@ -109,6 +109,27 @@ public class RequestsController : ControllerBase
         }
     }
 
+    [HttpPost("ApproveServiceProviderRequestAsync")]
+    public async Task<IActionResult> ApproveServiceProviderRequestAsync(
+      [FromBody] ApproveOrganizationUpgradeRequest dto, CancellationToken ct)
+    {
+        try
+        {
+            await _service.ApproveServiceProviderRequestAsync(dto, ct);
+            return Ok(ApiResponse.SuccessResponse("درخواست تایید و سازمان و شعبه ایجاد شد."));
+        }
+        catch (UnauthorizedAccessException ex)
+        {
+            return Unauthorized(ApiResponse.FailureResponse(ex.Message, 401));
+        }
+        catch (Exception ex)
+        {
+            var deepest = ex.InnerException?.InnerException?.Message
+                          ?? ex.InnerException?.Message
+                          ?? ex.Message;
+            return BadRequest(ApiResponse.FailureResponse(deepest));
+        }
+    }
 
     [HttpGet("organization-upgrade/status")]
     public async Task<IActionResult> GetOrganizationUpgradeStatus(
@@ -197,5 +218,18 @@ public class RequestsController : ControllerBase
                 ApiResponse_New<ServiceProviderUpgradeStatusDto>
                     .FailureResponse(ex.Message));
         }
+    }
+
+    [HttpGet("by-branch/{branchId}")]
+    public async Task<IActionResult> GetByBranchId(long branchId, CancellationToken ct)
+    {
+        var result = await _service.GetByBranchIdAsync(branchId, ct);
+        return Ok(result);
+    }
+    [HttpPost("approveServiceProviderBranchAsync")]
+    public async Task<IActionResult> ApproveServiceProviderBranchAsync([FromBody] ApproveServiceProviderBranchRequestDto dto, CancellationToken ct)
+    {
+        var result = await _service.ApproveServiceProviderBranchAsync(dto, ct);
+        return result.IsSuccess ? Ok(result) : BadRequest(result);
     }
 }

@@ -9,10 +9,12 @@ using BeautySalonBooking.Domain.Identity.AuthenticationAggregate.Repositories;
 using BeautySalonBooking.Domain.OrganizationAggregate.Repositories;
 using BeautySalonBooking.Domain.PersonAggregate.Repositories;
 using BeautySalonBooking.Domain.Repositories;
+using BeautySalonBooking.Domain.RequestAggregate.Repositories;
 using BeautySalonBooking.Domain.SchedulingAggregate.Queries;
 using BeautySalonBooking.Domain.SchedulingAggregate.Repositories;
 using BeautySalonBooking.Domain.ServiceAggregate.Entities;
 using BeautySalonBooking.Domain.ServiceAggregate.Repositories;
+using BeautySalonBooking.Domain.ServiceProviderAggregate.Repositories;
 using BeautySalonBooking.Infrastructure.Persistence.Queries;
 using BeautySalonBooking.Infrastructure.Persistence.Repositories;
 using BeautySalonBooking.Infrastructure.Persistence.Repositories.Identity;
@@ -51,6 +53,8 @@ public static class DependencyInjection
         services.AddScoped<IScheduleExceptionRepository, ScheduleExceptionRepository>();
         services.AddScoped<ITimeOffRepository, TimeOffRepository>();
         services.AddScoped<IRegionRepository, RegionRepository>();
+        services.AddScoped<IServiceProviderProfileRepository, ServiceProviderProfileRepository>();
+        services.AddScoped<IServiceProviderBranchRequestRepository, ServiceProviderBranchRequestRepository>();
 
 
 

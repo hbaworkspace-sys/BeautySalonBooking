@@ -1,5 +1,6 @@
 ﻿using BeautySalonBooking.Application.Authentication.Interfaces;
 using BeautySalonBooking.Application.Request.Interfaces;
+using BeautySalonBooking.Contracts.Common;
 using BeautySalonBooking.Contracts.Request.Dtos;
 using BeautySalonBooking.Contracts.Request.OrganizationUpgrade;
 using BeautySalonBooking.Contracts.Request.Requests;
@@ -26,8 +27,12 @@ using BeautySalonBooking.Domain.RequestAggregate.Entities;
 using BeautySalonBooking.Domain.RequestAggregate.Enums;
 using BeautySalonBooking.Domain.RequestAggregate.Repositories;
 using BeautySalonBooking.Domain.ServiceProviderAggregate.Entities;
+using BeautySalonBooking.Domain.ServiceProviderAggregate.Repositories;
+using BeautySalonBooking.Infrastructure.Persistence.Repositories;
 using Microsoft.EntityFrameworkCore;
+using System;
 using System.Globalization;
+using System.IO.Enumeration;
 using BranchEntity = BeautySalonBooking.Domain.BranchAggregate.Entities.Branch;
 using ContractOrganizationType = BeautySalonBooking.Contracts.Branch.BranchService.Enums.OrganizationType;
 using ContractRequestHistoryAction = BeautySalonBooking.Contracts.Common.Enums.RequestHistoryAction;
@@ -65,6 +70,10 @@ public sealed class RequestService : IRequestService
     private readonly IUnitOfWork _unitOfWork;
     private readonly ICategoryRepository _categoryRepository;
     private readonly IBranchServiceRepository _branchServiceRepository;
+    private readonly IServiceProviderProfileRepository _profileRepository;
+    private readonly IServiceProviderBranchRequestRepository _branchRequestRepository;
+    private readonly IBranchMemberServiceRepository _branchMemberServiceRepository;
+
     private readonly IRepository<ServiceProviderProfile, long>
     _serviceProviderProfileRepository;
     public RequestService(
@@ -76,6 +85,7 @@ public sealed class RequestService : IRequestService
         IOrganizationDetailRepository organizationDetailRepository,
         IBranchRepository branchRepository,
         IBranchMemberRepository branchMemberRepository,
+        IServiceProviderBranchRequestRepository branchRequestRepository,
         IBranchRoleRepository branchRoleRepository,
         IPersonRepository personRepository,
         IRegionRepository regionRepository,
@@ -85,6 +95,8 @@ public sealed class RequestService : IRequestService
         IUnitOfWork unitOfWork,
         ICategoryRepository categoryRepository,
         IBranchServiceRepository branchServiceRepository,
+        IServiceProviderProfileRepository profileRepository,
+         IBranchMemberServiceRepository branchMemberServiceRepository,
         IRepository<ServiceProviderProfile, long> serviceProviderProfileRepository)
     {
         _requestRepository = requestRepository;
@@ -104,7 +116,10 @@ public sealed class RequestService : IRequestService
         _unitOfWork = unitOfWork;
         _categoryRepository = categoryRepository;
         _branchServiceRepository = branchServiceRepository;
+        _profileRepository = profileRepository;
         _serviceProviderProfileRepository = serviceProviderProfileRepository;
+        _branchRequestRepository = branchRequestRepository;
+        _branchMemberServiceRepository = branchMemberServiceRepository;
     }
 
     public async Task ChangeStatusAsync(ChangeRequestStatusDto dto, CancellationToken ct = default)
@@ -320,7 +335,131 @@ public sealed class RequestService : IRequestService
             throw;
         }
     }
+    public async Task ApproveServiceProviderRequestAsync(
+    ApproveOrganizationUpgradeRequest dto,
+    CancellationToken ct = default)
+    {
+        ArgumentNullException.ThrowIfNull(dto);
 
+        var reviewerUserId = GetCurrentUserId();
+
+        await _unitOfWork.BeginTransactionAsync(ct);
+        try
+        {
+            // 1. دریافت درخواست به همراه تمام جزئیات
+            var request = await _requestRepository.GetByIdWithIncludesAsync(
+                dto.RequestId,
+                ct,
+                x => x.ServiceProviderRequestDetail,
+                x => x.Documents,
+                x => x.Attachments)
+                ?? throw new InvalidOperationException("درخواست یافت نشد.");
+
+            if (request.Status == RequestStatus.Approved)
+                throw new InvalidOperationException("این درخواست قبلاً تأیید شده است.");
+
+            if (request.ServiceProviderRequestDetail is null)
+                throw new InvalidOperationException("اطلاعات متخصص در درخواست ثبت نشده است.");
+
+            // 2. دریافت کاربر ثبت‌کننده درخواست
+            var user = await _userRepository.GetUserWithFullDetailsAsync(request.UserId, ct)
+                ?? throw new InvalidOperationException("کاربر ثبت‌کننده درخواست یافت نشد.");
+
+            if (user.Person is null)
+                throw new InvalidOperationException("اطلاعات شخصی کاربر یافت نشد.");
+
+            var providerUser = User.CreateCustomerUser(
+              user.Person,
+              AuthenticationMode.Sms,
+              user.PhoneNumbers.FirstOrDefault().Number);
+
+            await _userRepository.AddAsync(providerUser, ct);
+            await _unitOfWork.SaveChangesAsync(ct);
+
+            // 3. تغییر نقش کاربر به ServiceProvider
+            var serviceProviderRole = await _roleRepository
+                .GetByCodeAsync(RoleCode.ServiceProvider, ct) // یا RoleCode.ServiceProvider
+                ?? throw new InvalidOperationException("نقش آرایشگر (ServiceProvider) در سیستم تعریف نشده است.");
+
+            var userRole = UserRole.Create(providerUser, serviceProviderRole);
+            await _userRoleRepository.AddAsync(userRole, ct);
+
+            //var userRole = await _userRoleRepository.GetByUserIdAsync(user.Id, ct);
+            //if (userRole == null)
+            //{
+            //    userRole = UserRole.Create(user, serviceProviderRole);
+            //    await _userRoleRepository.AddAsync(userRole, ct);
+            //}
+            //else
+            //{
+            //    userRole.ChangeRole(serviceProviderRole.Id);
+            //    _userRoleRepository.Update(userRole);
+            //}
+
+            // 4. ساخت پروفایل آرایشگر (ServiceProviderProfile)
+            var profile = new ServiceProviderProfile(
+                userId: user.Id,
+                sourceRequestId: request.Id,
+                displayName: request.ServiceProviderRequestDetail.DisplayName ?? $"{user.Person.FirstName} {user.Person.LastName}",
+                biography: request.ServiceProviderRequestDetail.Biography,
+                experienceYears: request.ServiceProviderRequestDetail.ExperienceYears,
+                instagram: request.ServiceProviderRequestDetail.Instagram,
+                website: request.ServiceProviderRequestDetail.Website,
+                additionalInfo: request.ServiceProviderRequestDetail.AdditionalInfo
+            );
+
+            // 4.1. اضافه کردن مهارت‌ها (اگر در درخواست وجود دارند)
+            if (request.ServiceProviderRequestDetail.Skills != null)
+            {
+                foreach (var skill in request.ServiceProviderRequestDetail.Skills)
+                {
+                    var providerSkill = new ServiceProviderSkill(skill.CategoryId, skill.Id);
+                    profile.AddSkill(providerSkill);
+                }
+            }
+
+            await _profileRepository.AddAsync(profile, ct);
+            await _unitOfWork.SaveChangesAsync(ct); // ذخیره برای گرفتن Id پروفایل
+                                                    // 5. انتقال مدارک (RequestDocument) به UserMedia
+            foreach (var doc in request.Documents)
+            {
+                user.AddMedia(new UserMedia(
+                   fileName: doc.FileName,
+                    contentType: doc.ContentType,
+                    content: doc.Content,
+                    type: MediaType.License, // یا MediaType.Certificate
+                    displayOrder: 0));
+            }
+
+
+
+            // 6. انتقال پیوست‌ها (RequestAttachment) با نوع 3 به ServiceProviderCertificate
+            foreach (var attachment in request.Attachments.Where(x => (int)x.Type == 3))
+            {
+                var certificate = new ServiceProviderCertificate(
+                    sourceRequestAttachmentId: attachment.Id,
+                    fileName: attachment.FileName,
+                    contentType: attachment.ContentType,
+                    content: attachment.Content);
+
+                certificate.SetServiceProviderProfileId(profile.Id);
+                profile.AddCertificate(certificate);
+            }
+
+            // 7. تغییر وضعیت درخواست به Approved
+            request.Approve(reviewerUserId, dto.ReviewDescription);
+            _requestRepository.Update(request);
+
+            // 8. ذخیره نهایی و Commit
+            await _unitOfWork.SaveChangesAsync(ct);
+            await _unitOfWork.CommitAsync(ct);
+        }
+        catch
+        {
+            await _unitOfWork.RollbackAsync(ct);
+            throw;
+        }
+    }
     public async Task ApproveOrganizationUpgradeRequestAsync(
         ApproveOrganizationUpgradeRequest dto,
         CancellationToken ct = default)
@@ -1012,5 +1151,101 @@ public sealed class RequestService : IRequestService
         };
     }
 
+    public async Task<ApiResponse_New<List<ServiceProviderBranchRequestListDto>>> GetByBranchIdAsync(
+    long branchId,
+       CancellationToken ct = default)
+    {
+        var requests = await
+            _requestRepository.GetByBranchIdWithDetailsAsync(branchId, ct);
+
+        var result = requests.Select(x => new ServiceProviderBranchRequestListDto
+        {
+            RequestId = x.RequestId,
+            TrackingCode = x.Request.TrackingCode,
+            PersonFullName = $"{x.Request.User.Person.FirstName} {x.Request.User.Person.LastName}",
+            DisplayName = x.Request.ServiceProviderRequestDetail?.DisplayName,
+            Status = x.Status.ToString(),
+            SubmittedAt = x.Request.SubmittedAt,
+            SelectedServices = x.Services.Select(s => new SelectedBranchServiceDto
+            {
+                BranchServiceId = s.BranchServiceId,
+                ServiceProviderBranchRequestId = s.BranchRequestId,
+                ServiceTitle = s.BranchService?.Service?.Title ?? "نامشخص",
+                Price = s.BranchService?.Price ?? 0,
+                Duration = s.BranchService?.Duration ?? TimeSpan.Zero
+            }).ToList()
+        }).ToList();
+
+        return new ApiResponse_New<List<ServiceProviderBranchRequestListDto>>
+        {
+            IsSuccess = true,
+            Code = 200,
+            Payload = result
+        };
+    }
+
+
+    public async Task<ApiResponse_New<bool>> ApproveServiceProviderBranchAsync(ApproveServiceProviderBranchRequestDto dto, CancellationToken ct = default)
+    {
+        var currentUserId = _currentUserService.GetCurrentUserId();
+        if (!currentUserId.HasValue)
+            return new ApiResponse_New<bool> { IsSuccess = false, Code = 401, Message = "کاربر لاگین نکرده است." };
+
+        await _unitOfWork.BeginTransactionAsync(ct);
+        try
+        {
+            // 1. دریافت درخواست به همراه جزئیات
+            var branchRequest = await _requestRepository.GetWithDetailsAsync(dto.BranchRequestId, ct)
+                ?? throw new InvalidOperationException("درخواست عضویت یافت نشد.");
+
+            if (branchRequest.Status != Domain.RequestAggregate.Enums.ServiceProviderBranchRequestStatus.Pending)
+                throw new InvalidOperationException("این درخواست قبلاً بررسی شده است.");
+
+            // 2. پیدا کردن نقش عضو (مثلاً "STAFF" یا "SERVICE_PROVIDER")
+            var memberRole = await _branchRoleRepository.GetByCodeAsync("SERVICE_PROVIDER", ct)
+                ?? throw new InvalidOperationException("نقش عضو شعبه در سیستم تعریف نشده است.");
+
+            // 3. ثبت شخص به عنوان عضو شعبه
+            var branchMember = new BranchMember(
+                branchId: branchRequest.BranchId,
+                personId: branchRequest.Request.User.PersonId,
+                branchRoleId: memberRole.Id,
+                startDate: DateOnly.FromDateTime(DateTime.UtcNow));
+
+            await _branchMemberRepository.AddAsync(branchMember, ct);
+            await _unitOfWork.SaveChangesAsync(ct); // ذخیره برای گرفتن Id
+
+            // 4. ثبت سرویس‌های انتخاب شده برای این عضو
+            foreach (var service in branchRequest.Services)
+            {
+                var memberService = new BranchMemberService(
+                    branchServiceId: service.BranchServiceId,
+                    price: service.BranchService.Price,
+                    duration: service.BranchService.Duration);
+
+                memberService.SetBranchMemberId(branchMember.Id);
+                await _branchMemberServiceRepository.AddAsync(memberService, ct);
+            }
+
+            // 5. تغییر وضعیت درخواست به Approved
+            branchRequest.Approve(currentUserId.Value, dto.ReviewDescription);
+
+            await _unitOfWork.SaveChangesAsync(ct);
+            await _unitOfWork.CommitAsync(ct);
+
+            return new ApiResponse_New<bool>
+            {
+                IsSuccess = true,
+                Code = 200,
+                Message = "درخواست تایید و عضو به شعبه اضافه شد.",
+                Payload = true
+            };
+        }
+        catch
+        {
+            await _unitOfWork.RollbackAsync(ct);
+            throw;
+        }
+    }
 
 }

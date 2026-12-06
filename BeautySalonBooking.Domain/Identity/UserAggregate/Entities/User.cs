@@ -249,4 +249,6 @@ public class User : AuditableSoftDeleteEntity<long>
         LockoutEnd = null;
         LastFailedLoginAt = null;
     }
+
+    public void AddMedia(UserMedia media) => Media.Add(media);
 }
