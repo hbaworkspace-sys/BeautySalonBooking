@@ -50,7 +50,10 @@ public partial class UpgradeAccountViewModel : ObservableObject
         "ساخت پروفایل حرفه‌ای";
 
     public bool CanSelectServiceProvider =>
-    !IsLoading;
+        !IsLoading && !HasServiceProviderProfile;
+
+    public double ServiceProviderCardOpacity =>
+        HasServiceProviderProfile ? 0.5 : 1;
 
     private ServiceProviderUpgradeStatusDto?
         _serviceProviderStatus;
@@ -65,7 +68,11 @@ public partial class UpgradeAccountViewModel : ObservableObject
         OnPropertyChanged(nameof(CanSelectOrganization));
         OnPropertyChanged(nameof(CanSelectServiceProvider));
     }
-
+    partial void OnHasServiceProviderProfileChanged(bool value)
+    {
+        OnPropertyChanged(nameof(CanSelectServiceProvider));
+        OnPropertyChanged(nameof(ServiceProviderCardOpacity));
+    }
     partial void OnHasOrganizationChanged(bool value)
     {
         OnPropertyChanged(nameof(CanSelectOrganization));
@@ -75,6 +82,7 @@ public partial class UpgradeAccountViewModel : ObservableObject
     public async Task InitializeAsync()
     {
         await LoadOrganizationStatusAsync();
+        await LoadServiceProviderStatusAsync();
     }
 
     private async Task LoadOrganizationStatusAsync()
@@ -230,7 +238,7 @@ public partial class UpgradeAccountViewModel : ObservableObject
 
             ServiceProviderButtonText =
                 HasServiceProviderProfile
-                    ? "مشاهده وضعیت حساب"
+                    ? "حساب متخصص شما تأیید شده است"
                     : HasServiceProviderRequest
                         ? "مشاهده وضعیت درخواست"
                         : "ساخت پروفایل حرفه‌ای";

@@ -20,7 +20,6 @@ using BeautySalonBooking.Domain.Identity.UserAggregate.Entities;
 using BeautySalonBooking.Domain.Identity.UserAggregate.Enums;
 using BeautySalonBooking.Domain.OrganizationAggregate.Entities;
 using BeautySalonBooking.Domain.OrganizationAggregate.Repositories;
-using BeautySalonBooking.Domain.PersonAggregate.Entities;
 using BeautySalonBooking.Domain.PersonAggregate.Repositories;
 using BeautySalonBooking.Domain.Repositories;
 using BeautySalonBooking.Domain.RequestAggregate.Entities;
@@ -28,11 +27,8 @@ using BeautySalonBooking.Domain.RequestAggregate.Enums;
 using BeautySalonBooking.Domain.RequestAggregate.Repositories;
 using BeautySalonBooking.Domain.ServiceProviderAggregate.Entities;
 using BeautySalonBooking.Domain.ServiceProviderAggregate.Repositories;
-using BeautySalonBooking.Infrastructure.Persistence.Repositories;
 using Microsoft.EntityFrameworkCore;
-using System;
 using System.Globalization;
-using System.IO.Enumeration;
 using BranchEntity = BeautySalonBooking.Domain.BranchAggregate.Entities.Branch;
 using ContractOrganizationType = BeautySalonBooking.Contracts.Branch.BranchService.Enums.OrganizationType;
 using ContractRequestHistoryAction = BeautySalonBooking.Contracts.Common.Enums.RequestHistoryAction;
@@ -895,6 +891,20 @@ public sealed class RequestService : IRequestService
             var person = requester.Person
                 ?? throw new InvalidOperationException("اطلاعات شخص یافت نشد.");
 
+            // جلوگیری از ثبت درخواست مجدد در صورت داشتن پروفایل دائمی
+            var hasExistingProfile = await _serviceProviderProfileRepository
+                .Query()
+                .AnyAsync(
+                    x => x.User.PersonId == person.Id,
+                    ct);
+
+            if (hasExistingProfile)
+            {
+                throw new InvalidOperationException(
+                    "حساب شما قبلاً به متخصص زیبایی ارتقا یافته است.");
+            }
+
+
             var requestType = await _requestTypeRepository
                 .GetByCodeAsync(ServiceProviderUpgradeRequestTypeCode, ct)
                 ?? throw new InvalidOperationException(
@@ -1112,17 +1122,7 @@ public sealed class RequestService : IRequestService
                          latestRequest.Status != "Draft" &&
                          latestRequest.Status != "Cancelled";
 
-        var hasExistingProfile = await _serviceProviderProfileRepository
-    .Query()
-    .AnyAsync(
-        x => x.User.PersonId == personId,
-        ct);
 
-        if (hasExistingProfile)
-        {
-            throw new InvalidOperationException(
-                "حساب شما قبلاً به متخصص زیبایی ارتقا یافته است.");
-        }
         return new ServiceProviderUpgradeStatusDto
         {
             HasProfile = hasProfile,

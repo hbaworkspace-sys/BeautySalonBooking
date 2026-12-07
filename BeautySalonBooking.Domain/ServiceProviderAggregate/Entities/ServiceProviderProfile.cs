@@ -1,5 +1,4 @@
-﻿
-using BeautySalonBooking.Domain.Base.Entities;
+﻿using BeautySalonBooking.Domain.Base.Entities;
 using BeautySalonBooking.Domain.Identity.UserAggregate.Entities;
 
 namespace BeautySalonBooking.Domain.ServiceProviderAggregate.Entities;

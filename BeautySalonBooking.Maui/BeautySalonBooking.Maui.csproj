@@ -14,7 +14,7 @@
 		<AndroidPackageFormats>apk</AndroidPackageFormats>
 
 		<!-- Display name -->
-		<ApplicationTitle>Beauty</ApplicationTitle>
+		<ApplicationTitle>KatiTo</ApplicationTitle>
 
 		<!-- App Identifier -->
 		<ApplicationId>com.companyname.beautysalonbooking.maui</ApplicationId>

@@ -104,6 +104,7 @@
                         FeatureOne="نمایش حرفه‌ای نمونه‌کارها"
                         FeatureTwo="ارتباط با مشتریان جدید"
                         IsEnabled="{Binding CanSelectServiceProvider}"
+                        Opacity="{Binding ServiceProviderCardOpacity}"
                         SoftColor="{StaticResource PlumSoft}"
                         Symbol="auto_awesome"
                         Tag="ویژه متخصصان" />
