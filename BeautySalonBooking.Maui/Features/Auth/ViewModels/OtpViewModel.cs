@@ -1,8 +1,5 @@
-﻿using BeautySalonBooking.Contracts.Authentication.Dtos;
-using BeautySalonBooking.Contracts.Authentication.Enums;
-using BeautySalonBooking.Contracts.Authentication.Requests;
+﻿using BeautySalonBooking.Contracts.Authentication.Requests;
 using BeautySalonBooking.Contracts.Authentication.Responses;
-using BeautySalonBooking.Contracts.Authentication.Services;
 using BeautySalonBooking.Contracts.Common;
 using BeautySalonBooking.Maui.Common.Enums;
 using BeautySalonBooking.Maui.Common.Interfaces;
@@ -10,6 +7,8 @@ using BeautySalonBooking.Maui.Features.Auth.Models;
 using BeautySalonBooking.Maui.Features.Auth.Services;
 using BeautySalonBooking.Maui.Features.Auth.Validators;
 using BeautySalonBooking.Maui.Features.Main.Models;
+using BeautySalonBooking.Maui.Features.Panels.Models;
+using BeautySalonBooking.Maui.Features.Panels.Workspace.Services;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 
@@ -20,24 +19,27 @@ public partial class OtpViewModel : ObservableObject, IQueryAttributable
     private readonly IAuthApiService _authApiService;
     private readonly IDialogService _dialogService;
     private readonly INavigationService _navigationService;
-    private readonly IAuthSessionService _authSessionService;
-    private readonly IUserContext _userContext;
+    //private readonly IAuthSessionService _authSessionService;
+    //private readonly IUserContext _userContext;
     private readonly AuthValidator _authValidator;
+    private readonly ActiveRoleService _activeRoleService;
 
     public OtpViewModel(
         IAuthApiService authApiService,
         IDialogService dialogService,
         INavigationService navigationService,
-        IAuthSessionService authSessionService,
-        IUserContext userContext,
+        //IAuthSessionService authSessionService,
+        //IUserContext userContext,
+        ActiveRoleService activeRoleService,
         AuthValidator authValidator)
     {
         _authApiService = authApiService;
         _dialogService = dialogService;
         _navigationService = navigationService;
-        _authSessionService = authSessionService;
-        _userContext = userContext;
+        //_authSessionService = authSessionService;
+        //_userContext = userContext;
         _authValidator = authValidator;
+        _activeRoleService = activeRoleService;
     }
 
     [ObservableProperty] private string otpCode = string.Empty;
@@ -109,86 +111,194 @@ public partial class OtpViewModel : ObservableObject, IQueryAttributable
                 await _dialogService.ShowErrorAsync(response.Message);
                 return;
             }
+            //if (NavigationModel.Purpose == OtpPurpose.Login)
+            //{
+            //    TokenResponse? tokens = null;
+            //    UserDto? user = null;
+
+            //    if (response.ListPayload.Count() == 0)
+            //    {
+            //        tokens = response.Payload?.Tokens;
+            //        user = response.Payload?.User;
+            //    }
+            //    else
+            //    {
+            //        var payloads = response.ListPayload;
+
+            //        if (payloads.Count == 1)
+            //        {
+            //            tokens = payloads[0]?.Tokens;
+            //            user = payloads[0]?.User;
+            //        }
+            //        else
+            //        {
+            //            var roles = payloads.Select(p => p.User).Select(u => u.ListRoles[0]).Select(r => r.Code).ToList();
+
+            //            if (roles.Contains("OrganizationManager"))
+            //            {
+            //                var organizationManager = payloads.Where(p => p.User?.ListRoles[0].Code == "OrganizationManager").FirstOrDefault();
+            //                tokens = organizationManager?.Tokens;
+            //                user = organizationManager?.User;
+            //            }
+            //            else if (roles.Contains("ServiceProvider"))
+            //            {
+            //                var serviceProvider = payloads.Where(p => p.User?.ListRoles[0].Code == "ServiceProvider").FirstOrDefault();
+            //                tokens = serviceProvider?.Tokens;
+            //                user = serviceProvider?.User;
+            //            }
+            //            else if (roles.Contains("Customer"))
+            //            {
+            //                var customer = payloads.Where(p => p.User?.ListRoles[0].Code == "Customer").FirstOrDefault();
+            //                tokens = customer?.Tokens;
+            //                user = customer?.User;
+            //            }
+            //        }
+            //    }
+
+            //    if (tokens is null ||
+            //        string.IsNullOrWhiteSpace(tokens.AccessToken) ||
+            //        string.IsNullOrWhiteSpace(tokens.RefreshToken))
+            //    {
+            //        await _dialogService.ShowErrorAsync(
+            //            "اطلاعات احراز هویت از سرور کامل دریافت نشد.");
+
+            //        return;
+            //    }
+
+            //    if (user is null)
+            //    {
+            //        await _dialogService.ShowErrorAsync(
+            //            "اطلاعات کاربر از سرور دریافت نشد.");
+
+            //        return;
+            //    }
+
+            //    await _authSessionService.SaveAsync(
+            //        new AuthSession
+            //        {
+            //            AccessToken = tokens.AccessToken,
+            //            RefreshToken = tokens.RefreshToken,
+            //            ExpiresAt = tokens.ExpiresAt
+            //        });
+
+            //    _userContext.SetUser(user);
+            //}
+            //switch (NavigationModel.Purpose)
+            //{
+            //    case OtpPurpose.Register:
+            //        await _navigationService.GoToRegistrationSuccessAsync();
+            //        break;
+            //    case OtpPurpose.Login:
+            //        await _navigationService.GoToMainAsync(MainTab.Dashboard);
+            //        break;
+            //}
+
             if (NavigationModel.Purpose == OtpPurpose.Login)
             {
-                TokenResponse? tokens = null;
-                UserDto? user = null;
+                var authResults = response.ListPayload?
+                    .Where(x => x is not null)
+                    .ToList() ?? [];
 
-                if (response.ListPayload.Count() == 0)
-                {
-                    tokens = response.Payload?.Tokens;
-                    user = response.Payload?.User;
-                }
-                else
-                {
-                    var payloads = response.ListPayload;
+                if (authResults.Count == 0 && response.Payload is not null)
+                    authResults.Add(response.Payload);
 
-                    if (payloads.Count == 1)
+                var availableRoles = new List<PanelRole>();
+
+                foreach (var authResult in authResults)
+                {
+                    var user = authResult.User;
+                    var tokens = authResult.Tokens;
+
+                    if (user is null || user.ListRoles is null)
+                        continue;
+
+                    if (string.IsNullOrWhiteSpace(tokens?.AccessToken) ||
+                        string.IsNullOrWhiteSpace(tokens.RefreshToken))
+                        continue;
+
+                    foreach (var role in user.ListRoles)
                     {
-                        tokens = payloads[0]?.Tokens;
-                        user = payloads[0]?.User;
+                        availableRoles.Add(
+                            new PanelRole(role, user, tokens));
+                    }
+                }
+
+                if (availableRoles.Count == 0)
+                {
+                    await _dialogService.ShowErrorAsync(
+                        "هیچ نقش فعال و اطلاعات احراز هویت معتبری از سرور دریافت نشد.");
+
+                    return;
+                }
+
+                // ثبت تمام نقش‌های دریافتی برای RoleSelection
+                _activeRoleService.SetAvailableRoles(availableRoles);
+
+                // اگر فقط یک نقش وجود دارد
+                if (availableRoles.Count == 1)
+                {
+                    var role = availableRoles[0];
+
+                    // نقش مشتری
+                    if (role.IsCustomer)
+                    {
+                        await _activeRoleService.ActivateRoleAsync(role);
+
+                        await _navigationService.GoToMainAsync(
+                            MainTab.Dashboard);
+
+                        return;
+                    }
+
+                    // نقش دارای Workspace اختصاصی
+                    if (role.IsWorkspaceSupported)
+                    {
+                        await _activeRoleService.ActivateRoleAsync(role);
+
+                        await _navigationService.GoToPanelWorkspaceAsync(role.Code);
+
+                        return;
+                    }
+
+                    // نقش معتبر ولی فاقد Workspace اختصاصی
+                    await _navigationService.GoToRoleSelectionAsync();
+
+                    return;
+                }
+
+                // اگر چند نقش وجود دارد، آخرین نقش معتبر را بررسی کن
+                var lastRoleCode = _activeRoleService.GetLastRoleCode();
+
+                var lastRole = string.IsNullOrWhiteSpace(lastRoleCode)
+                    ? null
+                    : _activeRoleService.FindRole(lastRoleCode);
+
+                // فقط نقش‌هایی که مقصد مشخص دارند، مستقیماً فعال می‌شوند.
+                if (lastRole is not null &&
+                    (lastRole.IsCustomer || lastRole.IsWorkspaceSupported))
+                {
+                    await _activeRoleService.ActivateRoleAsync(lastRole);
+
+                    if (lastRole.IsCustomer)
+                    {
+                        await _navigationService.GoToMainAsync(
+                            MainTab.Dashboard);
                     }
                     else
                     {
-                        var roles = payloads.Select(p => p.User).Select(u => u.ListRoles[0]).Select(r => r.Code).ToList();
-
-                        if (roles.Contains("OrganizationManager"))
-                        {
-                            var organizationManager = payloads.Where(p => p.User?.ListRoles[0].Code == "OrganizationManager").FirstOrDefault();
-                            tokens = organizationManager?.Tokens;
-                            user = organizationManager?.User;
-                        }
-                        else if (roles.Contains("ServiceProvider"))
-                        {
-                            var serviceProvider = payloads.Where(p => p.User?.ListRoles[0].Code == "ServiceProvider").FirstOrDefault();
-                            tokens = serviceProvider?.Tokens;
-                            user = serviceProvider?.User;
-                        }
-                        else if (roles.Contains("Customer"))
-                        {
-                            var customer = payloads.Where(p => p.User?.ListRoles[0].Code == "Customer").FirstOrDefault();
-                            tokens = customer?.Tokens;
-                            user = customer?.User;
-                        }
+                        await _navigationService.GoToPanelWorkspaceAsync(lastRole.Code);
                     }
                 }
-
-                if (tokens is null ||
-                    string.IsNullOrWhiteSpace(tokens.AccessToken) ||
-                    string.IsNullOrWhiteSpace(tokens.RefreshToken))
+                else
                 {
-                    await _dialogService.ShowErrorAsync(
-                        "اطلاعات احراز هویت از سرور کامل دریافت نشد.");
-
-                    return;
+                    await _navigationService.GoToRoleSelectionAsync();
                 }
 
-                if (user is null)
-                {
-                    await _dialogService.ShowErrorAsync(
-                        "اطلاعات کاربر از سرور دریافت نشد.");
-
-                    return;
-                }
-
-                await _authSessionService.SaveAsync(
-                    new AuthSession
-                    {
-                        AccessToken = tokens.AccessToken,
-                        RefreshToken = tokens.RefreshToken,
-                        ExpiresAt = tokens.ExpiresAt
-                    });
-
-                _userContext.SetUser(user);
+                return;
             }
-            switch (NavigationModel.Purpose)
+            if (NavigationModel.Purpose == OtpPurpose.Register)
             {
-                case OtpPurpose.Register:
-                    await _navigationService.GoToRegistrationSuccessAsync();
-                    break;
-                case OtpPurpose.Login:
-                    await _navigationService.GoToMainAsync(MainTab.Dashboard);
-                    break;
+                await _navigationService.GoToRegistrationSuccessAsync();
             }
         }
         catch (Exception)

@@ -9,4 +9,6 @@ public interface IAuthSessionService
     Task<AuthSession?> GetAsync();
 
     Task ClearAsync();
+
+    Task ClearAllAsync();
 }

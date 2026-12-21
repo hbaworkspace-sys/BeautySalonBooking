@@ -1,0 +1,292 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView
+    x:Class="BeautySalonBooking.Maui.Features.Panels.Workspace.Sections.BeauticianDashboardView"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:components="clr-namespace:BeautySalonBooking.Maui.Components.Profile"
+    FlowDirection="RightToLeft">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="16" Spacing="20">
+
+            <VerticalStackLayout Spacing="4">
+                <Label
+                    FontAttributes="Bold"
+                    FontSize="22"
+                    Text="داشبورد تخصصی"
+                    TextColor="{StaticResource TextPrimary}" />
+
+                <Label
+                    FontSize="13"
+                    Text="برنامه کاری، نوبت‌ها و محل‌های فعالیت شما"
+                    TextColor="{StaticResource TextSecondary}" />
+            </VerticalStackLayout>
+
+            <ActivityIndicator
+                IsRunning="{Binding IsLoading}"
+                IsVisible="{Binding IsLoading}"
+                Color="{StaticResource Primary}" />
+
+            <Button
+                Padding="16,8"
+                BackgroundColor="{StaticResource Primary}"
+                Clicked="OnRefreshClicked"
+                CornerRadius="10"
+                HorizontalOptions="End"
+                Text="بروزرسانی اطلاعات"
+                TextColor="White" />
+
+            <Label
+                IsVisible="{Binding ErrorMessage, Converter={StaticResource StringNotNullConverter}}"
+                Text="{Binding ErrorMessage}"
+                TextColor="{StaticResource Danger}" />
+
+            <VerticalStackLayout Spacing="10">
+                <Label
+                    FontAttributes="Bold"
+                    FontSize="16"
+                    Text="خلاصه وضعیت"
+                    TextColor="{StaticResource TextPrimary}" />
+
+                <FlexLayout
+                    AlignItems="Start"
+                    BindableLayout.ItemsSource="{Binding Metrics}"
+                    Direction="Row"
+                    JustifyContent="Start"
+                    Wrap="Wrap">
+
+                    <BindableLayout.ItemTemplate>
+                        <DataTemplate>
+                            <components:ProfileKpiCard
+                                Title="{Binding Title}"
+                                Margin="0,0,8,8"
+                                WidthRequest="145"
+                                Value="{Binding Value}" />
+                        </DataTemplate>
+                    </BindableLayout.ItemTemplate>
+                </FlexLayout>
+            </VerticalStackLayout>
+
+            <VerticalStackLayout Spacing="10">
+                <Label
+                    FontAttributes="Bold"
+                    FontSize="16"
+                    Text="برنامه امروز"
+                    TextColor="{StaticResource TextPrimary}" />
+
+                <VerticalStackLayout BindableLayout.ItemsSource="{Binding TodaySchedule}" Spacing="10">
+
+                    <BindableLayout.ItemTemplate>
+                        <DataTemplate>
+                            <Border
+                                Padding="14"
+                                BackgroundColor="{StaticResource Surface}"
+                                Stroke="{StaticResource Border}"
+                                StrokeThickness="1">
+
+                                <Border.StrokeShape>
+                                    <RoundRectangle CornerRadius="14" />
+                                </Border.StrokeShape>
+
+                                <Grid ColumnDefinitions="*,Auto">
+                                    <VerticalStackLayout Spacing="5">
+                                        <Label
+                                            FontAttributes="Bold"
+                                            FontSize="14"
+                                            Text="{Binding BranchTitle}"
+                                            TextColor="{StaticResource TextPrimary}" />
+
+                                        <Label FontSize="13" TextColor="{StaticResource Primary}">
+                                            <Label.FormattedText>
+                                                <FormattedString>
+                                                    <Span Text="{Binding StartTime, StringFormat='{0:HH:mm}'}" />
+                                                    <Span Text=" تا " />
+                                                    <Span Text="{Binding EndTime, StringFormat='{0:HH:mm}'}" />
+                                                </FormattedString>
+                                            </Label.FormattedText>
+                                        </Label>
+                                    </VerticalStackLayout>
+
+                                    <Label
+                                        Grid.Column="1"
+                                        FontSize="11"
+                                        Text="امروز"
+                                        TextColor="{StaticResource Success}"
+                                        VerticalOptions="Center" />
+                                </Grid>
+                            </Border>
+                        </DataTemplate>
+                    </BindableLayout.ItemTemplate>
+                </VerticalStackLayout>
+            </VerticalStackLayout>
+
+            <VerticalStackLayout Spacing="10">
+                <Label
+                    FontAttributes="Bold"
+                    FontSize="16"
+                    Text="نوبت‌های امروز"
+                    TextColor="{StaticResource TextPrimary}" />
+
+                <VerticalStackLayout BindableLayout.ItemsSource="{Binding TodayAppointments}" Spacing="10">
+
+                    <BindableLayout.ItemTemplate>
+                        <DataTemplate>
+                            <Border
+                                Padding="14"
+                                BackgroundColor="{StaticResource Surface}"
+                                Stroke="{StaticResource Border}"
+                                StrokeThickness="1">
+
+                                <Border.StrokeShape>
+                                    <RoundRectangle CornerRadius="14" />
+                                </Border.StrokeShape>
+
+                                <VerticalStackLayout Spacing="6">
+                                    <Label
+                                        FontAttributes="Bold"
+                                        FontSize="14"
+                                        Text="{Binding ServiceTitle}"
+                                        TextColor="{StaticResource TextPrimary}" />
+
+                                    <Label
+                                        FontSize="12"
+                                        Text="{Binding CustomerName}"
+                                        TextColor="{StaticResource TextSecondary}" />
+
+                                    <Label
+                                        FontSize="12"
+                                        Text="{Binding BranchTitle}"
+                                        TextColor="{StaticResource TextSecondary}" />
+
+                                    <Label FontSize="12" TextColor="{StaticResource Primary}">
+                                        <Label.FormattedText>
+                                            <FormattedString>
+                                                <Span Text="{Binding StartTime, StringFormat='{0:HH:mm}'}" />
+                                                <Span Text=" تا " />
+                                                <Span Text="{Binding EndTime, StringFormat='{0:HH:mm}'}" />
+                                            </FormattedString>
+                                        </Label.FormattedText>
+                                    </Label>
+                                </VerticalStackLayout>
+                            </Border>
+                        </DataTemplate>
+                    </BindableLayout.ItemTemplate>
+                </VerticalStackLayout>
+            </VerticalStackLayout>
+
+            <VerticalStackLayout Spacing="10">
+                <Label
+                    FontAttributes="Bold"
+                    FontSize="16"
+                    Text="برنامه هفتگی"
+                    TextColor="{StaticResource TextPrimary}" />
+
+                <VerticalStackLayout BindableLayout.ItemsSource="{Binding WeeklySchedule}" Spacing="8">
+
+                    <BindableLayout.ItemTemplate>
+                        <DataTemplate>
+                            <Border
+                                Padding="12"
+                                BackgroundColor="{StaticResource Surface}"
+                                Stroke="{StaticResource Border}"
+                                StrokeThickness="1">
+
+                                <Border.StrokeShape>
+                                    <RoundRectangle CornerRadius="12" />
+                                </Border.StrokeShape>
+
+                                <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="10">
+                                    <Label
+                                        FontAttributes="Bold"
+                                        FontSize="13"
+                                        Text="{Binding DayTitle}"
+                                        TextColor="{StaticResource TextPrimary}"
+                                        VerticalOptions="Center" />
+
+                                    <Label
+                                        Grid.Column="1"
+                                        FontSize="12"
+                                        Text="{Binding BranchTitle}"
+                                        TextColor="{StaticResource TextSecondary}"
+                                        VerticalOptions="Center" />
+
+                                    <Label
+                                        Grid.Column="2"
+                                        FontSize="12"
+                                        TextColor="{StaticResource Primary}"
+                                        VerticalOptions="Center">
+                                        <Label.FormattedText>
+                                            <FormattedString>
+                                                <Span Text="{Binding StartTime, StringFormat='{0:HH:mm}'}" />
+                                                <Span Text="-" />
+                                                <Span Text="{Binding EndTime, StringFormat='{0:HH:mm}'}" />
+                                            </FormattedString>
+                                        </Label.FormattedText>
+                                    </Label>
+                                </Grid>
+                            </Border>
+                        </DataTemplate>
+                    </BindableLayout.ItemTemplate>
+                </VerticalStackLayout>
+            </VerticalStackLayout>
+
+            <VerticalStackLayout Spacing="10">
+                <Label
+                    FontAttributes="Bold"
+                    FontSize="16"
+                    Text="شعب محل فعالیت"
+                    TextColor="{StaticResource TextPrimary}" />
+
+                <VerticalStackLayout BindableLayout.ItemsSource="{Binding Branches}" Spacing="10">
+
+                    <BindableLayout.ItemTemplate>
+                        <DataTemplate>
+                            <Border
+                                Padding="14"
+                                BackgroundColor="{StaticResource Surface}"
+                                Stroke="{StaticResource Border}"
+                                StrokeThickness="1">
+
+                                <Border.StrokeShape>
+                                    <RoundRectangle CornerRadius="14" />
+                                </Border.StrokeShape>
+
+                                <VerticalStackLayout Spacing="6">
+                                    <Label
+                                        FontAttributes="Bold"
+                                        FontSize="14"
+                                        Text="{Binding BranchTitle}"
+                                        TextColor="{StaticResource TextPrimary}" />
+
+                                    <Label
+                                        FontSize="12"
+                                        Text="{Binding BranchRoleTitle}"
+                                        TextColor="{StaticResource TextSecondary}" />
+
+                                    <Label FontSize="12" TextColor="{StaticResource TextSecondary}">
+                                        <Label.FormattedText>
+                                            <FormattedString>
+                                                <Span Text="تاریخ شروع همکاری: " />
+                                                <Span Text="{Binding StartDate}" />
+                                            </FormattedString>
+                                        </Label.FormattedText>
+                                    </Label>
+
+                                    <Label FontSize="12" TextColor="{StaticResource Primary}">
+                                        <Label.FormattedText>
+                                            <FormattedString>
+                                                <Span Text="خدمات: " />
+                                                <Span Text="{Binding ServicesDisplay}" />
+                                            </FormattedString>
+                                        </Label.FormattedText>
+                                    </Label>
+                                </VerticalStackLayout>
+                            </Border>
+                        </DataTemplate>
+                    </BindableLayout.ItemTemplate>
+                </VerticalStackLayout>
+            </VerticalStackLayout>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentView>

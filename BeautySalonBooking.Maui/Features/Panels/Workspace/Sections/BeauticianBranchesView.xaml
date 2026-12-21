@@ -1,0 +1,159 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView
+    x:Class="BeautySalonBooking.Maui.Features.Panels.Workspace.Sections.BeauticianBranchesView"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    FlowDirection="RightToLeft">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="16" Spacing="18">
+
+            <VerticalStackLayout Spacing="5">
+                <Label
+                    FontAttributes="Bold"
+                    FontSize="22"
+                    Text="شعب محل فعالیت"
+                    TextColor="{StaticResource TextPrimary}" />
+
+                <Label
+                    FontSize="13"
+                    Text="مشاهده شعبی که در آن‌ها عضو و مشغول همکاری هستید"
+                    TextColor="{StaticResource TextSecondary}" />
+            </VerticalStackLayout>
+
+            <ActivityIndicator
+                IsRunning="{Binding IsLoading}"
+                IsVisible="{Binding IsLoading}"
+                Color="{StaticResource Primary}" />
+
+            <Label
+                IsVisible="{Binding ErrorMessage, Converter={StaticResource StringNotNullConverter}}"
+                Text="{Binding ErrorMessage}"
+                TextColor="{StaticResource Danger}" />
+
+            <Border
+                Padding="14"
+                BackgroundColor="{StaticResource PageBackground}"
+                StrokeThickness="0">
+
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="14" />
+                </Border.StrokeShape>
+
+                <Grid ColumnDefinitions="*,Auto">
+                    <VerticalStackLayout Spacing="4">
+                        <Label
+                            FontSize="12"
+                            Text="تعداد همکاری‌های فعال"
+                            TextColor="{StaticResource TextSecondary}" />
+
+                        <Label
+                            FontAttributes="Bold"
+                            FontSize="22"
+                            Text="{Binding Branches.Count}"
+                            TextColor="{StaticResource Primary}" />
+                    </VerticalStackLayout>
+
+                    <Label
+                        Grid.Column="1"
+                        FontSize="12"
+                        Text="شعب"
+                        TextColor="{StaticResource Primary}"
+                        VerticalOptions="Center" />
+                </Grid>
+            </Border>
+
+            <VerticalStackLayout BindableLayout.ItemsSource="{Binding Branches}" Spacing="12">
+
+                <BindableLayout.EmptyView>
+                    <Label
+                        Padding="20"
+                        HorizontalTextAlignment="Center"
+                        Text="در حال حاضر همکاری فعالی در شعب ثبت نشده است."
+                        TextColor="{StaticResource TextSecondary}" />
+                </BindableLayout.EmptyView>
+
+                <BindableLayout.ItemTemplate>
+                    <DataTemplate>
+                        <Border
+                            Padding="16"
+                            BackgroundColor="{StaticResource Surface}"
+                            Stroke="{StaticResource Border}"
+                            StrokeThickness="1">
+
+                            <Border.StrokeShape>
+                                <RoundRectangle CornerRadius="16" />
+                            </Border.StrokeShape>
+
+                            <VerticalStackLayout Spacing="12">
+
+                                <VerticalStackLayout Spacing="5">
+                                    <Label
+                                        FontAttributes="Bold"
+                                        FontSize="16"
+                                        Text="{Binding BranchTitle}"
+                                        TextColor="{StaticResource TextPrimary}" />
+
+                                    <Label
+                                        FontSize="12"
+                                        Text="{Binding BranchRoleTitle}"
+                                        TextColor="{StaticResource TextSecondary}" />
+                                </VerticalStackLayout>
+
+                                <BoxView BackgroundColor="{StaticResource Border}" HeightRequest="1" />
+
+                                <Grid ColumnDefinitions="*,Auto">
+                                    <Label
+                                        FontSize="12"
+                                        Text="شروع همکاری"
+                                        TextColor="{StaticResource TextSecondary}" />
+
+                                    <Label
+                                        Grid.Column="1"
+                                        FontSize="12"
+                                        Text="{Binding StartDate, StringFormat='{0:yyyy/MM/dd}'}"
+                                        TextColor="{StaticResource TextPrimary}" />
+                                </Grid>
+
+                                <Grid ColumnDefinitions="*,Auto" IsVisible="{Binding HasEndDate}">
+
+                                    <Label
+                                        FontSize="12"
+                                        Text="پایان همکاری"
+                                        TextColor="{StaticResource TextSecondary}" />
+
+                                    <Label
+                                        Grid.Column="1"
+                                        FontSize="12"
+                                        Text="{Binding EndDate, StringFormat='{0:yyyy/MM/dd}'}"
+                                        TextColor="{StaticResource TextPrimary}" />
+                                </Grid>
+
+                                <VerticalStackLayout Spacing="6">
+                                    <Label
+                                        FontAttributes="Bold"
+                                        FontSize="12"
+                                        Text="خدمات قابل ارائه در این شعبه"
+                                        TextColor="{StaticResource TextPrimary}" />
+
+                                    <Label
+                                        FontSize="12"
+                                        Text="{Binding ServicesDisplay}"
+                                        TextColor="{StaticResource TextSecondary}" />
+                                </VerticalStackLayout>
+
+                            </VerticalStackLayout>
+                        </Border>
+                    </DataTemplate>
+                </BindableLayout.ItemTemplate>
+            </VerticalStackLayout>
+
+            <Label
+                FontSize="11"
+                HorizontalTextAlignment="Center"
+                Text="اطلاعات این صفحه در حال حاضر آزمایشی است."
+                TextColor="{StaticResource TextMuted}" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentView>

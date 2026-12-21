@@ -16,6 +16,11 @@ using BeautySalonBooking.Maui.Features.Home.ViewModels;
 using BeautySalonBooking.Maui.Features.Home.Views;
 using BeautySalonBooking.Maui.Features.Main.ViewModels;
 using BeautySalonBooking.Maui.Features.Main.Views;
+using BeautySalonBooking.Maui.Features.Panels.RoleSelection.ViewModels;
+using BeautySalonBooking.Maui.Features.Panels.RoleSelection.Views;
+using BeautySalonBooking.Maui.Features.Panels.Workspace.Services;
+using BeautySalonBooking.Maui.Features.Panels.Workspace.ViewModels;
+using BeautySalonBooking.Maui.Features.Panels.Workspace.Views;
 using BeautySalonBooking.Maui.Features.Profile.Services;
 using BeautySalonBooking.Maui.Features.Profile.ViewModels;
 using BeautySalonBooking.Maui.Features.Profile.Views;
@@ -57,9 +62,6 @@ public static class PresentationDependencyInjection
 
         services.AddTransient<ProfileView>();
         services.AddTransient<ProfileViewModel>();
-
-        services.AddSingleton<MainPage>();
-        services.AddSingleton<MainViewModel>();
 
         services.AddTransient<ServiceSelectionPage>();
         services.AddTransient<ServiceSelectionViewModel>();
@@ -109,7 +111,41 @@ public static class PresentationDependencyInjection
         services.AddTransient<UpgradeResultPage>();
         services.AddTransient<UpgradeResultViewModel>();
 
+        services.AddTransient<RoleSelectionPage>();
+        services.AddTransient<RoleSelectionViewModel>();
 
+        // PANELS
+        services.AddTransient<WorkspacePage>();
+        services.AddTransient<WorkspaceViewModel>();
+        services.AddTransient<IWorkspaceSectionFactory, WorkspaceSectionFactory>();
+
+        services.AddTransient<ManagerDashboardViewModel>();
+        services.AddTransient<ManagerBranchesViewModel>();
+        services.AddTransient<ManagerRequestsViewModel>();
+        services.AddTransient<ManagerAppointmentsViewModel>();
+        services.AddTransient<ManagerStaffViewModel>();
+        services.AddTransient<ManagerServicesViewModel>();
+        services.AddTransient<ManagerScheduleViewModel>();
+        services.AddTransient<ManagerOrganizationViewModel>();
+        services.AddTransient<ManagerContentViewModel>();
+        services.AddTransient<ManagerCustomersViewModel>();
+        services.AddTransient<ManagerReportsViewModel>();
+        services.AddTransient<ManagerNotificationsViewModel>();
+
+        services.AddTransient<SettingsViewModel>();
+
+        services.AddTransient<BeauticianDashboardViewModel>();
+        services.AddTransient<BeauticianBranchesViewModel>();
+        services.AddTransient<BeauticianScheduleViewModel>();
+        services.AddTransient<BeauticianRequestsViewModel>();
+        services.AddTransient<BeauticianAppointmentsViewModel>();
+        services.AddTransient<BeauticianSkillsViewModel>();
+        services.AddTransient<BeauticianProfileViewModel>();
+        services.AddTransient<BeauticianNotificationsViewModel>();
+
+        services.AddSingleton<ActiveRoleService>();
+        services.AddSingleton<MainPage>();
+        services.AddSingleton<MainViewModel>();
         services.AddSingleton<INavigationService, NavigationService>();
         services.AddSingleton<IDialogService, DialogService>();
         services.AddSingleton<IViewService, ViewService>();
@@ -122,6 +158,7 @@ public static class PresentationDependencyInjection
         services.AddSingleton<IProfileDemoService, ProfileDemoService>();
         services.AddSingleton<AuthValidator>();
         services.AddSingleton<IConfirmationPopupService, ConfirmationPopupService>();
+        services.AddSingleton<IDashboardService, DashboardDemoService>();
 
         return services;
     }

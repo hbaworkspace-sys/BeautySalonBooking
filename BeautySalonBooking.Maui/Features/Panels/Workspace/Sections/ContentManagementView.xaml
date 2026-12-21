@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView
+    x:Class="BeautySalonBooking.Maui.Features.Panels.Workspace.Sections.ContentManagementView"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="16" Spacing="15">
+
+            <Label
+                FontAttributes="Bold"
+                FontFamily="Sans"
+                FontSize="21"
+                Text="مدیریت محتوا و پیشنهادها"
+                TextColor="#302923" />
+
+            <Border
+                Padding="15"
+                BackgroundColor="#704D40"
+                StrokeThickness="0">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="17" />
+                </Border.StrokeShape>
+                <VerticalStackLayout Spacing="4">
+                    <Label
+                        FontFamily="Sans"
+                        FontSize="12"
+                        Text="محتوای ثبت‌شده"
+                        TextColor="#F0E6E0" />
+                    <Label
+                        FontAttributes="Bold"
+                        FontFamily="Sans"
+                        FontSize="28"
+                        Text="{Binding Contents.Count}"
+                        TextColor="White" />
+                </VerticalStackLayout>
+            </Border>
+
+            <ActivityIndicator IsRunning="{Binding IsLoading}" IsVisible="{Binding IsLoading}" />
+
+            <Label
+                FontFamily="Sans"
+                Text="{Binding ErrorMessage}"
+                TextColor="#A75454" />
+
+            <VerticalStackLayout BindableLayout.ItemsSource="{Binding Contents}" Spacing="12">
+                <BindableLayout.EmptyView>
+                    <Label
+                        Padding="20"
+                        FontFamily="Sans"
+                        HorizontalTextAlignment="Center"
+                        Text="محتوایی ثبت نشده است."
+                        TextColor="#888078" />
+                </BindableLayout.EmptyView>
+
+                <BindableLayout.ItemTemplate>
+                    <DataTemplate>
+                        <Border
+                            Padding="15"
+                            BackgroundColor="White"
+                            Stroke="#EEE7E2">
+                            <Border.StrokeShape>
+                                <RoundRectangle CornerRadius="16" />
+                            </Border.StrokeShape>
+
+                            <VerticalStackLayout Spacing="9">
+                                <Grid ColumnDefinitions="*,Auto">
+                                    <Label
+                                        FontAttributes="Bold"
+                                        FontFamily="Sans"
+                                        FontSize="14"
+                                        Text="{Binding Title}"
+                                        TextColor="#302923" />
+                                    <Border
+                                        Grid.Column="1"
+                                        Padding="8,5"
+                                        BackgroundColor="#F2EAE5"
+                                        StrokeThickness="0">
+                                        <Border.StrokeShape>
+                                            <RoundRectangle CornerRadius="8" />
+                                        </Border.StrokeShape>
+                                        <Label
+                                            FontFamily="Sans"
+                                            FontSize="10"
+                                            Text="{Binding StatusTitle}"
+                                            TextColor="#704D40" />
+                                    </Border>
+                                </Grid>
+
+                                <Label
+                                    FontFamily="Sans"
+                                    FontSize="12"
+                                    Text="{Binding Caption}"
+                                    TextColor="#766B64" />
+
+                                <BoxView HeightRequest="1" Color="#F0EBE7" />
+
+                                <Grid ColumnDefinitions="*,Auto">
+                                    <Label
+                                        FontFamily="Sans"
+                                        FontSize="11"
+                                        Text="{Binding TypeTitle}"
+                                        TextColor="#704D40" />
+                                    <Label
+                                        Grid.Column="1"
+                                        FontFamily="Sans"
+                                        FontSize="11"
+                                        Text="{Binding ViewCount, StringFormat='{0:N0} بازدید'}"
+                                        TextColor="#87786F" />
+                                </Grid>
+
+                                <Label
+                                    FontFamily="Sans"
+                                    FontSize="10"
+                                    Text="{Binding CreatedAt, StringFormat='تاریخ ثبت: {0:yyyy/MM/dd}'}"
+                                    TextColor="#999088" />
+                            </VerticalStackLayout>
+                        </Border>
+                    </DataTemplate>
+                </BindableLayout.ItemTemplate>
+            </VerticalStackLayout>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentView>

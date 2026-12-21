@@ -66,4 +66,10 @@ public sealed class AuthSessionService : IAuthSessionService
 
         return Task.CompletedTask;
     }
+
+    public Task ClearAllAsync()
+    {
+        SecureStorage.Default.RemoveAll();
+        return Task.CompletedTask;
+    }
 }

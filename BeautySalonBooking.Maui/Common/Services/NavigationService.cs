@@ -160,5 +160,25 @@ public sealed class NavigationService : INavigationService
                 ["UpgradeResult"] = model
             });
     }
-    #endregion  
+
+
+    #region Panels
+
+    public Task GoToRoleSelectionAsync()
+    {
+        return Shell.Current.GoToAsync(AppRoutes.RoleSelection);
+    }
+
+    public Task GoToPanelWorkspaceAsync(string roleCode)
+    {
+        return Shell.Current.GoToAsync(
+            AppRoutes.PanelWorkspace,
+            new Dictionary<string, object>
+            {
+                ["RoleCode"] = roleCode
+            });
+    }
+
+    #endregion
+    #endregion
 }

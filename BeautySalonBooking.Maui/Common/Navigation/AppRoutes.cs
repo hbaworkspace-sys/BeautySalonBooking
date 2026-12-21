@@ -39,4 +39,8 @@ public static class AppRoutes
     public const string UpgradeAccount = "upgrade-account";
     public const string RegistrationWizard = "upgrade/registration-wizard";
     public const string UpgradeResult = "upgrade/result";
+
+    // Panels
+    public const string RoleSelection = "panels/role-selection";
+    public const string PanelWorkspace = "panels/workspace";
 }

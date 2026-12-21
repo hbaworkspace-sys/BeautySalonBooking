@@ -1,0 +1,180 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView
+    x:Class="BeautySalonBooking.Maui.Features.Panels.Workspace.Sections.BeauticianProfileView"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="16" Spacing="14">
+
+            <Label
+                FontAttributes="Bold"
+                FontFamily="Sans"
+                FontSize="20"
+                Text="پروفایل حرفه‌ای من"
+                TextColor="#302923" />
+
+            <ActivityIndicator IsRunning="{Binding IsLoading}" IsVisible="{Binding IsLoading}" />
+
+            <Label
+                FontFamily="Sans"
+                Text="{Binding ErrorMessage}"
+                TextColor="#A75454" />
+
+            <VerticalStackLayout BindingContext="{Binding Profile}" Spacing="14">
+
+                <Border
+                    Padding="18"
+                    BackgroundColor="White"
+                    Stroke="#E9E4E1">
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="16" />
+                    </Border.StrokeShape>
+
+                    <VerticalStackLayout Spacing="8">
+
+                        <Label
+                            FontAttributes="Bold"
+                            FontFamily="Sans"
+                            FontSize="21"
+                            Text="{Binding DisplayName}"
+                            TextColor="#302923" />
+
+                        <Label
+                            FontFamily="Sans"
+                            FontSize="13"
+                            Text="{Binding ProfessionalTitle}"
+                            TextColor="#704D40" />
+
+                        <Label
+                            FontFamily="Sans"
+                            FontSize="13"
+                            Text="{Binding Biography}"
+                            TextColor="#666666" />
+
+                    </VerticalStackLayout>
+                </Border>
+
+                <Label
+                    FontAttributes="Bold"
+                    FontFamily="Sans"
+                    FontSize="16"
+                    Text="اطلاعات تماس"
+                    TextColor="#302923" />
+
+                <Border
+                    Padding="14"
+                    BackgroundColor="White"
+                    Stroke="#E9E4E1">
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="14" />
+                    </Border.StrokeShape>
+
+                    <VerticalStackLayout Spacing="10">
+
+                        <Label
+                            FontFamily="Sans"
+                            FontSize="13"
+                            Text="{Binding FullName, StringFormat='نام و نام خانوادگی: {0}'}"
+                            TextColor="#555555" />
+
+                        <Label
+                            FontFamily="Sans"
+                            FontSize="13"
+                            Text="{Binding PhoneNumber, StringFormat='شماره تماس: {0}'}"
+                            TextColor="#555555" />
+
+                        <Label
+                            FontFamily="Sans"
+                            FontSize="13"
+                            Text="{Binding Email, StringFormat='ایمیل: {0}'}"
+                            TextColor="#555555" />
+
+                    </VerticalStackLayout>
+                </Border>
+
+                <Label
+                    FontAttributes="Bold"
+                    FontFamily="Sans"
+                    FontSize="16"
+                    Text="خلاصه فعالیت حرفه‌ای"
+                    TextColor="#302923" />
+
+                <Grid ColumnDefinitions="*,*,*" ColumnSpacing="8">
+
+                    <Border
+                        Padding="10"
+                        BackgroundColor="White"
+                        Stroke="#E9E4E1">
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="12" />
+                        </Border.StrokeShape>
+                        <VerticalStackLayout Spacing="5">
+                            <Label
+                                FontAttributes="Bold"
+                                FontSize="20"
+                                HorizontalTextAlignment="Center"
+                                Text="{Binding ExperienceYears}"
+                                TextColor="#704D40" />
+                            <Label
+                                FontFamily="Sans"
+                                FontSize="10"
+                                HorizontalTextAlignment="Center"
+                                Text="سال تجربه"
+                                TextColor="#777777" />
+                        </VerticalStackLayout>
+                    </Border>
+
+                    <Border
+                        Grid.Column="1"
+                        Padding="10"
+                        BackgroundColor="White"
+                        Stroke="#E9E4E1">
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="12" />
+                        </Border.StrokeShape>
+                        <VerticalStackLayout Spacing="5">
+                            <Label
+                                FontAttributes="Bold"
+                                FontSize="20"
+                                HorizontalTextAlignment="Center"
+                                Text="{Binding ActiveBranchCount}"
+                                TextColor="#704D40" />
+                            <Label
+                                FontFamily="Sans"
+                                FontSize="10"
+                                HorizontalTextAlignment="Center"
+                                Text="شعب فعال"
+                                TextColor="#777777" />
+                        </VerticalStackLayout>
+                    </Border>
+
+                    <Border
+                        Grid.Column="2"
+                        Padding="10"
+                        BackgroundColor="White"
+                        Stroke="#E9E4E1">
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="12" />
+                        </Border.StrokeShape>
+                        <VerticalStackLayout Spacing="5">
+                            <Label
+                                FontAttributes="Bold"
+                                FontSize="20"
+                                HorizontalTextAlignment="Center"
+                                Text="{Binding SkillCount}"
+                                TextColor="#704D40" />
+                            <Label
+                                FontFamily="Sans"
+                                FontSize="10"
+                                HorizontalTextAlignment="Center"
+                                Text="مهارت"
+                                TextColor="#777777" />
+                        </VerticalStackLayout>
+                    </Border>
+
+                </Grid>
+            </VerticalStackLayout>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentView>

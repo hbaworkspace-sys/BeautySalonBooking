@@ -1,0 +1,428 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView
+    x:Class="BeautySalonBooking.Maui.Features.Panels.Workspace.Sections.DashboardView"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    BackgroundColor="Transparent"
+    FlowDirection="RightToLeft">
+
+    <ContentView.Resources>
+        <Color x:Key="TextPrimary">#302B28</Color>
+        <Color x:Key="TextSecondary">#827A74</Color>
+        <Color x:Key="BorderColor">#EAE5E0</Color>
+        <Color x:Key="SurfaceColor">#FFFFFF</Color>
+        <Color x:Key="PrimaryColor">#704D40</Color>
+    </ContentView.Resources>
+
+    <ScrollView VerticalScrollBarVisibility="Never">
+        <VerticalStackLayout Padding="0,0,0,24" Spacing="20">
+
+            <!--  Welcome  -->
+            <Border
+                Padding="20"
+                BackgroundColor="#704D40"
+                StrokeShape="RoundRectangle 18"
+                StrokeThickness="0">
+
+                <VerticalStackLayout Spacing="7">
+                    <Label
+                        FontAttributes="Bold"
+                        FontSize="18"
+                        Text="{Binding WelcomeTitle}"
+                        TextColor="White" />
+
+                    <Label
+                        FontSize="12"
+                        Text="{Binding WelcomeDescription}"
+                        TextColor="#F0E4DE" />
+                </VerticalStackLayout>
+            </Border>
+
+            <!--  Metrics  -->
+            <VerticalStackLayout Spacing="12">
+                <VerticalStackLayout Spacing="3">
+                    <Label
+                        FontAttributes="Bold"
+                        FontSize="16"
+                        Text="عملکرد امروز"
+                        TextColor="{StaticResource TextPrimary}" />
+
+                    <Label
+                        FontSize="11"
+                        Text="خلاصه‌ای از وضعیت و فعالیت‌های مجموعه"
+                        TextColor="{StaticResource TextSecondary}" />
+                </VerticalStackLayout>
+
+                <FlexLayout
+                    AlignItems="Stretch"
+                    BindableLayout.ItemsSource="{Binding Metrics}"
+                    Direction="Row"
+                    JustifyContent="SpaceBetween"
+                    Wrap="Wrap">
+
+                    <BindableLayout.ItemTemplate>
+                        <DataTemplate>
+                            <Border
+                                Margin="0,0,0,10"
+                                Padding="14"
+                                BackgroundColor="White"
+                                FlexLayout.Basis="48%"
+                                Stroke="{StaticResource BorderColor}"
+                                StrokeShape="RoundRectangle 15"
+                                StrokeThickness="1">
+
+                                <VerticalStackLayout Spacing="5">
+                                    <Label
+                                        FontAttributes="Bold"
+                                        FontSize="25"
+                                        Text="{Binding Value}"
+                                        TextColor="{Binding Accent}" />
+
+                                    <Label
+                                        FontAttributes="Bold"
+                                        FontSize="12"
+                                        Text="{Binding Title}"
+                                        TextColor="{StaticResource TextPrimary}" />
+
+                                    <Label
+                                        FontSize="10"
+                                        Text="{Binding Description}"
+                                        TextColor="{StaticResource TextSecondary}" />
+                                </VerticalStackLayout>
+                            </Border>
+                        </DataTemplate>
+                    </BindableLayout.ItemTemplate>
+                </FlexLayout>
+            </VerticalStackLayout>
+
+            <!--  Owner branches  -->
+            <VerticalStackLayout IsVisible="{Binding IsOwner}" Spacing="12">
+
+                <VerticalStackLayout Spacing="3">
+                    <Label
+                        FontAttributes="Bold"
+                        FontSize="16"
+                        Text="وضعیت شعب"
+                        TextColor="{StaticResource TextPrimary}" />
+
+                    <Label
+                        FontSize="11"
+                        Text="عملکرد و ظرفیت هر شعبه"
+                        TextColor="{StaticResource TextSecondary}" />
+                </VerticalStackLayout>
+
+                <VerticalStackLayout BindableLayout.ItemsSource="{Binding Branches}" Spacing="10">
+
+                    <BindableLayout.ItemTemplate>
+                        <DataTemplate>
+                            <Border
+                                Padding="15"
+                                BackgroundColor="White"
+                                Stroke="{StaticResource BorderColor}"
+                                StrokeShape="RoundRectangle 15"
+                                StrokeThickness="1">
+
+                                <VerticalStackLayout Spacing="12">
+                                    <Grid ColumnDefinitions="*,Auto">
+                                        <VerticalStackLayout Spacing="4">
+                                            <Label
+                                                FontAttributes="Bold"
+                                                FontSize="13"
+                                                Text="{Binding Name}"
+                                                TextColor="{StaticResource TextPrimary}" />
+
+                                            <Label
+                                                FontSize="10"
+                                                Text="{Binding Address}"
+                                                TextColor="{StaticResource TextSecondary}" />
+                                        </VerticalStackLayout>
+
+                                        <Border
+                                            Grid.Column="1"
+                                            Padding="9,4"
+                                            BackgroundColor="#E4F1E9"
+                                            StrokeShape="RoundRectangle 9"
+                                            StrokeThickness="0">
+
+                                            <Border.Triggers>
+                                                <DataTrigger
+                                                    Binding="{Binding IsActive}"
+                                                    TargetType="Border"
+                                                    Value="False">
+                                                    <Setter Property="BackgroundColor" Value="#F5E5E3" />
+                                                </DataTrigger>
+                                            </Border.Triggers>
+
+                                            <Label
+                                                FontSize="10"
+                                                Text="فعال"
+                                                TextColor="#397353">
+                                                <Label.Triggers>
+                                                    <DataTrigger
+                                                        Binding="{Binding IsActive}"
+                                                        TargetType="Label"
+                                                        Value="False">
+                                                        <Setter Property="Text" Value="غیرفعال" />
+                                                        <Setter Property="TextColor" Value="#A75454" />
+                                                    </DataTrigger>
+                                                </Label.Triggers>
+                                            </Label>
+                                        </Border>
+                                    </Grid>
+
+                                    <Grid ColumnDefinitions="*,*,*">
+                                        <VerticalStackLayout Spacing="3">
+                                            <Label
+                                                FontAttributes="Bold"
+                                                FontSize="15"
+                                                HorizontalTextAlignment="Center"
+                                                Text="{Binding StaffCount}"
+                                                TextColor="{StaticResource TextPrimary}" />
+                                            <Label
+                                                FontSize="10"
+                                                HorizontalTextAlignment="Center"
+                                                Text="پرسنل"
+                                                TextColor="{StaticResource TextSecondary}" />
+                                        </VerticalStackLayout>
+
+                                        <VerticalStackLayout Grid.Column="1" Spacing="3">
+                                            <Label
+                                                FontAttributes="Bold"
+                                                FontSize="15"
+                                                HorizontalTextAlignment="Center"
+                                                Text="{Binding TodayAppointments}"
+                                                TextColor="{StaticResource TextPrimary}" />
+                                            <Label
+                                                FontSize="10"
+                                                HorizontalTextAlignment="Center"
+                                                Text="نوبت امروز"
+                                                TextColor="{StaticResource TextSecondary}" />
+                                        </VerticalStackLayout>
+
+                                        <VerticalStackLayout Grid.Column="2" Spacing="3">
+                                            <Label
+                                                FontAttributes="Bold"
+                                                FontSize="15"
+                                                HorizontalTextAlignment="Center"
+                                                Text="فعال"
+                                                TextColor="{StaticResource TextPrimary}">
+                                                <Label.Triggers>
+                                                    <DataTrigger
+                                                        Binding="{Binding IsActive}"
+                                                        TargetType="Label"
+                                                        Value="False">
+                                                        <Setter Property="Text" Value="غیرفعال" />
+                                                    </DataTrigger>
+                                                </Label.Triggers>
+                                            </Label>
+                                            <Label
+                                                FontSize="10"
+                                                HorizontalTextAlignment="Center"
+                                                Text="وضعیت"
+                                                TextColor="{StaticResource TextSecondary}" />
+                                        </VerticalStackLayout>
+                                    </Grid>
+                                </VerticalStackLayout>
+                            </Border>
+                        </DataTemplate>
+                    </BindableLayout.ItemTemplate>
+                </VerticalStackLayout>
+            </VerticalStackLayout>
+
+            <!--  Beautician attendance  -->
+            <VerticalStackLayout IsVisible="{Binding IsBeautician}" Spacing="12">
+
+                <VerticalStackLayout Spacing="3">
+                    <Label
+                        FontAttributes="Bold"
+                        FontSize="16"
+                        Text="برنامه حضور امروز"
+                        TextColor="{StaticResource TextPrimary}" />
+
+                    <Label
+                        FontSize="11"
+                        Text="شعبه ونک"
+                        TextColor="{StaticResource TextSecondary}" />
+                </VerticalStackLayout>
+
+                <Border
+                    Padding="15"
+                    BackgroundColor="White"
+                    Stroke="{StaticResource BorderColor}"
+                    StrokeShape="RoundRectangle 15"
+                    StrokeThickness="1">
+
+                    <VerticalStackLayout Spacing="14">
+                        <Grid ColumnDefinitions="*,Auto">
+                            <Label
+                                FontSize="12"
+                                Text="ساعت حضور من"
+                                TextColor="{StaticResource TextSecondary}" />
+                            <Label
+                                Grid.Column="1"
+                                FontAttributes="Bold"
+                                FontSize="12"
+                                Text="{Binding AttendanceTime}"
+                                TextColor="{StaticResource TextPrimary}" />
+                        </Grid>
+
+                        <BoxView HeightRequest="1" Color="{StaticResource BorderColor}" />
+
+                        <Grid ColumnDefinitions="*,Auto">
+                            <Label
+                                FontSize="12"
+                                Text="ساعات کاری شعبه"
+                                TextColor="{StaticResource TextSecondary}" />
+                            <Label
+                                Grid.Column="1"
+                                FontAttributes="Bold"
+                                FontSize="12"
+                                Text="{Binding BranchWorkingHours}"
+                                TextColor="{StaticResource TextPrimary}" />
+                        </Grid>
+                    </VerticalStackLayout>
+                </Border>
+            </VerticalStackLayout>
+
+            <VerticalStackLayout Spacing="12">
+                <VerticalStackLayout Spacing="3">
+                    <Label
+                        FontAttributes="Bold"
+                        FontSize="16"
+                        Text="نوبت‌های امروز"
+                        TextColor="{StaticResource TextPrimary}" />
+
+                    <Label
+                        FontSize="11"
+                        Text="نوبت‌های نزدیک و نیازمند پیگیری"
+                        TextColor="{StaticResource TextSecondary}" />
+                </VerticalStackLayout>
+
+                <VerticalStackLayout BindableLayout.ItemsSource="{Binding Appointments}" Spacing="10">
+
+                    <BindableLayout.ItemTemplate>
+                        <DataTemplate>
+                            <Border
+                                Padding="14"
+                                BackgroundColor="White"
+                                Stroke="{StaticResource BorderColor}"
+                                StrokeShape="RoundRectangle 15"
+                                StrokeThickness="1">
+
+                                <VerticalStackLayout Spacing="9">
+                                    <Grid ColumnDefinitions="*,Auto">
+                                        <VerticalStackLayout Spacing="4">
+                                            <Label
+                                                FontAttributes="Bold"
+                                                FontSize="13"
+                                                Text="{Binding Customer}"
+                                                TextColor="{StaticResource TextPrimary}" />
+
+                                            <Label
+                                                FontSize="10"
+                                                Text="{Binding SpecialistOrService}"
+                                                TextColor="{StaticResource TextSecondary}" />
+
+                                            <Label
+                                                FontSize="10"
+                                                Text="{Binding ServiceOrBranch}"
+                                                TextColor="{StaticResource TextSecondary}" />
+                                        </VerticalStackLayout>
+
+                                        <Border
+                                            Grid.Column="1"
+                                            Padding="8,4"
+                                            BackgroundColor="#E4F1E9"
+                                            StrokeShape="RoundRectangle 8"
+                                            StrokeThickness="0">
+
+                                            <Label
+                                                FontSize="9"
+                                                Text="{Binding Status}"
+                                                TextColor="#397353" />
+                                        </Border>
+                                    </Grid>
+
+                                    <BoxView HeightRequest="1" Color="{StaticResource BorderColor}" />
+
+                                    <Grid ColumnDefinitions="*,Auto">
+                                        <Label
+                                            FontSize="11"
+                                            Text="{Binding BranchOrTime}"
+                                            TextColor="{StaticResource TextSecondary}" />
+
+                                        <Label
+                                            Grid.Column="1"
+                                            FontAttributes="Bold"
+                                            FontSize="11"
+                                            Text="{Binding TimeOrPrice}"
+                                            TextColor="{StaticResource PrimaryColor}" />
+                                    </Grid>
+                                </VerticalStackLayout>
+                            </Border>
+                        </DataTemplate>
+                    </BindableLayout.ItemTemplate>
+                </VerticalStackLayout>
+            </VerticalStackLayout>
+
+            <!--  Owner requests  -->
+            <VerticalStackLayout IsVisible="{Binding IsOwner}" Spacing="12">
+
+                <VerticalStackLayout Spacing="3">
+                    <Label
+                        FontAttributes="Bold"
+                        FontSize="16"
+                        Text="درخواست‌های همکاری"
+                        TextColor="{StaticResource TextPrimary}" />
+
+                    <Label
+                        FontSize="11"
+                        Text="متخصصانی که منتظر بررسی درخواستشان هستند"
+                        TextColor="{StaticResource TextSecondary}" />
+                </VerticalStackLayout>
+
+                <VerticalStackLayout BindableLayout.ItemsSource="{Binding Requests}" Spacing="10">
+
+                    <BindableLayout.ItemTemplate>
+                        <DataTemplate>
+                            <Border
+                                Padding="14"
+                                BackgroundColor="White"
+                                Stroke="{StaticResource BorderColor}"
+                                StrokeShape="RoundRectangle 15"
+                                StrokeThickness="1">
+
+                                <VerticalStackLayout Spacing="5">
+                                    <Label
+                                        FontAttributes="Bold"
+                                        FontSize="13"
+                                        Text="{Binding Name}"
+                                        TextColor="{StaticResource TextPrimary}" />
+
+                                    <Label
+                                        FontSize="11"
+                                        Text="{Binding Specialty}"
+                                        TextColor="{StaticResource TextSecondary}" />
+
+                                    <Grid ColumnDefinitions="*,Auto">
+                                        <Label
+                                            FontSize="10"
+                                            Text="{Binding Experience}"
+                                            TextColor="{StaticResource TextSecondary}" />
+
+                                        <Label
+                                            Grid.Column="1"
+                                            FontSize="10"
+                                            Text="{Binding Branch}"
+                                            TextColor="{StaticResource PrimaryColor}" />
+                                    </Grid>
+                                </VerticalStackLayout>
+                            </Border>
+                        </DataTemplate>
+                    </BindableLayout.ItemTemplate>
+                </VerticalStackLayout>
+            </VerticalStackLayout>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentView>

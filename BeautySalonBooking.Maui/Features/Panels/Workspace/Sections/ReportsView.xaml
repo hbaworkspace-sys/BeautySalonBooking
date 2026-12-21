@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView
+    x:Class="BeautySalonBooking.Maui.Features.Panels.Workspace.Sections.ReportsView"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="16" Spacing="15">
+
+            <Label
+                FontAttributes="Bold"
+                FontFamily="Sans"
+                FontSize="21"
+                Text="گزارش‌های مجموعه"
+                TextColor="#302923" />
+
+            <Border
+                Padding="15"
+                BackgroundColor="#704D40"
+                StrokeThickness="0">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="17" />
+                </Border.StrokeShape>
+                <VerticalStackLayout Spacing="4">
+                    <Label
+                        FontFamily="Sans"
+                        FontSize="12"
+                        Text="نمای کلی عملکرد مجموعه"
+                        TextColor="#F0E6E0" />
+                    <Label
+                        FontAttributes="Bold"
+                        FontFamily="Sans"
+                        FontSize="17"
+                        Text="شاخص‌های خلاصه مدیریتی"
+                        TextColor="White" />
+                </VerticalStackLayout>
+            </Border>
+
+            <ActivityIndicator IsRunning="{Binding IsLoading}" IsVisible="{Binding IsLoading}" />
+
+            <Label
+                FontFamily="Sans"
+                Text="{Binding ErrorMessage}"
+                TextColor="#A75454" />
+
+            <Grid
+                BindableLayout.ItemsSource="{Binding Reports}"
+                ColumnDefinitions="*,*"
+                ColumnSpacing="11"
+                RowSpacing="11">
+                <BindableLayout.ItemTemplate>
+                    <DataTemplate>
+                        <Border
+                            Padding="14"
+                            BackgroundColor="White"
+                            Stroke="#EEE7E2">
+                            <Border.StrokeShape>
+                                <RoundRectangle CornerRadius="16" />
+                            </Border.StrokeShape>
+
+                            <VerticalStackLayout Spacing="8">
+                                <Label
+                                    FontSize="23"
+                                    Text="{Binding Glyph}"
+                                    TextColor="#A17C68" />
+                                <Label
+                                    FontAttributes="Bold"
+                                    FontFamily="Sans"
+                                    FontSize="23"
+                                    Text="{Binding Value}"
+                                    TextColor="#704D40" />
+                                <Label
+                                    FontAttributes="Bold"
+                                    FontFamily="Sans"
+                                    FontSize="12"
+                                    Text="{Binding Title}"
+                                    TextColor="#302923" />
+                                <Label
+                                    FontFamily="Sans"
+                                    FontSize="10"
+                                    Text="{Binding Description}"
+                                    TextColor="#87786F" />
+                            </VerticalStackLayout>
+                        </Border>
+                    </DataTemplate>
+                </BindableLayout.ItemTemplate>
+            </Grid>
+
+            <Border
+                Padding="13"
+                BackgroundColor="#F7F2EE"
+                StrokeThickness="0">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="13" />
+                </Border.StrokeShape>
+                <Label
+                    FontFamily="Sans"
+                    FontSize="11"
+                    Text="اطلاعات این صفحه نمونه هستند. گزارش مالی و نمودارهای تحلیلی پس از اتصال به داده‌های واقعی اضافه خواهند شد."
+                    TextColor="#766B64" />
+            </Border>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentView>

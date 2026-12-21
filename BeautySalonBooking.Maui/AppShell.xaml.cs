@@ -1,6 +1,8 @@
 ﻿using BeautySalonBooking.Maui.Common.Navigation;
 using BeautySalonBooking.Maui.Features.Auth.Views;
 using BeautySalonBooking.Maui.Features.Booking.Views;
+using BeautySalonBooking.Maui.Features.Panels.RoleSelection.Views;
+using BeautySalonBooking.Maui.Features.Panels.Workspace.Views;
 using BeautySalonBooking.Maui.Features.Profile.Views;
 using BeautySalonBooking.Maui.Features.Splash.Views;
 using BeautySalonBooking.Maui.Features.WorkFlows.Upgrade.Views;
@@ -46,5 +48,9 @@ public partial class AppShell : Shell
         Routing.RegisterRoute(AppRoutes.UpgradeAccount, typeof(UpgradeAccountPage));
         Routing.RegisterRoute(AppRoutes.RegistrationWizard, typeof(RegistrationWizardPage));
         Routing.RegisterRoute(AppRoutes.UpgradeResult, typeof(UpgradeResultPage));
+
+        //PANELS
+        Routing.RegisterRoute(AppRoutes.RoleSelection, typeof(RoleSelectionPage));
+        Routing.RegisterRoute(AppRoutes.PanelWorkspace, typeof(WorkspacePage));
     }
 }

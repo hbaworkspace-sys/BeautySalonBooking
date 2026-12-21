@@ -48,4 +48,9 @@ public interface INavigationService
     Task GoToUpgradeAccountAsync();
     Task GoToRegistrationWizardAsync(UpgradeType type);
     Task GoToRegistrationResultAsync(RegistrationResultModel model);
+
+
+    // Panels
+    Task GoToRoleSelectionAsync();
+    Task GoToPanelWorkspaceAsync(string roleCode);
 }

@@ -1,0 +1,229 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="BeautySalonBooking.Maui.Features.Panels.RoleSelection.Views.RoleSelectionPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:models="clr-namespace:BeautySalonBooking.Maui.Features.Panels.Models"
+    xmlns:vm="clr-namespace:BeautySalonBooking.Maui.Features.Panels.RoleSelection.ViewModels"
+    x:DataType="vm:RoleSelectionViewModel"
+    BackgroundColor="#FAF7F3"
+    FlowDirection="RightToLeft"
+    Shell.NavBarIsVisible="False">
+
+    <ContentPage.Resources>
+        <Color x:Key="Primary">#76534B</Color>
+        <Color x:Key="PrimaryDark">#594039</Color>
+        <Color x:Key="PrimarySoft">#EDE0D6</Color>
+
+        <Color x:Key="PageBackground">#FAF7F3</Color>
+        <Color x:Key="Surface">#FFFEFC</Color>
+        <Color x:Key="SurfaceSoft">#F4ECE6</Color>
+
+        <Color x:Key="TextPrimary">#382D29</Color>
+        <Color x:Key="TextSecondary">#8A7770</Color>
+        <Color x:Key="BorderColor">#E9DED6</Color>
+    </ContentPage.Resources>
+
+    <ScrollView VerticalScrollBarVisibility="Never">
+        <VerticalStackLayout Padding="22,34,22,28" Spacing="0">
+
+            <!--  Header  -->
+            <VerticalStackLayout HorizontalOptions="Center" Spacing="10">
+
+                <Border
+                    BackgroundColor="{StaticResource PrimarySoft}"
+                    HeightRequest="54"
+                    HorizontalOptions="Center"
+                    StrokeShape="RoundRectangle 18"
+                    StrokeThickness="0"
+                    WidthRequest="54">
+
+                    <Label
+                        FontSize="25"
+                        HorizontalOptions="Center"
+                        Text="✦"
+                        TextColor="{StaticResource Primary}"
+                        VerticalOptions="Center" />
+                </Border>
+
+                <Label
+                    FontAttributes="Bold"
+                    FontSize="12"
+                    HorizontalTextAlignment="Center"
+                    Text="سامانه جامع مدیریت کسب و کار کاتی تو"
+                    TextColor="{StaticResource Primary}" />
+
+                <Label
+                    Margin="0,10,0,0"
+                    FontAttributes="Bold"
+                    FontSize="23"
+                    HorizontalTextAlignment="Center"
+                    Text="به فضای کاری خود خوش آمدید"
+                    TextColor="{StaticResource TextPrimary}" />
+
+            </VerticalStackLayout>
+
+            <BoxView HeightRequest="26" Opacity="0" />
+
+            <!--  Section title  -->
+            <Label
+                FontAttributes="Bold"
+                FontSize="14"
+                HorizontalTextAlignment="Start"
+                Text="انتخاب پنل کاری"
+                TextColor="{StaticResource TextPrimary}" />
+
+            <Label
+                Margin="0,5,0,16"
+                FontSize="11"
+                Text="شما می‌توانید متناسب با سطح دسترسی خود وارد پنل شوید."
+                TextColor="{StaticResource TextSecondary}" />
+
+            <!--  Role Cards  -->
+            <VerticalStackLayout BindableLayout.ItemsSource="{Binding Roles}" Spacing="13">
+
+                <BindableLayout.ItemTemplate>
+                    <DataTemplate x:DataType="models:PanelRole">
+
+                        <Border
+                            Padding="16"
+                            BackgroundColor="{StaticResource Surface}"
+                            Stroke="{StaticResource BorderColor}"
+                            StrokeShape="RoundRectangle 19"
+                            StrokeThickness="1">
+
+                            <VerticalStackLayout Spacing="11">
+
+                                <!--  Icon and role  -->
+                                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+
+                                    <VerticalStackLayout
+                                        Grid.Column="0"
+                                        Spacing="5"
+                                        VerticalOptions="Center">
+
+                                        <Label
+                                            FontAttributes="Bold"
+                                            FontSize="16"
+                                            Text="{Binding Title}"
+                                            TextColor="{StaticResource TextPrimary}" />
+                                    </VerticalStackLayout>
+
+                                    <Border
+                                        Grid.Column="1"
+                                        BackgroundColor="{StaticResource PrimarySoft}"
+                                        HeightRequest="42"
+                                        StrokeShape="RoundRectangle 13"
+                                        StrokeThickness="0"
+                                        VerticalOptions="Center"
+                                        WidthRequest="42">
+
+                                        <Label
+                                            FontSize="20"
+                                            HorizontalOptions="Center"
+                                            Text="✦"
+                                            TextColor="{StaticResource Primary}"
+                                            VerticalOptions="Center" />
+
+                                    </Border>
+
+                                </Grid>
+
+                                <!--  Description  -->
+                                <Label
+                                    FontSize="11"
+                                    LineHeight="1.5"
+                                    Text="{Binding Description}"
+                                    TextColor="{StaticResource TextSecondary}" />
+
+                                <Button
+                                    Grid.Column="0"
+                                    Padding="17,9"
+                                    BackgroundColor="{StaticResource Primary}"
+                                    Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.SelectRoleCommand}"
+                                    CommandParameter="{Binding .}"
+                                    CornerRadius="10"
+                                    FontAttributes="Bold"
+                                    FontFamily="Sans"
+                                    FontSize="11"
+                                    MinimumHeightRequest="36"
+                                    Text="ورود"
+                                    TextColor="White" />
+
+                            </VerticalStackLayout>
+
+                        </Border>
+
+                    </DataTemplate>
+                </BindableLayout.ItemTemplate>
+
+            </VerticalStackLayout>
+
+            <!--  Loading  -->
+            <ActivityIndicator
+                Margin="0,18,0,0"
+                HorizontalOptions="Center"
+                IsRunning="{Binding IsBusy}"
+                IsVisible="{Binding IsBusy}"
+                Color="{StaticResource Primary}" />
+
+            <!--  Security information  -->
+            <Border
+                Margin="0,24,0,0"
+                Padding="14"
+                BackgroundColor="{StaticResource SurfaceSoft}"
+                Stroke="{StaticResource BorderColor}"
+                StrokeShape="RoundRectangle 16"
+                StrokeThickness="1">
+
+                <HorizontalStackLayout Spacing="11">
+
+                    <Border
+                        BackgroundColor="{StaticResource PrimarySoft}"
+                        HeightRequest="34"
+                        StrokeShape="RoundRectangle 11"
+                        StrokeThickness="0"
+                        WidthRequest="34">
+
+                        <Label
+                            FontAttributes="Bold"
+                            FontSize="18"
+                            HorizontalOptions="Center"
+                            Text="✓"
+                            TextColor="{StaticResource Primary}"
+                            VerticalOptions="Center" />
+
+                    </Border>
+
+                    <VerticalStackLayout Spacing="4" VerticalOptions="Center">
+
+                        <Label
+                            FontAttributes="Bold"
+                            FontSize="12"
+                            Text="دسترسی امن و اختصاصی"
+                            TextColor="{StaticResource TextPrimary}" />
+
+                        <Label
+                            FontSize="10"
+                            LineHeight="1.4"
+                            Text="امکانات هر پنل متناسب با نقش و سطح دسترسی شما نمایش داده می‌شود."
+                            TextColor="{StaticResource TextSecondary}" />
+
+                    </VerticalStackLayout>
+
+                </HorizontalStackLayout>
+
+            </Border>
+
+            <!--  Footer  -->
+            <Label
+                Margin="0,24,0,0"
+                FontSize="10"
+                HorizontalTextAlignment="Center"
+                Text="محیط مدیریت یکپارچه سالن‌های زیبایی"
+                TextColor="{StaticResource TextSecondary}" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

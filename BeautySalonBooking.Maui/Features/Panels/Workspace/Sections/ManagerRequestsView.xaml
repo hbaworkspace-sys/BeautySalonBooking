@@ -1,0 +1,189 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView
+    x:Class="BeautySalonBooking.Maui.Features.Panels.Workspace.Sections.ManagerRequestsView"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    FlowDirection="RightToLeft">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="16" Spacing="18">
+
+            <VerticalStackLayout Spacing="5">
+                <Label
+                    FontAttributes="Bold"
+                    FontSize="22"
+                    Text="درخواست‌های همکاری"
+                    TextColor="{StaticResource TextPrimary}" />
+
+                <Label
+                    FontSize="13"
+                    Text="درخواست متخصصانی که متقاضی همکاری با مجموعه هستند"
+                    TextColor="{StaticResource TextSecondary}" />
+            </VerticalStackLayout>
+
+            <ActivityIndicator
+                IsRunning="{Binding IsLoading}"
+                IsVisible="{Binding IsLoading}"
+                Color="{StaticResource Primary}" />
+
+            <Label
+                IsVisible="{Binding ErrorMessage, Converter={StaticResource StringNotNullConverter}}"
+                Text="{Binding ErrorMessage}"
+                TextColor="{StaticResource Danger}" />
+
+            <Border
+                Padding="14"
+                BackgroundColor="{StaticResource PageBackground}"
+                StrokeThickness="0">
+
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="14" />
+                </Border.StrokeShape>
+
+                <Grid ColumnDefinitions="*,Auto">
+                    <VerticalStackLayout Spacing="4">
+                        <Label
+                            FontSize="12"
+                            Text="درخواست‌های در انتظار بررسی"
+                            TextColor="{StaticResource TextSecondary}" />
+
+                        <Label
+                            FontAttributes="Bold"
+                            FontSize="22"
+                            Text="{Binding Requests.Count}"
+                            TextColor="{StaticResource Primary}" />
+                    </VerticalStackLayout>
+
+                    <Label
+                        Grid.Column="1"
+                        FontSize="11"
+                        Text="در انتظار بررسی"
+                        TextColor="{StaticResource Primary}"
+                        VerticalOptions="Center" />
+                </Grid>
+            </Border>
+
+            <VerticalStackLayout BindableLayout.ItemsSource="{Binding Requests}" Spacing="12">
+
+                <BindableLayout.EmptyView>
+                    <VerticalStackLayout
+                        Padding="20"
+                        HorizontalOptions="Center"
+                        Spacing="8">
+
+                        <Label
+                            FontSize="14"
+                            HorizontalTextAlignment="Center"
+                            Text="درخواستی وجود ندارد."
+                            TextColor="{StaticResource TextSecondary}" />
+
+                    </VerticalStackLayout>
+                </BindableLayout.EmptyView>
+
+                <BindableLayout.ItemTemplate>
+                    <DataTemplate>
+                        <Border
+                            Padding="15"
+                            BackgroundColor="{StaticResource Surface}"
+                            Stroke="{StaticResource Border}"
+                            StrokeThickness="1">
+
+                            <Border.StrokeShape>
+                                <RoundRectangle CornerRadius="16" />
+                            </Border.StrokeShape>
+
+                            <VerticalStackLayout Spacing="10">
+
+                                <Grid ColumnDefinitions="*,Auto">
+                                    <VerticalStackLayout Spacing="4">
+                                        <Label
+                                            FontAttributes="Bold"
+                                            FontSize="15"
+                                            Text="{Binding PersonFullName}"
+                                            TextColor="{StaticResource TextPrimary}" />
+
+                                        <Label
+                                            FontSize="12"
+                                            Text="{Binding DisplayName}"
+                                            TextColor="{StaticResource TextSecondary}" />
+                                    </VerticalStackLayout>
+
+                                    <Border
+                                        Grid.Column="1"
+                                        Padding="9,5"
+                                        BackgroundColor="{StaticResource PageBackground}"
+                                        StrokeThickness="0"
+                                        VerticalOptions="Start">
+
+                                        <Border.StrokeShape>
+                                            <RoundRectangle CornerRadius="8" />
+                                        </Border.StrokeShape>
+
+                                        <Label
+                                            FontSize="10"
+                                            Text="در انتظار"
+                                            TextColor="{StaticResource Primary}" />
+                                    </Border>
+                                </Grid>
+
+                                <BoxView BackgroundColor="{StaticResource Border}" HeightRequest="1" />
+
+                                <Grid ColumnDefinitions="*,Auto">
+                                    <Label
+                                        FontSize="11"
+                                        Text="کد پیگیری"
+                                        TextColor="{StaticResource TextSecondary}" />
+
+                                    <Label
+                                        Grid.Column="1"
+                                        FontSize="11"
+                                        Text="{Binding TrackingCode}"
+                                        TextColor="{StaticResource TextPrimary}" />
+                                </Grid>
+
+                                <Grid ColumnDefinitions="*,Auto">
+                                    <Label
+                                        FontSize="11"
+                                        Text="تاریخ ثبت"
+                                        TextColor="{StaticResource TextSecondary}" />
+
+                                    <Label
+                                        Grid.Column="1"
+                                        FontSize="11"
+                                        Text="{Binding SubmittedAt, StringFormat='{0:yyyy/MM/dd HH:mm}'}"
+                                        TextColor="{StaticResource TextPrimary}" />
+                                </Grid>
+
+                                <Label
+                                    FontAttributes="Bold"
+                                    FontSize="12"
+                                    Text="خدمات انتخاب‌شده"
+                                    TextColor="{StaticResource TextPrimary}" />
+
+                                <VerticalStackLayout BindableLayout.ItemsSource="{Binding SelectedServiceTitles}" Spacing="5">
+
+                                    <BindableLayout.ItemTemplate>
+                                        <DataTemplate>
+                                            <Label
+                                                FontSize="12"
+                                                Text="{Binding .}"
+                                                TextColor="{StaticResource TextSecondary}" />
+                                        </DataTemplate>
+                                    </BindableLayout.ItemTemplate>
+                                </VerticalStackLayout>
+
+                            </VerticalStackLayout>
+                        </Border>
+                    </DataTemplate>
+                </BindableLayout.ItemTemplate>
+            </VerticalStackLayout>
+
+            <Label
+                FontSize="11"
+                HorizontalTextAlignment="Center"
+                Text="عملیات تأیید و رد پس از آماده‌شدن API درخواست‌ها اضافه خواهد شد."
+                TextColor="{StaticResource TextMuted}" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentView>

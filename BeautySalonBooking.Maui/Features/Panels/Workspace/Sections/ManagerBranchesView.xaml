@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView
+    x:Class="BeautySalonBooking.Maui.Features.Panels.Workspace.Sections.ManagerBranchesView"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    FlowDirection="RightToLeft">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="16" Spacing="18">
+
+            <VerticalStackLayout Spacing="5">
+                <Label
+                    FontAttributes="Bold"
+                    FontSize="22"
+                    Text="مدیریت شعب"
+                    TextColor="{StaticResource TextPrimary}" />
+
+                <Label
+                    FontSize="13"
+                    Text="نمای کلی شعب و عملکرد روزانه آن‌ها"
+                    TextColor="{StaticResource TextSecondary}" />
+            </VerticalStackLayout>
+
+            <ActivityIndicator
+                IsRunning="{Binding IsLoading}"
+                IsVisible="{Binding IsLoading}"
+                Color="{StaticResource Primary}" />
+
+            <Label
+                IsVisible="{Binding ErrorMessage, Converter={StaticResource StringNotNullConverter}}"
+                Text="{Binding ErrorMessage}"
+                TextColor="{StaticResource Danger}" />
+
+            <Label
+                FontAttributes="Bold"
+                FontSize="14"
+                Text="{Binding Branches.Count, StringFormat='تعداد شعب ثبت‌شده: {0}'}"
+                TextColor="{StaticResource TextPrimary}" />
+
+            <VerticalStackLayout BindableLayout.ItemsSource="{Binding Branches}" Spacing="12">
+
+                <BindableLayout.ItemTemplate>
+                    <DataTemplate>
+                        <Border
+                            Padding="16"
+                            BackgroundColor="{StaticResource Surface}"
+                            Stroke="{StaticResource Border}"
+                            StrokeThickness="1">
+
+                            <Border.StrokeShape>
+                                <RoundRectangle CornerRadius="16" />
+                            </Border.StrokeShape>
+
+                            <VerticalStackLayout Spacing="12">
+
+                                <Grid ColumnDefinitions="*,Auto">
+                                    <VerticalStackLayout Spacing="5">
+                                        <Label
+                                            FontAttributes="Bold"
+                                            FontSize="16"
+                                            Text="{Binding Title}"
+                                            TextColor="{StaticResource TextPrimary}" />
+
+                                        <Label
+                                            FontSize="12"
+                                            Text="{Binding Description}"
+                                            TextColor="{StaticResource TextSecondary}" />
+                                    </VerticalStackLayout>
+
+                                    <Border
+                                        Grid.Column="1"
+                                        Padding="10,6"
+                                        BackgroundColor="{StaticResource PageBackground}"
+                                        StrokeThickness="0"
+                                        VerticalOptions="Start">
+
+                                        <Border.StrokeShape>
+                                            <RoundRectangle CornerRadius="10" />
+                                        </Border.StrokeShape>
+
+                                        <Label
+                                            FontSize="11"
+                                            Text="شعبه"
+                                            TextColor="{StaticResource Primary}" />
+                                    </Border>
+                                </Grid>
+
+                                <BoxView BackgroundColor="{StaticResource Border}" HeightRequest="1" />
+
+                                <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+
+                                    <VerticalStackLayout Spacing="4">
+                                        <Label
+                                            FontSize="11"
+                                            Text="تعداد پرسنل"
+                                            TextColor="{StaticResource TextSecondary}" />
+
+                                        <Label
+                                            FontAttributes="Bold"
+                                            FontSize="18"
+                                            Text="{Binding StaffCount}"
+                                            TextColor="{StaticResource TextPrimary}" />
+                                    </VerticalStackLayout>
+
+                                    <VerticalStackLayout Grid.Column="1" Spacing="4">
+
+                                        <Label
+                                            FontSize="11"
+                                            Text="نوبت‌های امروز"
+                                            TextColor="{StaticResource TextSecondary}" />
+
+                                        <Label
+                                            FontAttributes="Bold"
+                                            FontSize="18"
+                                            Text="{Binding TodayAppointmentCount}"
+                                            TextColor="{StaticResource TextPrimary}" />
+                                    </VerticalStackLayout>
+                                </Grid>
+
+                            </VerticalStackLayout>
+                        </Border>
+                    </DataTemplate>
+                </BindableLayout.ItemTemplate>
+            </VerticalStackLayout>
+
+            <Label
+                FontSize="11"
+                HorizontalTextAlignment="Center"
+                Text="اطلاعات این صفحه در حال حاضر آزمایشی است."
+                TextColor="{StaticResource TextMuted}" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentView>

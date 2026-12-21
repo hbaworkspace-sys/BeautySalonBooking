@@ -55,87 +55,87 @@ public partial class RegistrationWizardViewModel
 
     private bool ValidatePersonalInformation()
     {
-        ValidationMessage = null;
+        //ValidationMessage = null;
 
-        var info = PersonalInformation;
+        //var info = PersonalInformation;
 
-        if (string.IsNullOrWhiteSpace(info.FirstName))
-        {
-            ValidationMessage = "لطفاً نام خود را وارد کنید.";
-            return false;
-        }
-
-        if (string.IsNullOrWhiteSpace(info.LastName))
-        {
-            ValidationMessage = "لطفاً نام خانوادگی خود را وارد کنید.";
-            return false;
-        }
-
-        if (string.IsNullOrWhiteSpace(info.FatherName))
-        {
-            ValidationMessage = "لطفاً نام پدر خود را وارد کنید.";
-            return false;
-        }
-
-        //var nationalCode = NormalizeDigits(info.NationalCode);
-
-        //if (nationalCode.Length != 10)
+        //if (string.IsNullOrWhiteSpace(info.FirstName))
         //{
-        //    ValidationMessage = "کد ملی باید ۱۰ رقم باشد.";
+        //    ValidationMessage = "لطفاً نام خود را وارد کنید.";
         //    return false;
         //}
 
-        //var mobileNumber = NormalizeDigits(info.MobileNumber);
-
-        //if (mobileNumber.Length != 11 ||
-        //    !mobileNumber.StartsWith("9"))
+        //if (string.IsNullOrWhiteSpace(info.LastName))
         //{
-        //    ValidationMessage = "شماره موبایل معتبر نیست.";
+        //    ValidationMessage = "لطفاً نام خانوادگی خود را وارد کنید.";
         //    return false;
         //}
 
-        var birthCertificateNumber = NormalizeDigits(info.BirthCertificateNumber);
+        //if (string.IsNullOrWhiteSpace(info.FatherName))
+        //{
+        //    ValidationMessage = "لطفاً نام پدر خود را وارد کنید.";
+        //    return false;
+        //}
 
-        if (birthCertificateNumber.Length == 0)
-        {
-            ValidationMessage = "لطفاً شماره شناسنامه خود را وارد کنید.";
-            return false;
-        }
-        if (string.IsNullOrWhiteSpace(info.BirthCertificateSerial))
-        {
-            ValidationMessage = "لطفاً شماره سریال خود را وارد کنید.";
-            return false;
-        }
-        // ایمیل اختیاری است؛ اما در صورت ورود باید معتبر باشد.
-        if (!string.IsNullOrWhiteSpace(info.Email) &&
-            !MailAddress.TryCreate(info.Email.Trim(), out _))
-        {
-            ValidationMessage = "آدرس ایمیل واردشده معتبر نیست.";
-            return false;
-        }
+        ////var nationalCode = NormalizeDigits(info.NationalCode);
+
+        ////if (nationalCode.Length != 10)
+        ////{
+        ////    ValidationMessage = "کد ملی باید ۱۰ رقم باشد.";
+        ////    return false;
+        ////}
+
+        ////var mobileNumber = NormalizeDigits(info.MobileNumber);
+
+        ////if (mobileNumber.Length != 11 ||
+        ////    !mobileNumber.StartsWith("9"))
+        ////{
+        ////    ValidationMessage = "شماره موبایل معتبر نیست.";
+        ////    return false;
+        ////}
+
+        //var birthCertificateNumber = NormalizeDigits(info.BirthCertificateNumber);
+
+        //if (birthCertificateNumber.Length == 0)
+        //{
+        //    ValidationMessage = "لطفاً شماره شناسنامه خود را وارد کنید.";
+        //    return false;
+        //}
+        //if (string.IsNullOrWhiteSpace(info.BirthCertificateSerial))
+        //{
+        //    ValidationMessage = "لطفاً شماره سریال خود را وارد کنید.";
+        //    return false;
+        //}
+        //// ایمیل اختیاری است؛ اما در صورت ورود باید معتبر باشد.
+        //if (!string.IsNullOrWhiteSpace(info.Email) &&
+        //    !MailAddress.TryCreate(info.Email.Trim(), out _))
+        //{
+        //    ValidationMessage = "آدرس ایمیل واردشده معتبر نیست.";
+        //    return false;
+        //}
 
         return true;
     }
 
     private bool ValidateIdentityVerification()
     {
-        ValidationMessage = null;
+        //ValidationMessage = null;
 
-        if (IsLoadingRequiredDocuments)
-        {
-            ValidationMessage =
-                "لطفاً منتظر دریافت مدارک موردنیاز بمانید.";
+        //if (IsLoadingRequiredDocuments)
+        //{
+        //    ValidationMessage =
+        //        "لطفاً منتظر دریافت مدارک موردنیاز بمانید.";
 
-            return false;
-        }
+        //    return false;
+        //}
 
-        if (IdentityDocuments.Count == 0)
-        {
-            ValidationMessage =
-                "مدارک احراز هویت دریافت نشده‌اند. لطفاً دوباره تلاش کنید.";
+        //if (IdentityDocuments.Count == 0)
+        //{
+        //    ValidationMessage =
+        //        "مدارک احراز هویت دریافت نشده‌اند. لطفاً دوباره تلاش کنید.";
 
-            return false;
-        }
+        //    return false;
+        //}
 
         return ValidateRequiredDocuments(
             IdentityDocuments,
@@ -144,27 +144,27 @@ public partial class RegistrationWizardViewModel
 
     private bool ValidateOrganizationRegistration()
     {
-        ValidationMessage = null;
+        //ValidationMessage = null;
 
-        var info = OrganizationInformation;
+        //var info = OrganizationInformation;
 
-        if (string.IsNullOrWhiteSpace(info.Title))
-        {
-            ValidationMessage = "لطفاً نام سازمان را وارد کنید.";
-            return false;
-        }
+        //if (string.IsNullOrWhiteSpace(info.Title))
+        //{
+        //    ValidationMessage = "لطفاً نام سازمان را وارد کنید.";
+        //    return false;
+        //}
 
-        if (info.SelectedTypeOption is null)
-        {
-            ValidationMessage = "لطفاً نوع سازمان را انتخاب کنید.";
-            return false;
-        }
+        //if (info.SelectedTypeOption is null)
+        //{
+        //    ValidationMessage = "لطفاً نوع سازمان را انتخاب کنید.";
+        //    return false;
+        //}
 
-        if (string.IsNullOrWhiteSpace(info.LicenseNumber))
-        {
-            ValidationMessage = "لطفاً شماره مجوز کسب‌وکار را وارد کنید.";
-            return false;
-        }
+        //if (string.IsNullOrWhiteSpace(info.LicenseNumber))
+        //{
+        //    ValidationMessage = "لطفاً شماره مجوز کسب‌وکار را وارد کنید.";
+        //    return false;
+        //}
 
         // اعتبارسنجی مدارک الزامی سازمان
         return ValidateRequiredDocuments(
@@ -176,39 +176,39 @@ public partial class RegistrationWizardViewModel
     {
         ValidationMessage = null;
 
-        var location = OrganizationLocation;
+        //    var location = OrganizationLocation;
 
-        if (location.Country is null)
-        {
-            ValidationMessage = "لطفاً کشور را انتخاب کنید.";
-            return false;
-        }
+        //    if (location.Country is null)
+        //    {
+        //        ValidationMessage = "لطفاً کشور را انتخاب کنید.";
+        //        return false;
+        //    }
 
-        if (location.Province is null)
-        {
-            ValidationMessage = "لطفاً استان را انتخاب کنید.";
-            return false;
-        }
+        //    if (location.Province is null)
+        //    {
+        //        ValidationMessage = "لطفاً استان را انتخاب کنید.";
+        //        return false;
+        //    }
 
-        if (location.County is null)
-        {
-            ValidationMessage = "لطفاً شهرستان را انتخاب کنید.";
-            return false;
-        }
+        //    if (location.County is null)
+        //    {
+        //        ValidationMessage = "لطفاً شهرستان را انتخاب کنید.";
+        //        return false;
+        //    }
 
-        if (string.IsNullOrWhiteSpace(location.FullAddress))
-        {
-            ValidationMessage = "لطفاً نشانی کامل سازمان را وارد کنید.";
-            return false;
-        }
+        //    if (string.IsNullOrWhiteSpace(location.FullAddress))
+        //    {
+        //        ValidationMessage = "لطفاً نشانی کامل سازمان را وارد کنید.";
+        //        return false;
+        //    }
 
-        var postalCode = NormalizeDigits(location.PostalCode);
+        //    var postalCode = NormalizeDigits(location.PostalCode);
 
-        if (postalCode.Length != 10)
-        {
-            ValidationMessage = "کد پستی باید ۱۰ رقم باشد.";
-            return false;
-        }
+        //    if (postalCode.Length != 10)
+        //    {
+        //        ValidationMessage = "کد پستی باید ۱۰ رقم باشد.";
+        //        return false;
+        //    }
 
         return true;
     }
@@ -217,25 +217,25 @@ public partial class RegistrationWizardViewModel
     {
         ValidationMessage = null;
 
-        var branch = MainBranchInformation;
+        //var branch = MainBranchInformation;
 
-        if (string.IsNullOrWhiteSpace(branch.BranchName))
-        {
-            ValidationMessage = "لطفاً نام شعبه اصلی را وارد کنید.";
-            return false;
-        }
+        //if (string.IsNullOrWhiteSpace(branch.BranchName))
+        //{
+        //    ValidationMessage = "لطفاً نام شعبه اصلی را وارد کنید.";
+        //    return false;
+        //}
 
-        if (string.IsNullOrWhiteSpace(branch.PhoneNumber))
-        {
-            ValidationMessage = "لطفاً شماره تماس شعبه را وارد کنید.";
-            return false;
-        }
+        //if (string.IsNullOrWhiteSpace(branch.PhoneNumber))
+        //{
+        //    ValidationMessage = "لطفاً شماره تماس شعبه را وارد کنید.";
+        //    return false;
+        //}
 
-        if (string.IsNullOrWhiteSpace(branch.Address))
-        {
-            ValidationMessage = "لطفاً نشانی شعبه را وارد کنید.";
-            return false;
-        }
+        //if (string.IsNullOrWhiteSpace(branch.Address))
+        //{
+        //    ValidationMessage = "لطفاً نشانی شعبه را وارد کنید.";
+        //    return false;
+        //}
 
         //if (!branch.WorkingDays.Any(x => x.IsSelected))
         //{
@@ -261,23 +261,23 @@ public partial class RegistrationWizardViewModel
     {
         ValidationMessage = null;
 
-        var info = ProfessionalInformation;
+        //var info = ProfessionalInformation;
 
-        if (string.IsNullOrWhiteSpace(info.DisplayName))
-        {
-            ValidationMessage =
-                "لطفاً نام نمایشی خود را وارد کنید.";
+        //if (string.IsNullOrWhiteSpace(info.DisplayName))
+        //{
+        //    ValidationMessage =
+        //        "لطفاً نام نمایشی خود را وارد کنید.";
 
-            return false;
-        }
+        //    return false;
+        //}
 
-        if (string.IsNullOrEmpty(info.YearsOfExperience))
-        {
-            ValidationMessage =
-                "لطفاً میزان سابقه فعالیت خود را انتخاب کنید.";
+        //if (string.IsNullOrEmpty(info.YearsOfExperience))
+        //{
+        //    ValidationMessage =
+        //        "لطفاً میزان سابقه فعالیت خود را انتخاب کنید.";
 
-            return false;
-        }
+        //    return false;
+        //}
 
         // بیوگرافی، تصویر پروفایل و گواهینامه‌ها اختیاری هستند.
 
@@ -291,43 +291,44 @@ public partial class RegistrationWizardViewModel
     {
         ValidationMessage = null;
 
-        if (ServicesExpertise.SelectedExpertiseIds.Count == 0)
-        {
-            ValidationMessage =
-                "لطفاً حداقل یک تخصص یا مهارت را انتخاب کنید.";
+        //if (ServicesExpertise.SelectedExpertiseIds.Count == 0)
+        //{
+        //    ValidationMessage =
+        //        "لطفاً حداقل یک تخصص یا مهارت را انتخاب کنید.";
 
-            return false;
-        }
+        //    return false;
+        //}
 
         return true;
     }
+
     private bool ValidateWorkLocations()
     {
         ValidationMessage = null;
 
-        if (WorkLocations.SelectedOrganizations.Count == 0)
-        {
-            ValidationMessage = "لطفاً حداقل یک سازمان برای فعالیت انتخاب کنید.";
-            return false;
-        }
+        //if (WorkLocations.SelectedOrganizations.Count == 0)
+        //{
+        //    ValidationMessage = "لطفاً حداقل یک سازمان برای فعالیت انتخاب کنید.";
+        //    return false;
+        //}
 
-        if (WorkLocations.SelectedBranches.Count == 0)
-        {
-            ValidationMessage = "لطفاً حداقل یک شعبه برای فعالیت انتخاب کنید.";
-            return false;
-        }
+        //if (WorkLocations.SelectedBranches.Count == 0)
+        //{
+        //    ValidationMessage = "لطفاً حداقل یک شعبه برای فعالیت انتخاب کنید.";
+        //    return false;
+        //}
 
-        var branchWithoutServices =
-            WorkLocations.SelectedBranches.FirstOrDefault(
-                x => x.ServiceSelection.SelectedBranchServiceIds.Count == 0);
+        //var branchWithoutServices =
+        //    WorkLocations.SelectedBranches.FirstOrDefault(
+        //        x => x.ServiceSelection.SelectedBranchServiceIds.Count == 0);
 
-        if (branchWithoutServices is not null)
-        {
-            ValidationMessage =
-                $"لطفاً خدمات خود را در شعبه «{branchWithoutServices.Title}» انتخاب کنید.";
+        //if (branchWithoutServices is not null)
+        //{
+        //    ValidationMessage =
+        //        $"لطفاً خدمات خود را در شعبه «{branchWithoutServices.Title}» انتخاب کنید.";
 
-            return false;
-        }
+        //    return false;
+        //}
 
         return true;
     }
@@ -339,21 +340,21 @@ public partial class RegistrationWizardViewModel
         IEnumerable<RequiredDocumentModel> documents,
         string sectionTitle)
     {
-        foreach (var document in documents)
-        {
-            document.ErrorMessage = null;
+        //foreach (var document in documents)
+        //{
+        //    document.ErrorMessage = null;
 
-            if (document.IsRequired && !document.HasFile)
-            {
-                document.ErrorMessage =
-                    "بارگذاری این مدرک الزامی است.";
+        //    if (document.IsRequired && !document.HasFile)
+        //    {
+        //        document.ErrorMessage =
+        //            "بارگذاری این مدرک الزامی است.";
 
-                ValidationMessage =
-                    $"لطفاً مدرک «{document.Title}» را بارگذاری کنید.";
+        //        ValidationMessage =
+        //            $"لطفاً مدرک «{document.Title}» را بارگذاری کنید.";
 
-                return false;
-            }
-        }
+        //        return false;
+        //    }
+        //}
 
         return true;
     }
